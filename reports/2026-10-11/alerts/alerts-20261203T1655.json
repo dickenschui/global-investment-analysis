@@ -1,0 +1,248 @@
+{
+ "retrieved_at_utc": "2026-12-03T16:55:18Z",
+ "levels_as_of": "2026-10-09",
+ "all": [
+  {
+   "severity": "URGENT",
+   "symbol": "CPER",
+   "rule": "Exit level breached",
+   "evidence": "CPER 33.67 below exit 36.50 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 33.675,
+   "reference": 36.5042525,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "CRWD",
+   "rule": "Extreme daily move",
+   "evidence": "CRWD +14.7% vs prior close (+4.3 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 274.535,
+   "reference": 239.25,
+   "kind": "move"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "GOOGL",
+   "rule": "Exit level breached",
+   "evidence": "GOOGL 290.89 below exit 330.58 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 290.89,
+   "reference": 330.58036500000003,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "NOW",
+   "rule": "Exit level breached",
+   "evidence": "NOW 87.36 below exit 110.10 (Hold), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 87.355,
+   "reference": 110.10154749999998,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "NVDA",
+   "rule": "Exit level breached",
+   "evidence": "NVDA 150.97 below exit 196.31 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 150.97,
+   "reference": 196.30690250000004,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "PANW",
+   "rule": "Extreme daily move",
+   "evidence": "PANW +17.1% vs prior close (+5.4 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 473.705,
+   "reference": 404.58,
+   "kind": "move"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "SOXX",
+   "rule": "Exit level breached",
+   "evidence": "SOXX 147.84 below exit 455.48 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 147.84,
+   "reference": 455.4778075,
+   "kind": "below"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "GOOGL",
+   "rule": "Option idea moving against",
+   "evidence": "GOOGL 290.89 vs 351.60 when the Bull call spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bull call spread.",
+   "observed": 290.89,
+   "reference": 334.02,
+   "kind": "below"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLB",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLB 52.05 above revisit level 51.36",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 52.05,
+   "reference": 51.359,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-02T14:32:59Z; this check 2026-12-03T16:55:18Z; gap 26.4 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Weekly levels stale",
+   "evidence": "Levels as of 2026-10-09 are 55 days old (limit 9)",
+   "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request."
+  }
+ ],
+ "sent": [
+  {
+   "severity": "URGENT",
+   "symbol": "CRWD",
+   "rule": "Extreme daily move",
+   "evidence": "CRWD +14.7% vs prior close (+4.3 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 274.535,
+   "reference": 239.25,
+   "kind": "move",
+   "key": "CRWD|Extreme daily move",
+   "first_seen": "2026-12-03T16:55:18Z",
+   "last_seen": "2026-12-03T16:55:18Z"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "PANW",
+   "rule": "Extreme daily move",
+   "evidence": "PANW +17.1% vs prior close (+5.4 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 473.705,
+   "reference": 404.58,
+   "kind": "move",
+   "key": "PANW|Extreme daily move",
+   "first_seen": "2026-12-03T16:55:18Z",
+   "last_seen": "2026-12-03T16:55:18Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-02T14:32:59Z; this check 2026-12-03T16:55:18Z; gap 26.4 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats.",
+   "key": "MONITOR|Monitor heartbeat gap",
+   "first_seen": "2026-12-03T16:55:18Z",
+   "last_seen": "2026-12-03T16:55:18Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Weekly levels stale",
+   "evidence": "Levels as of 2026-10-09 are 55 days old (limit 9)",
+   "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request.",
+   "key": "MONITOR|Weekly levels stale",
+   "first_seen": "2026-12-03T16:55:18Z",
+   "last_seen": "2026-12-03T16:55:18Z"
+  }
+ ],
+ "repeats": [],
+ "cleared": [
+  {
+   "severity": "INFO",
+   "symbol": "XLF",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLF 57.14 above revisit level 56.56",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 57.14,
+   "reference": 56.561,
+   "kind": "above",
+   "key": "XLF|Revisit trigger crossed",
+   "first_seen": "2026-12-01T17:17:25Z",
+   "last_seen": "2026-12-02T14:32:59Z",
+   "cleared_at": "2026-12-03T16:55:18Z"
+  }
+ ],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "5",
+  "600036",
+  "600900",
+  "823",
+  "857",
+  "AZN",
+  "BARC",
+  "C2PU",
+  "D05",
+  "ES3",
+  "HSBA",
+  "ISF",
+  "LLOY",
+  "LSEG",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "U11",
+  "ULVR"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "5",
+  "600036",
+  "600900",
+  "823",
+  "857",
+  "AZN",
+  "BARC",
+  "C2PU",
+  "D05",
+  "ES3",
+  "HSBA",
+  "ISF",
+  "LLOY",
+  "LSEG",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "U11",
+  "ULVR"
+ ],
+ "no_quote": [],
+ "no_quote_reasons": {},
+ "news_fetched": true,
+ "news_failures": [
+  {
+   "source": "bls_releases",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "reason": "HTTPError 403: unavailable or not a valid feed"
+  }
+ ],
+ "pulse_source": "Yahoo Finance",
+ "pushed": [
+  "CRWD|Extreme daily move",
+  "PANW|Extreme daily move",
+  "MONITOR|Monitor heartbeat gap",
+  "MONITOR|Weekly levels stale"
+ ]
+}
