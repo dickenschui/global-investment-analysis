@@ -21,15 +21,15 @@
   },
   "MONITOR|Weekly levels stale": {
    "severity": "WARN",
-   "first_seen": "2026-12-04T09:08:33Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "first_seen": "2026-12-05T01:08:39Z",
+   "last_seen": "2026-12-05T01:08:39Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Weekly levels stale",
-    "evidence": "Levels as of 2026-10-09 are 56 days old (limit 9)",
+    "evidence": "Levels as of 2026-10-09 are 57 days old (limit 9)",
     "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request."
    },
    "levels_as_of": "2026-10-09"
@@ -146,15 +146,15 @@
   },
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
-   "first_seen": "2026-12-04T09:08:33Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "first_seen": "2026-12-05T01:08:39Z",
+   "last_seen": "2026-12-05T01:08:39Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-03T16:55:18Z; this check 2026-12-04T09:08:33Z; gap 16.2 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-04T18:13:10Z; this check 2026-12-05T01:08:39Z; gap 6.9 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-10-09"
@@ -306,7 +306,7 @@
    "levels_as_of": "2026-10-09"
   }
  },
- "last_run_utc": "2026-12-04T18:13:10Z",
+ "last_run_utc": "2026-12-05T01:08:39Z",
  "recent": {
   "VIX|Volatility stress": {
    "cleared_at": "2026-11-30T09:45:42Z",
