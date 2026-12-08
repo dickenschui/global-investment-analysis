@@ -408,6 +408,12 @@
    "recipients": 1,
    "sent_at": "2026-12-07T09:44:15Z",
    "subject": "Market exceptions 2026-12-07 09:43Z (2)"
+  },
+  "2026-12-08|Market exceptions 2026-12-08 11:48Z (2)": {
+   "day": "2026-12-08",
+   "recipients": 1,
+   "sent_at": "2026-12-08T11:48:59Z",
+   "subject": "Market exceptions 2026-12-08 11:48Z (2)"
   }
  }
 }
