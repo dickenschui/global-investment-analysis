@@ -1,0 +1,530 @@
+{
+ "retrieved_at_utc": "2026-12-10T18:58:23Z",
+ "levels_as_of": "2026-10-09",
+ "all": [
+  {
+   "severity": "URGENT",
+   "symbol": "CPER",
+   "rule": "Exit level breached",
+   "evidence": "CPER 32.93 below exit 36.50 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 32.93,
+   "reference": 36.5042525,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "GOOGL",
+   "rule": "Exit level breached",
+   "evidence": "GOOGL 272.47 below exit 330.58 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 272.47,
+   "reference": 330.58036500000003,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "NOW",
+   "rule": "Exit level breached",
+   "evidence": "NOW 80.30 below exit 110.10 (Hold), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 80.295,
+   "reference": 110.10154749999998,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "NVDA",
+   "rule": "Exit level breached",
+   "evidence": "NVDA 126.53 below exit 196.31 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 126.535,
+   "reference": 196.30690250000004,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "QQQ",
+   "rule": "Exit level breached",
+   "evidence": "QQQ 635.24 below exit 654.29 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 635.239,
+   "reference": 654.2899775,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "SOXX",
+   "rule": "Exit level breached",
+   "evidence": "SOXX 130.06 below exit 455.48 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 130.06,
+   "reference": 455.4778075,
+   "kind": "below"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "VIX",
+   "rule": "Volatility stress",
+   "evidence": "VIX 26.3 at or above 25",
+   "action": "Handbook \u00a74: risk budget to 50%; no new Accumulate in high-volatility names.",
+   "observed": 26.26,
+   "reference": 25.0,
+   "kind": "above"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "XLK",
+   "rule": "Exit level breached",
+   "evidence": "XLK 155.20 below exit 162.37 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 155.2,
+   "reference": 162.37412,
+   "kind": "below"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "AUD.USD",
+   "rule": "Large daily move",
+   "evidence": "AUD.USD -1.2% vs prior close (-2.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.65189046,
+   "reference": 0.6601096,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "EUR.USD",
+   "rule": "Large daily move",
+   "evidence": "EUR.USD -1.0% vs prior close (-2.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 1.0787487,
+   "reference": 1.0895619,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "GOOGL",
+   "rule": "Option idea moving against",
+   "evidence": "GOOGL 272.47 vs 351.60 when the Bull call spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bull call spread.",
+   "observed": 272.47,
+   "reference": 334.02,
+   "kind": "below"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "SPY",
+   "rule": "Large daily move",
+   "evidence": "SPY -2.5% vs prior close (-3.4 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 706.31,
+   "reference": 724.75,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "USD.CHF",
+   "rule": "Large daily move",
+   "evidence": "USD.CHF +1.3% vs prior close (+3.0 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.86422,
+   "reference": 0.85306,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "VIX",
+   "rule": "Volatility spike",
+   "evidence": "VIX 26.3, +27% on the day",
+   "action": "Tighten: no new risk until the close.",
+   "observed": 26.26,
+   "reference": 20.73,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLB",
+   "rule": "Large daily move",
+   "evidence": "XLB -3.4% vs prior close (-3.1 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 50.04,
+   "reference": 51.78,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLF",
+   "rule": "Large daily move",
+   "evidence": "XLF -2.3% vs prior close (-2.6 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 54.925,
+   "reference": 56.2,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLI",
+   "rule": "Large daily move",
+   "evidence": "XLI -3.1% vs prior close (-3.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 163.31,
+   "reference": 168.58,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-10T03:43:30Z; this check 2026-12-10T18:58:23Z; gap 15.2 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Weekly levels stale",
+   "evidence": "Levels as of 2026-10-09 are 62 days old (limit 9)",
+   "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request."
+  }
+ ],
+ "sent": [
+  {
+   "severity": "URGENT",
+   "symbol": "QQQ",
+   "rule": "Exit level breached",
+   "evidence": "QQQ 635.24 below exit 654.29 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 635.239,
+   "reference": 654.2899775,
+   "kind": "below",
+   "key": "QQQ|Exit level breached",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "context": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "VIX",
+   "rule": "Volatility stress",
+   "evidence": "VIX 26.3 at or above 25",
+   "action": "Handbook \u00a74: risk budget to 50%; no new Accumulate in high-volatility names.",
+   "observed": 26.26,
+   "reference": 25.0,
+   "kind": "above",
+   "key": "VIX|Volatility stress",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "context": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "WARN",
+   "symbol": "AUD.USD",
+   "rule": "Large daily move",
+   "evidence": "AUD.USD -1.2% vs prior close (-2.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.65189046,
+   "reference": 0.6601096,
+   "kind": "move",
+   "key": "AUD.USD|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "EUR.USD",
+   "rule": "Large daily move",
+   "evidence": "EUR.USD -1.0% vs prior close (-2.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 1.0787487,
+   "reference": 1.0895619,
+   "kind": "move",
+   "key": "EUR.USD|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "context": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "WARN",
+   "symbol": "SPY",
+   "rule": "Large daily move",
+   "evidence": "SPY -2.5% vs prior close (-3.4 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 706.31,
+   "reference": 724.75,
+   "kind": "move",
+   "key": "SPY|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "context": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "WARN",
+   "symbol": "USD.CHF",
+   "rule": "Large daily move",
+   "evidence": "USD.CHF +1.3% vs prior close (+3.0 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.86422,
+   "reference": 0.85306,
+   "kind": "move",
+   "key": "USD.CHF|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "VIX",
+   "rule": "Volatility spike",
+   "evidence": "VIX 26.3, +27% on the day",
+   "action": "Tighten: no new risk until the close.",
+   "observed": 26.26,
+   "reference": 20.73,
+   "kind": "move",
+   "key": "VIX|Volatility spike",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "context": [
+    {
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLB",
+   "rule": "Large daily move",
+   "evidence": "XLB -3.4% vs prior close (-3.1 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 50.04,
+   "reference": 51.78,
+   "kind": "move",
+   "key": "XLB|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLF",
+   "rule": "Large daily move",
+   "evidence": "XLF -2.3% vs prior close (-2.6 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 54.925,
+   "reference": 56.2,
+   "kind": "move",
+   "key": "XLF|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "XLI",
+   "rule": "Large daily move",
+   "evidence": "XLI -3.1% vs prior close (-3.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 163.31,
+   "reference": 168.58,
+   "kind": "move",
+   "key": "XLI|Large daily move",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z"
+  }
+ ],
+ "repeats": [],
+ "cleared": [
+  {
+   "severity": "WARN",
+   "symbol": "AVGO",
+   "rule": "Large daily move",
+   "evidence": "AVGO -8.5% vs prior close (-3.0 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 314.72,
+   "reference": 344.08,
+   "kind": "move",
+   "key": "AVGO|Large daily move",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-04T18:13:10Z",
+   "cleared_at": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Large daily move",
+   "evidence": "NVDA -8.0% vs prior close (-3.9 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 138.5,
+   "reference": 150.57,
+   "kind": "move",
+   "key": "NVDA|Large daily move",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-04T18:13:10Z",
+   "cleared_at": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "ORCL",
+   "rule": "Large daily move",
+   "evidence": "ORCL -10.0% vs prior close (-2.6 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 96.93,
+   "reference": 107.69,
+   "kind": "move",
+   "key": "ORCL|Large daily move",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-04T18:13:10Z",
+   "cleared_at": "2026-12-10T18:58:23Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLB",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLB 52.65 above revisit level 51.36",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 52.645,
+   "reference": 51.359,
+   "kind": "above",
+   "key": "XLB|Revisit trigger crossed",
+   "first_seen": "2026-12-01T17:17:25Z",
+   "last_seen": "2026-12-04T18:13:10Z",
+   "cleared_at": "2026-12-10T18:58:23Z"
+  }
+ ],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "5",
+  "600036",
+  "600900",
+  "823",
+  "857",
+  "AZN",
+  "BARC",
+  "C2PU",
+  "D05",
+  "ES3",
+  "HSBA",
+  "ISF",
+  "LLOY",
+  "LSEG",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "U11",
+  "ULVR"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "5",
+  "600036",
+  "600900",
+  "823",
+  "857",
+  "AZN",
+  "BARC",
+  "C2PU",
+  "D05",
+  "ES3",
+  "HSBA",
+  "ISF",
+  "LLOY",
+  "LSEG",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "U11",
+  "ULVR"
+ ],
+ "no_quote": [],
+ "no_quote_reasons": {},
+ "news_fetched": true,
+ "news_failures": [
+  {
+   "source": "bls_releases",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "reason": "HTTPError 403: unavailable or not a valid feed"
+  }
+ ],
+ "pulse_source": "Yahoo Finance",
+ "pushed": [
+  "QQQ|Exit level breached",
+  "VIX|Volatility stress",
+  "AUD.USD|Large daily move",
+  "EUR.USD|Large daily move",
+  "SPY|Large daily move",
+  "USD.CHF|Large daily move",
+  "VIX|Volatility spike",
+  "XLB|Large daily move",
+  "XLF|Large daily move",
+  "XLI|Large daily move"
+ ]
+}

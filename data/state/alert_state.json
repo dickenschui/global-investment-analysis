@@ -22,7 +22,7 @@
   "MONITOR|Weekly levels stale": {
    "severity": "WARN",
    "first_seen": "2026-12-10T03:43:30Z",
-   "last_seen": "2026-12-10T03:43:30Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
@@ -37,16 +37,16 @@
   "GOOGL|Option idea moving against": {
    "severity": "WARN",
    "first_seen": "2026-10-21T16:08:10Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "GOOGL",
     "rule": "Option idea moving against",
-    "evidence": "GOOGL 284.95 vs 351.60 when the Bull call spread was priced",
+    "evidence": "GOOGL 272.47 vs 351.60 when the Bull call spread was priced",
     "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bull call spread.",
-    "observed": 284.95,
+    "observed": 272.47,
     "reference": 334.02,
     "kind": "below"
    },
@@ -74,16 +74,16 @@
   "GOOGL|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-10-22T16:03:53Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "GOOGL",
     "rule": "Exit level breached",
-    "evidence": "GOOGL 284.95 below exit 330.58 (Accumulate), intraday",
+    "evidence": "GOOGL 272.47 below exit 330.58 (Accumulate), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 284.95,
+    "observed": 272.47,
     "reference": 330.58036500000003,
     "kind": "below"
    },
@@ -92,16 +92,16 @@
   "NOW|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-11-05T17:30:33Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "NOW",
     "rule": "Exit level breached",
-    "evidence": "NOW 85.69 below exit 110.10 (Hold), intraday",
+    "evidence": "NOW 80.30 below exit 110.10 (Hold), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 85.69,
+    "observed": 80.295,
     "reference": 110.10154749999998,
     "kind": "below"
    },
@@ -111,16 +111,16 @@
   "NVDA|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-11-05T17:30:33Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "NVDA",
     "rule": "Exit level breached",
-    "evidence": "NVDA 138.50 below exit 196.31 (Accumulate), intraday",
+    "evidence": "NVDA 126.53 below exit 196.31 (Accumulate), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 138.5,
+    "observed": 126.535,
     "reference": 196.30690250000004,
     "kind": "below"
    },
@@ -129,16 +129,16 @@
   "SOXX|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-11-05T17:30:33Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "SOXX",
     "rule": "Exit level breached",
-    "evidence": "SOXX 138.47 below exit 455.48 (Accumulate), intraday",
+    "evidence": "SOXX 130.06 below exit 455.48 (Accumulate), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 138.4713,
+    "observed": 130.06,
     "reference": 455.4778075,
     "kind": "below"
    },
@@ -147,14 +147,14 @@
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
    "first_seen": "2026-12-10T03:43:30Z",
-   "last_seen": "2026-12-10T03:43:30Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-09T12:38:13Z; this check 2026-12-10T03:43:30Z; gap 15.1 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-10T03:43:30Z; this check 2026-12-10T18:58:23Z; gap 15.2 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-10-09"
@@ -162,16 +162,16 @@
   "CPER|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-11-16T18:22:37Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "CPER",
     "rule": "Exit level breached",
-    "evidence": "CPER 33.56 below exit 36.50 (Accumulate), intraday",
+    "evidence": "CPER 32.93 below exit 36.50 (Accumulate), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 33.56,
+    "observed": 32.93,
     "reference": 36.5042525,
     "kind": "below"
    },
@@ -214,96 +214,24 @@
    },
    "levels_as_of": "2026-10-09"
   },
-  "XLB|Revisit trigger crossed": {
-   "severity": "INFO",
-   "first_seen": "2026-12-01T17:17:25Z",
-   "last_seen": "2026-12-04T18:13:10Z",
-   "notified_severity": "INFO",
-   "delivered": true,
-   "alert": {
-    "severity": "INFO",
-    "symbol": "XLB",
-    "rule": "Revisit trigger crossed",
-    "evidence": "XLB 52.65 above revisit level 51.36",
-    "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 52.645,
-    "reference": 51.359,
-    "kind": "above"
-   },
-   "levels_as_of": "2026-10-09"
-  },
   "XLK|Exit level breached": {
    "severity": "URGENT",
    "first_seen": "2026-12-04T18:13:10Z",
-   "last_seen": "2026-12-04T18:13:10Z",
+   "last_seen": "2026-12-10T18:58:23Z",
    "notified_severity": "URGENT",
    "delivered": true,
    "alert": {
     "severity": "URGENT",
     "symbol": "XLK",
     "rule": "Exit level breached",
-    "evidence": "XLK 160.89 below exit 162.37 (Accumulate), intraday",
+    "evidence": "XLK 155.20 below exit 162.37 (Accumulate), intraday",
     "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
-    "observed": 160.89,
+    "observed": 155.2,
     "reference": 162.37412,
     "kind": "below"
    },
    "levels_as_of": "2026-10-09",
    "repeat_of": "2026-11-20T17:07:35Z"
-  },
-  "AVGO|Large daily move": {
-   "severity": "WARN",
-   "first_seen": "2026-12-04T18:13:10Z",
-   "last_seen": "2026-12-04T18:13:10Z",
-   "notified_severity": "WARN",
-   "delivered": true,
-   "alert": {
-    "severity": "WARN",
-    "symbol": "AVGO",
-    "rule": "Large daily move",
-    "evidence": "AVGO -8.5% vs prior close (-3.0 standard deviations)",
-    "action": "Review position and options on this underlying.",
-    "observed": 314.72,
-    "reference": 344.08,
-    "kind": "move"
-   },
-   "levels_as_of": "2026-10-09"
-  },
-  "NVDA|Large daily move": {
-   "severity": "WARN",
-   "first_seen": "2026-12-04T18:13:10Z",
-   "last_seen": "2026-12-04T18:13:10Z",
-   "notified_severity": "WARN",
-   "delivered": true,
-   "alert": {
-    "severity": "WARN",
-    "symbol": "NVDA",
-    "rule": "Large daily move",
-    "evidence": "NVDA -8.0% vs prior close (-3.9 standard deviations)",
-    "action": "Review position and options on this underlying.",
-    "observed": 138.5,
-    "reference": 150.57,
-    "kind": "move"
-   },
-   "levels_as_of": "2026-10-09"
-  },
-  "ORCL|Large daily move": {
-   "severity": "WARN",
-   "first_seen": "2026-12-04T18:13:10Z",
-   "last_seen": "2026-12-04T18:13:10Z",
-   "notified_severity": "WARN",
-   "delivered": true,
-   "alert": {
-    "severity": "WARN",
-    "symbol": "ORCL",
-    "rule": "Large daily move",
-    "evidence": "ORCL -10.0% vs prior close (-2.6 standard deviations)",
-    "action": "Review position and options on this underlying.",
-    "observed": 96.93,
-    "reference": 107.69,
-    "kind": "move"
-   },
-   "levels_as_of": "2026-10-09"
   },
   "000333|Revisit trigger crossed": {
    "severity": "INFO",
@@ -340,16 +268,190 @@
     "kind": "above"
    },
    "levels_as_of": "2026-10-09"
-  }
- },
- "last_run_utc": "2026-12-10T03:43:30Z",
- "recent": {
-  "XLF|Revisit trigger crossed": {
-   "cleared_at": "2026-12-03T16:55:18Z",
-   "first_seen": "2026-12-01T17:17:25Z",
-   "notified_severity": "INFO",
+  },
+  "QQQ|Exit level breached": {
+   "severity": "URGENT",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "URGENT",
+   "delivered": true,
+   "alert": {
+    "severity": "URGENT",
+    "symbol": "QQQ",
+    "rule": "Exit level breached",
+    "evidence": "QQQ 635.24 below exit 654.29 (Accumulate), intraday",
+    "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+    "observed": 635.239,
+    "reference": 654.2899775,
+    "kind": "below"
+   },
    "levels_as_of": "2026-10-09"
   },
+  "VIX|Volatility stress": {
+   "severity": "URGENT",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "URGENT",
+   "delivered": true,
+   "alert": {
+    "severity": "URGENT",
+    "symbol": "VIX",
+    "rule": "Volatility stress",
+    "evidence": "VIX 26.3 at or above 25",
+    "action": "Handbook \u00a74: risk budget to 50%; no new Accumulate in high-volatility names.",
+    "observed": 26.26,
+    "reference": 25.0,
+    "kind": "above"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "AUD.USD|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "AUD.USD",
+    "rule": "Large daily move",
+    "evidence": "AUD.USD -1.2% vs prior close (-2.7 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 0.65189046,
+    "reference": 0.6601096,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "EUR.USD|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "EUR.USD",
+    "rule": "Large daily move",
+    "evidence": "EUR.USD -1.0% vs prior close (-2.7 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 1.0787487,
+    "reference": 1.0895619,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "SPY|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "SPY",
+    "rule": "Large daily move",
+    "evidence": "SPY -2.5% vs prior close (-3.4 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 706.31,
+    "reference": 724.75,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "USD.CHF|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "USD.CHF",
+    "rule": "Large daily move",
+    "evidence": "USD.CHF +1.3% vs prior close (+3.0 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 0.86422,
+    "reference": 0.85306,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "VIX|Volatility spike": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "VIX",
+    "rule": "Volatility spike",
+    "evidence": "VIX 26.3, +27% on the day",
+    "action": "Tighten: no new risk until the close.",
+    "observed": 26.26,
+    "reference": 20.73,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "XLB|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "XLB",
+    "rule": "Large daily move",
+    "evidence": "XLB -3.4% vs prior close (-3.1 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 50.04,
+    "reference": 51.78,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "XLF|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "XLF",
+    "rule": "Large daily move",
+    "evidence": "XLF -2.3% vs prior close (-2.6 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 54.925,
+    "reference": 56.2,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  },
+  "XLI|Large daily move": {
+   "severity": "WARN",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-10T18:58:23Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "XLI",
+    "rule": "Large daily move",
+    "evidence": "XLI -3.1% vs prior close (-3.7 standard deviations)",
+    "action": "Review position and options on this underlying.",
+    "observed": 163.31,
+    "reference": 168.58,
+    "kind": "move"
+   },
+   "levels_as_of": "2026-10-09"
+  }
+ },
+ "last_run_utc": "2026-12-10T18:58:23Z",
+ "recent": {
   "CRWD|Extreme daily move": {
    "cleared_at": "2026-12-04T18:13:10Z",
    "first_seen": "2026-12-03T16:55:18Z",
@@ -360,6 +462,30 @@
    "cleared_at": "2026-12-04T18:13:10Z",
    "first_seen": "2026-12-03T16:55:18Z",
    "notified_severity": "URGENT",
+   "levels_as_of": "2026-10-09"
+  },
+  "XLB|Revisit trigger crossed": {
+   "cleared_at": "2026-12-10T18:58:23Z",
+   "first_seen": "2026-12-01T17:17:25Z",
+   "notified_severity": "INFO",
+   "levels_as_of": "2026-10-09"
+  },
+  "AVGO|Large daily move": {
+   "cleared_at": "2026-12-10T18:58:23Z",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "notified_severity": "WARN",
+   "levels_as_of": "2026-10-09"
+  },
+  "NVDA|Large daily move": {
+   "cleared_at": "2026-12-10T18:58:23Z",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "notified_severity": "WARN",
+   "levels_as_of": "2026-10-09"
+  },
+  "ORCL|Large daily move": {
+   "cleared_at": "2026-12-10T18:58:23Z",
+   "first_seen": "2026-12-04T18:13:10Z",
+   "notified_severity": "WARN",
    "levels_as_of": "2026-10-09"
   }
  }
