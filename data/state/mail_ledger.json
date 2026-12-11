@@ -432,6 +432,12 @@
    "recipients": 1,
    "sent_at": "2026-12-10T18:58:39Z",
    "subject": "URGENT: Market exceptions 2026-12-10 18:58Z (10)"
+  },
+  "2026-12-11|Market exceptions 2026-12-11 09:40Z (3)": {
+   "day": "2026-12-11",
+   "recipients": 1,
+   "sent_at": "2026-12-11T09:41:20Z",
+   "subject": "Market exceptions 2026-12-11 09:40Z (3)"
   }
  }
 }
