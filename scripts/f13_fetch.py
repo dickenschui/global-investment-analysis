@@ -95,7 +95,10 @@ def main() -> int:
     for m in managers:
         sub = json.loads(fetch_fresh(SUBMISSIONS_URL.format(cik=m["cik"]), ua))
         if not name_matches(sub.get("name"), m["expect"]):
-            manifest["problems"].append(f"CIK {m['cik']}: SEC name {sub.get('name')!r} does not contain {m['expect']!r}; skipped")
+            stale = OUT_DIR / f"{m['cik']}.json"
+            stale.unlink(missing_ok=True)      # never report a manager that failed this run's identity check
+            manifest["problems"].append(f"CIK {m['cik']}: SEC name {sub.get('name')!r} does not contain {m['expect']!r}; "
+                                        "skipped and any earlier file removed")
             continue
         quarters = pick_filings(sub["filings"]["recent"])
         for q in quarters:

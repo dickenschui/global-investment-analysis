@@ -49,6 +49,36 @@ def test_diff_classifies_new_added_trimmed_exited_and_drops_unchanged():
     assert got == {"A": ("added", 50.0), "B": ("trimmed", -60.0), "C": ("exited", -100.0), "E": ("new", None)}
 
 
+def test_a_split_is_flagged_not_counted_as_buying_while_a_real_add_at_a_steady_price_is():
+    prev = [row("NV", 100, value=10_000), row("AA", 100, value=10_000)]
+    cur = [row("NV", 1_000, value=10_500),        # 10-for-1 split: shares x10, value per share /10
+           row("AA", 150, value=16_000)]           # real add: price per share up ~7%
+    got = {c["cusip"]: c["status"] for c in copycat.diff(prev, cur)}
+    assert got == {"NV": "split?", "AA": "added"}
+
+
+def test_amendments_on_either_quarter_are_reported():
+    doc = {"cik": 1, "manager": "M", "quarters": [
+        {"period": "2026-06-30", "filed": "2026-08-14", "holdings": [row("A", 1, 1)], "amendments": [{"accession": "x"}]},
+        {"period": "2026-09-30", "filed": "2026-11-14", "holdings": [row("A", 2, 2)], "amendments": []}]}
+    r = copycat.report(doc, {})
+    assert r["amended"] is False and r["previous_amended"] is True
+    assert "an amendment exists for 2026-06-30" in copycat.to_markdown([r])
+
+
+def test_a_manager_failing_the_name_check_has_its_old_file_removed(tmp_path, monkeypatch):
+    monkeypatch.setattr(f13_fetch, "OUT_DIR", tmp_path)
+    cfg = tmp_path / "m.json"
+    cfg.write_text(json.dumps({"managers": [{"cik": 7, "label": "L", "expect": "RIGHT NAME"}]}))
+    monkeypatch.setattr(f13_fetch, "CONFIG", cfg)
+    (tmp_path / "7.json").write_text("{}")
+    monkeypatch.setattr(f13_fetch.edgar_fetch, "user_agent", lambda: "ua")
+    monkeypatch.setattr(f13_fetch, "fetch_fresh", lambda url, ua: json.dumps({"name": "WRONG LLC"}).encode())
+    assert f13_fetch.main() == 1
+    assert not (tmp_path / "7.json").exists()
+    assert "skipped" in json.loads((tmp_path / "manifest.json").read_text())["problems"][0]
+
+
 def test_report_ranks_by_value_moved_states_the_lag_and_maps_desk_names():
     doc = {"cik": 1, "manager": "M", "quarters": [
         {"period": "2026-09-30", "filed": "2026-11-14", "holdings": [row("A", 1, 10), row("B", 1, 10)], "amendments": []},

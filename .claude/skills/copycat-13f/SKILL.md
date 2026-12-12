@@ -29,7 +29,8 @@ Output per manager: quarter compared, filing date and lag in days, counts of new
 - Changes are in **shares**, which compare across quarters. Value is shown as filed and never used to classify.
 - Puts and calls are separate lines, never netted against the stock.
 - Sub-manager rows for the same CUSIP are summed before comparing.
-- "An amendment exists" means a 13F-HR/A was filed for that quarter. It is listed, not merged; say so if the manager matters.
+- `split?` means the share count changed while value per share moved by 1.6x or more, which looks like a split, not a trade. Check the corporate action before calling it buying or selling.
+- "An amendment exists" (on either quarter) means a 13F-HR/A was filed for that quarter. It is listed, not merged; say so if the manager matters.
 
 ## Mapping CUSIPs to Desk symbols
 

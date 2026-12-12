@@ -14,7 +14,10 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-STATUSES = ("new", "added", "trimmed", "exited")
+STATUSES = ("new", "added", "trimmed", "exited", "split?")
+# A share count that changed while the value per share (value / shares, as filed) moved by more than this factor
+# is more likely a split or reverse split than a trade; it is listed as "split?" and never counted as buying or selling.
+SPLIT_PRICE_FACTOR = 1.6
 
 
 def _local(tag: str) -> str:
@@ -77,6 +80,10 @@ def diff(previous: list[dict], current: list[dict]) -> list[dict]:
         if before == after:
             continue
         status = "new" if before == 0 else "exited" if after == 0 else "added" if after > before else "trimmed"
+        if status in ("added", "trimmed") and p["value"] > 0 and c["value"] > 0:
+            price_ratio = (c["value"] / after) / (p["value"] / before)
+            if price_ratio >= SPLIT_PRICE_FACTOR or price_ratio <= 1 / SPLIT_PRICE_FACTOR:
+                status = "split?"
         ref = c or p
         changes.append({"cusip": ref["cusip"], "issuer": ref["issuer"], "class": ref["class"],
                         "share_type": ref["share_type"], "put_call": ref["put_call"], "status": status,
@@ -107,6 +114,7 @@ def report(doc: dict, cusip_map: dict[str, str], top: int = 10) -> dict:
             "period": cur["period"], "previous_period": prev["period"], "filed": cur["filed"],
             "lag_days": lag_days(cur["period"], cur["filed"]),
             "amended": bool(cur.get("amendments")),
+            "previous_amended": bool(prev.get("amendments")),
             "counts": {s: sum(c["status"] == s for c in changes) for s in STATUSES},
             "changes": by_status,
             "desk_hits": [c for c in changes if c["desk_symbol"]],
@@ -126,7 +134,9 @@ def to_markdown(reports: list[dict]) -> str:
         if r.get("error"):
             lines += [f"- {r['error']}", ""]
             continue
-        amended = " · an amendment exists for this quarter, check it" if r["amended"] else ""
+        amended = "".join(
+            f" · an amendment exists for {q}, check it" for q, flag in
+            ((r["period"], r["amended"]), (r["previous_period"], r.get("previous_amended"))) if flag)
         lines.append(f"Quarter to {r['period']} vs {r['previous_period']} · filed {r['filed']} "
                      f"({r['lag_days']} days after quarter end){amended}")
         lines.append("Counts: " + ", ".join(f"{s} {r['counts'][s]}" for s in STATUSES))
