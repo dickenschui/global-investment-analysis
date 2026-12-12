@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "retrieved_at": "2026-12-11T23:49:22Z",
+ "retrieved_at": "2026-12-12T02:23:13Z",
  "series": {
   "DGS3MO": {
    "id": "DGS3MO",
@@ -11,14 +11,10 @@
    "frequency": "daily",
    "purpose": "US Treasury 3-month constant-maturity yield; short end of the curve and cash return proxy",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:49:33Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:23:23Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 5.44
-    },
     {
      "date": "2023-12-08",
      "value": 5.44
@@ -3164,8 +3160,8 @@
     "date": "2026-12-10",
     "value": 4.36
    },
-   "sha256": "9a1d820c10a3c29e432d3d049b0f729ab96492b2514f5f118e2200f785f0574b",
-   "bytes": 12460
+   "sha256": "09976d5437a796201c88ee0eabc396fae9245a72a3259d6afed5617db18bc8a0",
+   "bytes": 12444
   },
   "DGS2": {
    "id": "DGS2",
@@ -3176,14 +3172,10 @@
    "frequency": "daily",
    "purpose": "US Treasury 2-year constant-maturity yield; market view of the Fed path",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:49:41Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:23:33Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 4.58
-    },
     {
      "date": "2023-12-08",
      "value": 4.71
@@ -6329,8 +6321,8 @@
     "date": "2026-12-10",
     "value": 4.78
    },
-   "sha256": "830a9fbdd30b1c7fde2a9d313d3f8a4459f374b52b84c55348a1e98c3356f501",
-   "bytes": 12458
+   "sha256": "d3d837c7367221e5ae293597fa66adace30ecdc7b6132517747a9e8b7bce4bc1",
+   "bytes": 12442
   },
   "DGS10": {
    "id": "DGS10",
@@ -6341,14 +6333,10 @@
    "frequency": "daily",
    "purpose": "US Treasury 10-year constant-maturity yield; discount rate for long-duration assets",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:49:49Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:23:42Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 4.14
-    },
     {
      "date": "2023-12-08",
      "value": 4.23
@@ -9494,8 +9482,8 @@
     "date": "2026-12-10",
     "value": 4.93
    },
-   "sha256": "31da27580091e2676faf419b0253efb6763978e5d8e26d4eccc282bd03250dd9",
-   "bytes": 12459
+   "sha256": "7cef27d67358e9d487cf5ca94334ca1597b79f2b9d4478ebc18eb6e1efeff829",
+   "bytes": 12443
   },
   "T10Y3M": {
    "id": "T10Y3M",
@@ -9506,14 +9494,10 @@
    "frequency": "daily",
    "purpose": "Yield-curve slope; inversion has preceded past US recessions",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:49:58Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:23:51Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": -1.3
-    },
     {
      "date": "2023-12-08",
      "value": -1.21
@@ -12663,8 +12647,8 @@
     "date": "2026-12-11",
     "value": 0.51
    },
-   "sha256": "a5a1a74aa3270d271c6e970d4ca105955ed7d39d360bb8aa92c7ee88d67a2c9c",
-   "bytes": 12816
+   "sha256": "2b1fb844e10066b54138b17ea35dd10a3a2237feeda93264043ef473dcde8d0b",
+   "bytes": 12799
   },
   "T10Y2Y": {
    "id": "T10Y2Y",
@@ -12675,14 +12659,10 @@
    "frequency": "daily",
    "purpose": "Alternative yield-curve slope, cross-check for T10Y3M",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:08Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:01Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": -0.44
-    },
     {
      "date": "2023-12-08",
      "value": -0.48
@@ -15832,8 +15812,8 @@
     "date": "2026-12-11",
     "value": 0.14
    },
-   "sha256": "6ef12c65df426944e4cffd13db968ea44b8d7e8490b00625ef06d700796f82bf",
-   "bytes": 12658
+   "sha256": "8b996c4679c3306df874c5ea09650795096d2bd2c5bce8950bdce8292605aef1",
+   "bytes": 12641
   },
   "BAMLH0A0HYM2": {
    "id": "BAMLH0A0HYM2",
@@ -15844,8 +15824,8 @@
    "frequency": "daily",
    "purpose": "US high-yield credit stress; ICE BofA index (FRED only republishes a rolling ~3-year window under ICE licence)",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:19Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:11Z",
    "status": "ok",
    "observations": [
     {
@@ -19041,8 +19021,8 @@
    "frequency": "monthly",
    "purpose": "US consumer price inflation (year-on-year computed from the index)",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:28Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:19Z",
    "status": "ok",
    "observations": [
     {
@@ -19206,8 +19186,8 @@
    "frequency": "monthly",
    "purpose": "US unemployment rate; labour-market slack",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:36Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:29Z",
    "status": "ok",
    "observations": [
     {
@@ -19371,8 +19351,8 @@
    "frequency": "weekly",
    "purpose": "US initial jobless claims; earliest labour-market turning signal",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:47Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:39Z",
    "status": "ok",
    "observations": [
     {
@@ -20020,8 +20000,8 @@
    "frequency": "weekly",
    "purpose": "Chicago Fed National Financial Conditions Index; financial conditions",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:50:56Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:48Z",
    "status": "ok",
    "observations": [
     {
@@ -20669,14 +20649,10 @@
    "frequency": "daily",
    "purpose": "Nominal broad US dollar index; dollar strength drives HK/SG/China and GBP-based returns",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:51:05Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:24:56Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 120.6013
-    },
     {
      "date": "2023-12-08",
      "value": 120.7607
@@ -23806,8 +23782,8 @@
     "date": "2026-12-04",
     "value": 124.5892
    },
-   "sha256": "2914034674768413bb4a8282b3207ab2da0188fcd9bf4c6eb3c8e08f3d6e9bd3",
-   "bytes": 15402
+   "sha256": "55f94299a5bdac42bc87cc4cc597625aedccdb7aae922512cd7b46729bb11554",
+   "bytes": 15382
   },
   "DCOILBRENTEU": {
    "id": "DCOILBRENTEU",
@@ -23818,14 +23794,10 @@
    "frequency": "daily",
    "purpose": "Brent crude spot price; inflation and energy-sector input",
    "verified": true,
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2023-12-07",
-   "retrieved_at": "2026-12-11T23:51:13Z",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2023-12-08",
+   "retrieved_at": "2026-12-12T02:25:06Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 74.21
-    },
     {
      "date": "2023-12-08",
      "value": 75.94
@@ -26963,8 +26935,8 @@
     "date": "2026-12-08",
     "value": 101.36
    },
-   "sha256": "877a697fa2359b520ff72c9214e579a21ff66a8021866a7738c2e1e2efb116a0",
-   "bytes": 13336
+   "sha256": "040d0027b9cf656606fb7bf729db301a68d6665412d19b695067f917dab463bf",
+   "bytes": 13319
   },
   "ECB_GBP_EUR": {
    "id": "ECB_GBP_EUR",
@@ -26980,7 +26952,7 @@
    "purpose": "GBP purchasing power; base currency of the investor",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-11T23:51:15Z",
+   "retrieved_at": "2026-12-12T02:25:08Z",
    "status": "ok",
    "observations": [
     {
@@ -29005,7 +28977,7 @@
    "purpose": "EUR/USD cross for USD exposure and GBP/USD derivation",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-11T23:51:18Z",
+   "retrieved_at": "2026-12-12T02:25:10Z",
    "status": "ok",
    "observations": [
     {
@@ -31030,7 +31002,7 @@
    "purpose": "Singapore dollar for the SG income sleeve",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.SGD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-11T23:51:20Z",
+   "retrieved_at": "2026-12-12T02:25:12Z",
    "status": "ok",
    "observations": [
     {
@@ -33055,7 +33027,7 @@
    "purpose": "Hong Kong dollar (pegged to USD) for HK holdings",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.HKD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-11T23:51:22Z",
+   "retrieved_at": "2026-12-12T02:25:14Z",
    "status": "ok",
    "observations": [
     {
@@ -35080,7 +35052,7 @@
    "purpose": "Chinese renminbi for China holdings",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.CNY.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-11T23:51:25Z",
+   "retrieved_at": "2026-12-12T02:25:16Z",
    "status": "ok",
    "observations": [
     {
@@ -37100,14 +37072,10 @@
    "frequency": "daily",
    "purpose": "UK Bank Rate (official policy rate)",
    "verified": true,
-   "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=07/Dec/2023&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
-   "retrieved_at": "2026-12-11T23:51:25Z",
+   "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=08/Dec/2023&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+   "retrieved_at": "2026-12-12T02:25:17Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 5.25
-    },
     {
      "date": "2023-12-08",
      "value": 5.25
@@ -40157,8 +40125,8 @@
     "date": "2026-12-10",
     "value": 4.0
    },
-   "sha256": "6d084ccfd705151ce480d6e988e9b189152c464790ce4ed96e38544b6424e89e",
-   "bytes": 13101
+   "sha256": "b7e49ed8f73f1e833602cd891dd7f31209793a2368c1ec1a94bd5d493a7ba7ef",
+   "bytes": 13083
   },
   "BOE_IUDMNZC": {
    "id": "BOE_IUDMNZC",
@@ -40169,14 +40137,10 @@
    "frequency": "daily",
    "purpose": "UK 10-year nominal zero-coupon gilt yield (BoE yield-curve estimate); UK discount rate",
    "verified": true,
-   "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=07/Dec/2023&Dateto=now&SeriesCodes=IUDMNZC&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=08/Dec/2023&Dateto=now&SeriesCodes=IUDMNZC&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+   "retrieved_at": "2026-12-12T02:25:17Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2023-12-07",
-     "value": 3.9854
-    },
     {
      "date": "2023-12-08",
      "value": 4.0283
@@ -43222,8 +43186,8 @@
     "date": "2026-12-09",
     "value": 5.1156
    },
-   "sha256": "87cf05087b6240bc53b1bbe4f8961bba50d304da4a3f3c2af88a89d2c5df0b31",
-   "bytes": 15161
+   "sha256": "a5c7f7f686a87f15ed09d5ae5d92ffc753fe0bfd896baf7aff7a598290b15496",
+   "bytes": 15141
   },
   "ONS_L55O": {
    "id": "ONS_L55O",
@@ -43236,7 +43200,7 @@
    "purpose": "UK CPIH annual rate (CPI including owner-occupiers' housing costs); headline UK inflation measure",
    "verified": true,
    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l55o/mm23/data",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -45074,7 +45038,7 @@
    "purpose": "UK CPI annual rate (the Bank of England's 2% target measure); cross-check for CPIH",
    "verified": true,
    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -46912,7 +46876,7 @@
    "purpose": "Primary-source 3-month Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -47882,7 +47846,7 @@
    "purpose": "Primary-source 2-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -48852,7 +48816,7 @@
    "purpose": "Primary-source 10-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -49822,7 +49786,7 @@
    "purpose": "Primary-source 30-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -50793,7 +50757,7 @@
    "purpose": "Singapore real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/SG/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:18Z",
    "status": "ok",
    "observations": [
     {
@@ -51080,7 +51044,7 @@
    "purpose": "Hong Kong SAR, China real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/HK/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:27Z",
    "status": "ok",
    "observations": [
     {
@@ -51367,7 +51331,7 @@
    "purpose": "China real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/CN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:27Z",
    "status": "ok",
    "observations": [
     {
@@ -51654,7 +51618,7 @@
    "purpose": "United Kingdom real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/GB/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:27Z",
    "status": "ok",
    "observations": [
     {
@@ -51941,7 +51905,7 @@
    "purpose": "United States real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-11T23:51:26Z",
+   "retrieved_at": "2026-12-12T02:25:28Z",
    "status": "ok",
    "observations": [
     {
