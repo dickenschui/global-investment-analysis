@@ -1,0 +1,4 @@
+{
+  "_note": "CUSIP (as printed in a 13F information table) -> Desk symbol in config/universe.json. Fill an entry only from a filing's own CUSIP and issuer name; 'global-research copycat' lists the unmapped issuers among each manager's largest changes.",
+  "map": {}
+}
