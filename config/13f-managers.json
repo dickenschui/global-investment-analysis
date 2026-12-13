@@ -1,0 +1,11 @@
+{
+  "_note": "13F filers the copycat check follows. 'expect' must appear in the SEC's own name for that CIK; scripts/f13_fetch.py refuses a CIK whose SEC name does not match, so a wrong CIK fails loudly instead of loading another firm's holdings.",
+  "managers": [
+    {"cik": 1067983, "label": "Berkshire Hathaway", "expect": "BERKSHIRE HATHAWAY"},
+    {"cik": 1336528, "label": "Pershing Square", "expect": "PERSHING SQUARE"},
+    {"cik": 1649339, "label": "Scion Asset Management", "expect": "SCION ASSET"},
+    {"cik": 1536411, "label": "Duquesne Family Office", "expect": "DUQUESNE FAMILY"},
+    {"cik": 1656456, "label": "Appaloosa", "expect": "APPALOOSA"},
+    {"cik": 1350694, "label": "Bridgewater Associates", "expect": "BRIDGEWATER"}
+  ]
+}

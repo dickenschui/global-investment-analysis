@@ -229,6 +229,12 @@ def main(argv=None) -> int:
     ar.add_argument("--snapshot", required=True, help="the next weekly snapshot, for the official week-end closes")
     ar.add_argument("--decision-log", default="config/decision-log.csv")
     ar.add_argument("--out", help="directory for alert-review.json and alert-review.md")
+    cc = sub.add_parser("copycat", help="13F changes per manager (new, added, trimmed, exited) from "
+                                        "data/holdings/13f, written by scripts/f13_fetch.py")
+    cc.add_argument("--holdings", default="data/holdings/13f")
+    cc.add_argument("--map", default="config/13f-cusip-map.json", help="CUSIP -> Desk symbol")
+    cc.add_argument("--top", type=int, default=10, help="lines per status per manager")
+    cc.add_argument("--out", help="directory for copycat.json and copycat.md")
     hb = sub.add_parser("handbook", help="write docs/HANDBOOK.md from the policy source")
     hb.add_argument("--out", default="docs/HANDBOOK.md")
     args = p.parse_args(argv)
@@ -239,6 +245,20 @@ def main(argv=None) -> int:
         res = macro_sources.run(args.config, args.out)
         print(json.dumps(_clean(res), indent=1, default=_json_default))
         return 0 if res["ok"] - res.get("carried_forward", 0) else 1   # fail when nothing was fetched fresh
+    if args.cmd == "copycat":
+        from . import copycat
+        reps = copycat.run(args.holdings, args.map, args.top)
+        if not reps:
+            print(f"No 13F files in {args.holdings}; run scripts/f13_fetch.py on your own computer first.")
+            return 1
+        md = copycat.to_markdown(reps)
+        if args.out:
+            out = Path(args.out)
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "copycat.json").write_text(json.dumps(reps, indent=1))
+            (out / "copycat.md").write_text(md)
+        print(md)
+        return 1 if any(r.get("error") for r in reps) else 0
     if args.cmd == "manifest":
         from . import integrity
         bad = False
