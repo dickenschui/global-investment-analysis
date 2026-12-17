@@ -1,0 +1,327 @@
+{
+ "retrieved_at_utc": "2026-12-17T14:30:25Z",
+ "levels_as_of": "2026-12-11",
+ "all": [
+  {
+   "severity": "WARN",
+   "symbol": "EUR.GBP",
+   "rule": "Large daily move",
+   "evidence": "EUR.GBP +0.5% vs prior close (+2.6 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.84001,
+   "reference": 0.8358,
+   "kind": "move"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Option idea moving against",
+   "evidence": "NVDA 130.79 vs 123.28 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 130.79,
+   "reference": 129.44400000000002,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AMZN",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AMZN 254.89 above revisit level 253.46",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 254.89,
+   "reference": 253.459,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 368.46 above revisit level 365.99",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 368.46,
+   "reference": 365.99125,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "RR.",
+   "rule": "Revisit trigger crossed",
+   "evidence": "RR. 14.04 above revisit level 13.42",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 14.044,
+   "reference": 13.424000000000001,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-17T07:08:42Z; this check 2026-12-17T14:30:25Z; gap 7.4 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  }
+ ],
+ "sent": [
+  {
+   "severity": "WARN",
+   "symbol": "EUR.GBP",
+   "rule": "Large daily move",
+   "evidence": "EUR.GBP +0.5% vs prior close (+2.6 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 0.84001,
+   "reference": 0.8358,
+   "kind": "move",
+   "key": "EUR.GBP|Large daily move",
+   "first_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-17T14:30:25Z",
+   "context": [
+    {
+     "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+     "link": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+     "published": "2026-12-17T12:00:00+00:00",
+     "source": "boe_news"
+    },
+    {
+     "title": "Announcement of the publication of the Governor's interview transcript",
+     "link": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
+     "published": "2026-12-16T10:00:00+00:00",
+     "source": "boe_news"
+    }
+   ]
+  },
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Option idea moving against",
+   "evidence": "NVDA 130.79 vs 123.28 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 130.79,
+   "reference": 129.44400000000002,
+   "kind": "above",
+   "key": "NVDA|Option idea moving against",
+   "first_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AMZN",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AMZN 254.89 above revisit level 253.46",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 254.89,
+   "reference": 253.459,
+   "kind": "above",
+   "key": "AMZN|Revisit trigger crossed",
+   "first_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 368.46 above revisit level 365.99",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 368.46,
+   "reference": 365.99125,
+   "kind": "above",
+   "key": "AVGO|Revisit trigger crossed",
+   "first_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "RR.",
+   "rule": "Revisit trigger crossed",
+   "evidence": "RR. 14.04 above revisit level 13.42",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 14.044,
+   "reference": 13.424000000000001,
+   "kind": "above",
+   "key": "RR.|Revisit trigger crossed",
+   "first_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-17T14:30:25Z"
+  }
+ ],
+ "repeats": [],
+ "cleared": [
+  {
+   "severity": "URGENT",
+   "symbol": "GOOGL",
+   "rule": "Exit level breached",
+   "evidence": "GOOGL 263.04 below exit 330.58 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 263.035,
+   "reference": 330.58036500000003,
+   "kind": "below",
+   "key": "GOOGL|Exit level breached",
+   "first_seen": "2026-10-22T16:03:53Z",
+   "last_seen": "2026-12-16T17:02:39Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "NVDA",
+   "rule": "Exit level breached",
+   "evidence": "NVDA 119.60 below exit 196.31 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 119.6014,
+   "reference": 196.30690250000004,
+   "kind": "below",
+   "key": "NVDA|Exit level breached",
+   "first_seen": "2026-11-05T17:30:33Z",
+   "last_seen": "2026-12-16T17:02:39Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "QQQ",
+   "rule": "Exit level breached",
+   "evidence": "QQQ 633.05 below exit 654.29 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 633.0473,
+   "reference": 654.2899775,
+   "kind": "below",
+   "key": "QQQ|Exit level breached",
+   "first_seen": "2026-12-10T18:58:23Z",
+   "last_seen": "2026-12-16T17:02:39Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "URGENT",
+   "symbol": "SPY",
+   "rule": "Exit level breached",
+   "evidence": "SPY 692.25 below exit 702.65 (Accumulate), intraday",
+   "action": "Handbook \u00a73: the exit acts on the weekly close. Cancel any add orders now; if Friday's close is still below the exit, close the position or write down why you hold.",
+   "observed": 692.25,
+   "reference": 702.6532074999999,
+   "kind": "below",
+   "key": "SPY|Exit level breached",
+   "first_seen": "2026-12-16T17:02:39Z",
+   "last_seen": "2026-12-16T17:02:39Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "GOOGL",
+   "rule": "Option idea moving against",
+   "evidence": "GOOGL 263.04 vs 351.60 when the Bull call spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bull call spread.",
+   "observed": 263.035,
+   "reference": 334.02,
+   "kind": "below",
+   "key": "GOOGL|Option idea moving against",
+   "first_seen": "2026-10-21T16:08:10Z",
+   "last_seen": "2026-12-16T17:02:39Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Weekly levels stale",
+   "evidence": "Levels as of 2026-10-09 are 69 days old (limit 9)",
+   "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request.",
+   "key": "MONITOR|Weekly levels stale",
+   "first_seen": "2026-12-17T07:08:42Z",
+   "last_seen": "2026-12-17T07:08:42Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AZN",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AZN 141.76 above revisit level 135.08",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 141.76,
+   "reference": 135.08350000000002,
+   "kind": "above",
+   "key": "AZN|Revisit trigger crossed",
+   "first_seen": "2026-11-24T16:06:12Z",
+   "last_seen": "2026-12-15T12:13:36Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "LSEG",
+   "rule": "Revisit trigger crossed",
+   "evidence": "LSEG 105.45 above revisit level 87.24",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 105.45,
+   "reference": 87.236,
+   "kind": "above",
+   "key": "LSEG|Revisit trigger crossed",
+   "first_seen": "2026-10-22T11:41:12Z",
+   "last_seen": "2026-12-15T12:13:36Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "SSE",
+   "rule": "Revisit trigger crossed",
+   "evidence": "SSE 26.33 above revisit level 24.73",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 26.33,
+   "reference": 24.726499999999998,
+   "kind": "above",
+   "key": "SSE|Revisit trigger crossed",
+   "first_seen": "2026-10-13T07:37:18Z",
+   "last_seen": "2026-12-15T12:13:36Z",
+   "cleared_at": "2026-12-17T14:30:25Z"
+  }
+ ],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "CPER",
+  "D05",
+  "ES3",
+  "KWEB",
+  "O39",
+  "XOM",
+  "Z74"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "CPER",
+  "D05",
+  "ES3",
+  "O39",
+  "XOM",
+  "Z74"
+ ],
+ "no_quote": [
+  "KWEB"
+ ],
+ "no_quote_reasons": {
+  "KWEB": "no Yahoo ticker in universe"
+ },
+ "news_fetched": true,
+ "news_failures": [
+  {
+   "source": "bls_releases",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "reason": "HTTPError 403: unavailable or not a valid feed"
+  }
+ ],
+ "pulse_source": "Yahoo Finance",
+ "pushed": [
+  "EUR.GBP|Large daily move",
+  "NVDA|Option idea moving against",
+  "AMZN|Revisit trigger crossed",
+  "AVGO|Revisit trigger crossed",
+  "RR.|Revisit trigger crossed"
+ ]
+}
