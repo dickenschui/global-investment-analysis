@@ -49,6 +49,10 @@ def session_of(bar_time: str) -> str:
     return (t + dt.timedelta(hours=BAR_SHIFT_HOURS)).date().isoformat()
 
 
+def _usable(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+
+
 def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retrieved_at_utc: str,
           listed: bool = False, verified: dict[str, str] | None = None) -> dict:
     """The daily file for `session_date`. `listed` records the symbols attempted (a pre-market Asia file), so only
@@ -64,7 +68,11 @@ def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retri
             missing[s] = f"no bar for {session_date} (latest is {days[-1]})"
             continue
         i = days.index(session_date)
-        closes[s] = {"close": b["c"][i], "prior_close": b["c"][i - 1] if i else None, "bar_time": b["t"][i]}
+        if not _usable(b["c"][i]):                 # app-data drops such a row, so it must count as missing here
+            missing[s] = f"no usable close for {session_date} (got {b['c'][i]!r})"
+            continue
+        prior = b["c"][i - 1] if i and _usable(b["c"][i - 1]) else None
+        closes[s] = {"close": b["c"][i], "prior_close": prior, "bar_time": b["t"][i]}
     doc = {"session_date": session_date, "source": SOURCE, "retrieved_at_utc": retrieved_at_utc}
     if listed:
         doc["instruments"] = list(symbols)

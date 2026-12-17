@@ -3,9 +3,10 @@
 A week's levels (last close, buy zone, exit, revisit trigger) are in the share units of the week they were computed.
 If an instrument splits before the next weekly refresh, every later close and quote is in the new units and would be
 compared with levels in the old ones: a 3-for-1 split reads as a 67% fall through the exit. config/splits.json lists
-splits with their evidence. A split dated after the decisions' as_of divides that instrument's price levels by its
-ratio; a weekly refresh dated on or after the split already has levels in the new units, so the entry stops applying
-by itself. Raw report and snapshot files stay as written.
+splits with their evidence. A split dated after the decisions' as_of, and on or before the session being priced,
+divides that instrument's price levels by its ratio: a session before the split is still in the old units, and an
+announced split does nothing until its date. A weekly refresh dated on or after the split already has levels in the
+new units, so the entry stops applying by itself. Raw report and snapshot files stay as written.
 
 Add an entry only when the snapshot behind the levels was collected before the split took effect.
 """
@@ -22,20 +23,27 @@ def load(path: str | Path) -> list[dict]:
     return json.loads(p.read_text(encoding="utf-8"))["splits"] if p.exists() else []
 
 
-def ratios(splits: list[dict], as_of: str) -> dict[str, float]:
-    """symbol -> combined ratio of the splits dated after `as_of` (ISO dates compare as text)."""
+def _applies(s: dict, as_of: str, until: str) -> bool:
+    return as_of < s["date"] <= until          # ISO dates compare as text
+
+
+def ratios(splits: list[dict], as_of: str, until: str) -> dict[str, float]:
+    """symbol -> combined ratio of the splits dated after `as_of` and on or before `until`, the date of the prices
+    the levels are compared with (a daily file's session date, or today for live quotes)."""
     out: dict[str, float] = {}
     for s in splits:
-        if s["date"] > as_of:
+        if _applies(s, as_of, until):
             out[s["symbol"]] = out.get(s["symbol"], 1.0) * float(s["ratio"])
     return out
 
 
-def adjust(dec: dict, mon: dict | None = None, opt: dict | None = None, splits: list[dict] | None = None) -> dict[str, float]:
-    """Put the price levels of split instruments into post-split units, in place. Returns {symbol: ratio} applied.
+def adjust(dec: dict, mon: dict | None = None, opt: dict | None = None, splits: list[dict] | None = None, *,
+           until: str) -> dict[str, float]:
+    """Put the price levels of split instruments into the share units in force on `until`, in place. Returns
+    {symbol: ratio} applied.
 
     Option ideas on a split underlying are dropped: their strikes, premiums and contract size all changed."""
-    applied = ratios(splits or [], dec["as_of"])
+    applied = ratios(splits or [], dec["as_of"], until)
     if not applied:
         return {}
     for c in dec["calls"]:
@@ -50,7 +58,8 @@ def adjust(dec: dict, mon: dict | None = None, opt: dict | None = None, splits: 
         for key, v in (c.get("income_call") or {}).items():
             if key.startswith("price_for_") and v is not None:
                 c["income_call"][key] = v / k
-        c["split"] = {"ratio": k, "dates": sorted(s["date"] for s in splits if s["symbol"] == c["symbol"] and s["date"] > dec["as_of"])}
+        c["split"] = {"ratio": k, "dates": sorted(s["date"] for s in splits
+                                                  if s["symbol"] == c["symbol"] and _applies(s, dec["as_of"], until))}
     if mon:
         for sym, k in applied.items():
             m = mon.get("metrics", {}).get(sym)

@@ -120,7 +120,11 @@ def build(reports_dir: str | Path, snapshot_dir: str | Path, universe: dict,
     bt = json.loads((rep / "backtest.json").read_text()) if (rep / "backtest.json").exists() else None
     prices, meta = data.load_ibkr_snapshot(snap, universe)
     contracts = _contracts(snap)
-    split = splits_mod.adjust(dec, mon, opt, splits)   # levels older than a split, into post-split units
+    daily_doc = json.loads(Path(daily).read_text()) if daily else None
+    overnight_doc = json.loads(Path(overnight).read_text()) if overnight else None
+    # levels older than a split go into the share units of the session being priced (today's, with no daily file)
+    priced = (daily_doc or overnight_doc or {}).get("session_date") or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    split = splits_mod.adjust(dec, mon, opt, splits, until=priced)
 
     def spark(sym):
         s = prices[sym].dropna() if sym in prices else None
@@ -184,9 +188,9 @@ def build(reports_dir: str | Path, snapshot_dir: str | Path, universe: dict,
         "links": notify.LINKS,
     }
     if daily:
-        out["daily"] = daily_view(calls, others, json.loads(Path(daily).read_text()), dec["as_of"])
+        out["daily"] = daily_view(calls, others, daily_doc, dec["as_of"])
     if overnight:   # the pre-open update: Asian closes for the new session, shown above the previous US close
-        out["overnight"] = daily_view(calls, others, json.loads(Path(overnight).read_text()), dec["as_of"])
+        out["overnight"] = daily_view(calls, others, overnight_doc, dec["as_of"])
     if opt:
         seen, ideas = set(), []
         for i in opt["ideas"]:

@@ -30,6 +30,14 @@ def test_the_bar_for_the_session_is_used_not_the_latest_one():
     assert "instruments" not in doc and "verified" not in doc
     asia = daily_file.build(bars, ["SHUT"], "2026-12-15", retrieved_at_utc=NOW, listed=True, verified={"SHUT": "checked"})
     assert asia["instruments"] == ["SHUT"] and asia["verified"] == {"SHUT": "checked"}
+    # a null or zero close is not a price: it counts as missing, so the one-tenth gate measures usable closes
+    holes = {"NUL": {"s": "NUL", "t": ["2026-12-15T14:30:00Z", "2026-12-16T14:30:00Z"], "c": [5.0, None]},
+             "ZERO": {"s": "ZERO", "t": ["2026-12-16T14:30:00Z"], "c": [0]},
+             "GAP": {"s": "GAP", "t": ["2026-12-15T14:30:00Z", "2026-12-16T14:30:00Z"], "c": [None, 7.0]}}
+    thin = daily_file.build(holes, ["NUL", "ZERO", "GAP"], "2026-12-16", retrieved_at_utc=NOW)
+    assert thin["closes"] == {"GAP": {"close": 7.0, "prior_close": None, "bar_time": "2026-12-16T14:30:00Z"}}
+    assert thin["missing"] == {"NUL": "no usable close for 2026-12-16 (got None)", "ZERO": "no usable close for 2026-12-16 (got 0)"}
+    assert daily_file.too_many_missing(thin, ["NUL", "ZERO", "GAP"])
     with pytest.raises(ValueError):                                   # evidence for a name that has no close is a mistake
         daily_file.build(bars, ["SPY"], "2026-12-16", retrieved_at_utc=NOW, verified={"NVDA": "checked"})
 

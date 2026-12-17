@@ -371,8 +371,10 @@ def main(argv=None) -> int:
         dec = json.loads((rep / "decisions.json").read_text())
         mon = json.loads((rep / "monitor.json").read_text())
         opt = json.loads((rep / "options.json").read_text()) if (rep / "options.json").exists() else None
-        # levels older than a split are compared with quotes in post-split units
-        splits.adjust(dec, mon, opt, splits.load(Path(args.universe).parent / "splits.json"))
+        # levels older than a split are compared with quotes in the share units of the day they were taken
+        pulse = json.loads(Path(args.pulse).read_text()) if args.cmd == "alerts" else None
+        quoted = (pulse["retrieved_at_utc"] if pulse else dt.datetime.now(dt.timezone.utc).isoformat())[:10]
+        splits.adjust(dec, mon, opt, splits.load(Path(args.universe).parent / "splits.json"), until=quoted)
         if args.cmd == "watchlist":
             kinds = {i["symbol"]: i["kind"] for i in universe["instruments"]}
             print(json.dumps(alerts.watch_list(dec, opt, kinds)))
@@ -384,7 +386,6 @@ def main(argv=None) -> int:
             Path(args.out).write_text(json.dumps(pulse, indent=1))
             print(f"Pulse {pulse['retrieved_at_utc']}: {len(pulse['quotes'])} quotes, missing {pulse['missing'] or 'none'}")
             return 0
-        pulse = json.loads(Path(args.pulse).read_text())
         now = pulse["retrieved_at_utc"]
         found = alerts.evaluate(pulse, dec, mon, opt, kinds, max_age_minutes=args.max_age_minutes)
         usable, frozen = alerts.normalise_quotes(pulse, mon, max_age_minutes=args.max_age_minutes)
