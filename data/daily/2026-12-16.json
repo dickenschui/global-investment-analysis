@@ -1,0 +1,498 @@
+{
+ "session_date": "2026-12-16",
+ "source": "IBKR get_price_history ONE_DAY (step_count 3, outside_rth false), values as returned; bar chosen by session date so that no part-day bar is used",
+ "retrieved_at_utc": "2026-12-17T09:24:03Z",
+ "closes": {
+  "HYG": {
+   "close": 76.08,
+   "prior_close": 76.07,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "LQD": {
+   "close": 103.65,
+   "prior_close": 104.07,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "2800": {
+   "close": 22.14,
+   "prior_close": 22.32,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "700": {
+   "close": 342.4,
+   "prior_close": 345.4,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "9988": {
+   "close": 82.1,
+   "prior_close": 83.76,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "3690": {
+   "close": 68.96,
+   "prior_close": 70.46,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "1299": {
+   "close": 68.76,
+   "prior_close": 69.96,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "5": {
+   "close": 118.7,
+   "prior_close": 121.9,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "941": {
+   "close": 77.7,
+   "prior_close": 78,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "857": {
+   "close": 9.09,
+   "prior_close": 9.155,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "388": {
+   "close": 351.6,
+   "prior_close": 353.6,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "823": {
+   "close": 38.94,
+   "prior_close": 39.28,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "1211": {
+   "close": 55.54,
+   "prior_close": 58.16,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "3188": {
+   "close": 48.44,
+   "prior_close": 48.6,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "600519": {
+   "close": 1514.02,
+   "prior_close": 1525,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "601318": {
+   "close": 53.42,
+   "prior_close": 53.4,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "600036": {
+   "close": 42.11,
+   "prior_close": 42.3,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "300750": {
+   "close": 206.52,
+   "prior_close": 205.36,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "000333": {
+   "close": 92.62,
+   "prior_close": 94.68,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "600900": {
+   "close": 30.67,
+   "prior_close": 30.62,
+   "bar_time": "2026-12-16T01:30:00Z"
+  },
+  "ES3": {
+   "close": 4.846,
+   "prior_close": 4.85,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "D05": {
+   "close": 60.8,
+   "prior_close": 61.03,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "O39": {
+   "close": 24.75,
+   "prior_close": 24.6,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "U11": {
+   "close": 34,
+   "prior_close": 33.84,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "Z74": {
+   "close": 4.24,
+   "prior_close": 4.24,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "CJLU": {
+   "close": 0.915,
+   "prior_close": 0.92,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "A17U": {
+   "close": 2.09,
+   "prior_close": 2.1,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "J69U": {
+   "close": 2.09,
+   "prior_close": 2.08,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "ME8U": {
+   "close": 1.6,
+   "prior_close": 1.61,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "M44U": {
+   "close": 0.98,
+   "prior_close": 0.995,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "N2IU": {
+   "close": 1.09,
+   "prior_close": 1.1,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "C38U": {
+   "close": 2.21,
+   "prior_close": 2.23,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "C2PU": {
+   "close": 4.02,
+   "prior_close": 4,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "AJBU": {
+   "close": 1.99,
+   "prior_close": 2.04,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "S63": {
+   "close": 9.04,
+   "prior_close": 8.95,
+   "bar_time": "2026-12-16T01:00:00Z"
+  },
+  "ISF": {
+   "close": 10.254,
+   "prior_close": 10.356,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "REL": {
+   "close": 32.06,
+   "prior_close": 32.16,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "LSEG": {
+   "close": 105.26,
+   "prior_close": 104.96,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "BA.": {
+   "close": 20.39,
+   "prior_close": 21.47,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "RR.": {
+   "close": 13.892,
+   "prior_close": 14.142,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "BARC": {
+   "close": 3.837,
+   "prior_close": 3.874,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "HSBA": {
+   "close": 11.522,
+   "prior_close": 11.842,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "LLOY": {
+   "close": 0.8786,
+   "prior_close": 0.8926,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "AZN": {
+   "close": 136.7,
+   "prior_close": 139.56,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "GSK": {
+   "close": 18.856,
+   "prior_close": 19.23,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "SHEL": {
+   "close": 34.94,
+   "prior_close": 35.21,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "RIO": {
+   "close": 58.01,
+   "prior_close": 58.52,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "NG.": {
+   "close": 12.434,
+   "prior_close": 12.48,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "SSE": {
+   "close": 26.29,
+   "prior_close": 26.29,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "ULVR": {
+   "close": 50.67,
+   "prior_close": 50.92,
+   "bar_time": "2026-12-16T08:00:00Z"
+  },
+  "SPY": {
+   "close": 696.15,
+   "prior_close": 688.57,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "QQQ": {
+   "close": 638.94,
+   "prior_close": 626.53,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "SOXX": {
+   "close": 136.84,
+   "prior_close": 128.4,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "IGV": {
+   "close": 97.9,
+   "prior_close": 96.6,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "NVDA": {
+   "close": 123.28,
+   "prior_close": 119.22,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "MSFT": {
+   "close": 422.29,
+   "prior_close": 422.28,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "AVGO": {
+   "close": 360.68,
+   "prior_close": 349.95,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "ANET": {
+   "close": 204.11,
+   "prior_close": 190.48,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "NOW": {
+   "close": 75.91,
+   "prior_close": 77.27,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "GOOGL": {
+   "close": 266,
+   "prior_close": 262.57,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "META": {
+   "close": 677.91,
+   "prior_close": 657.72,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "AMZN": {
+   "close": 250.29,
+   "prior_close": 250.87,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "AAPL": {
+   "close": 326.57,
+   "prior_close": 327.68,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "CRWD": {
+   "close": 235.13,
+   "prior_close": 231.75,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "PANW": {
+   "close": 455.27,
+   "prior_close": 439.64,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "ORCL": {
+   "close": 112.42,
+   "prior_close": 108.32,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "JPM": {
+   "close": 292.01,
+   "prior_close": 290.41,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XOM": {
+   "close": 146.9,
+   "prior_close": 146.63,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLK": {
+   "close": 156.54,
+   "prior_close": 152,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLF": {
+   "close": 53.17,
+   "prior_close": 52.81,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLE": {
+   "close": 57.19,
+   "prior_close": 56.96,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLV": {
+   "close": 176.34,
+   "prior_close": 175.89,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLI": {
+   "close": 160.12,
+   "prior_close": 159.19,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLY": {
+   "close": 113.33,
+   "prior_close": 113.66,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLP": {
+   "close": 87.72,
+   "prior_close": 87.9,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLU": {
+   "close": 41.96,
+   "prior_close": 41.89,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLB": {
+   "close": 47.94,
+   "prior_close": 48,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLRE": {
+   "close": 43.76,
+   "prior_close": 43.51,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "XLC": {
+   "close": 108.8,
+   "prior_close": 108.01,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "GLD": {
+   "close": 335.09,
+   "prior_close": 339.13,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "SLV": {
+   "close": 38.25,
+   "prior_close": 38.58,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "CPER": {
+   "close": 31.65,
+   "prior_close": 31.52,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "USO": {
+   "close": 132.34,
+   "prior_close": 127.39,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "UNG": {
+   "close": 10.94,
+   "prior_close": 10.85,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "DBA": {
+   "close": 25.78,
+   "prior_close": 25.96,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "TLT": {
+   "close": 81.64,
+   "prior_close": 82.33,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "IEF": {
+   "close": 91.79,
+   "prior_close": 92.17,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "UUP": {
+   "close": 30.5,
+   "prior_close": 30.26,
+   "bar_time": "2026-12-16T14:30:00Z"
+  },
+  "VIX": {
+   "close": 23.77,
+   "prior_close": 25.4,
+   "bar_time": "2026-12-16T08:15:00Z"
+  },
+  "GBP.USD": {
+   "close": 1.275675,
+   "prior_close": 1.284375,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "EUR.USD": {
+   "close": 1.06665,
+   "prior_close": 1.0762,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "EUR.GBP": {
+   "close": 0.836125,
+   "prior_close": 0.8379,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "USD.JPY": {
+   "close": 162.18,
+   "prior_close": 161.8525,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "USD.SGD": {
+   "close": 1.30405,
+   "prior_close": 1.29995,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "USD.HKD": {
+   "close": 7.835425,
+   "prior_close": 7.83465,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "USD.CNH": {
+   "close": 6.71865,
+   "prior_close": 6.70585,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "AUD.USD": {
+   "close": 0.6387,
+   "prior_close": 0.6436,
+   "bar_time": "2026-12-15T22:15:00Z"
+  },
+  "USD.CHF": {
+   "close": 0.873125,
+   "prior_close": 0.867825,
+   "bar_time": "2026-12-15T22:15:00Z"
+  }
+ },
+ "missing": {}
+}
