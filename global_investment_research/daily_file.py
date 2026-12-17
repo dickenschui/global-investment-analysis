@@ -1,0 +1,89 @@
+"""Build a data/daily/<date>.json file from IBKR daily bars saved as they were collected.
+
+The collector (docs/DAILY_UPDATE.md) appends one JSON line per instrument to a scratch file as each reply arrives:
+{"s": symbol, "t": [bar times], "c": [closes]}, copied from get_price_history. This module picks, for every
+instrument, the bar that belongs to the session date, so a bar still forming for the next session (London and FX in
+the European morning) is never taken as a close, and a holiday shows up as missing instead of repeating an old bar.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+from . import data
+from .app_data import BAR_SHIFT_HOURS
+
+SOURCE = "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date"
+MAX_MISSING_SHARE = 0.1    # docs/DAILY_UPDATE.md: with more than a tenth of the closes missing, do not publish
+
+
+def instruments(snapshot_dir: str | Path, groups: list[str] | None = None) -> list[dict]:
+    """What to collect: symbol, contract_id, exchange and security_type for each snapshot row, optionally only the
+    named group files (e.g. hk_cn, sg for the pre-market update)."""
+    want = {g if g.endswith(".json") else g + ".json" for g in groups} if groups else None
+    return [{"symbol": r["symbol"], "contract_id": r.get("contract_id"), "exchange": r.get("exchange"),
+             "security_type": r.get("security_type"), "group": f[:-5]}
+            for f, r in data.snapshot_rows(snapshot_dir) if want is None or f in want]
+
+
+def read_bars(path: str | Path) -> dict[str, dict]:
+    """symbol -> its last saved line (a retry replaces an earlier reply). Blank and truncated lines are skipped:
+    the file is appended to while collecting and a restart can cut the last line short."""
+    out = {}
+    p = Path(path)
+    if not p.exists():
+        return out
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("s") and row.get("t") and len(row["t"]) == len(row.get("c") or []):
+            out[row["s"]] = row
+    return out
+
+
+def session_of(bar_time: str) -> str:
+    t = dt.datetime.fromisoformat(bar_time.replace("Z", "+00:00"))
+    return (t + dt.timedelta(hours=BAR_SHIFT_HOURS)).date().isoformat()
+
+
+def _usable(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+
+
+def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retrieved_at_utc: str,
+          listed: bool = False, verified: dict[str, str] | None = None) -> dict:
+    """The daily file for `session_date`. `listed` records the symbols attempted (a pre-market Asia file), so only
+    those count as missing. `verified` maps a symbol held back as "to check" to the evidence that its move is real."""
+    closes, missing = {}, {}
+    for s in symbols:
+        b = bars.get(s)
+        if not b:
+            missing[s] = "no bars returned"
+            continue
+        days = [session_of(t) for t in b["t"]]
+        if session_date not in days:
+            missing[s] = f"no bar for {session_date} (latest is {days[-1]})"
+            continue
+        i = days.index(session_date)
+        if not _usable(b["c"][i]):                 # app-data drops such a row, so it must count as missing here
+            missing[s] = f"no usable close for {session_date} (got {b['c'][i]!r})"
+            continue
+        prior = b["c"][i - 1] if i and _usable(b["c"][i - 1]) else None
+        closes[s] = {"close": b["c"][i], "prior_close": prior, "bar_time": b["t"][i]}
+    doc = {"session_date": session_date, "source": SOURCE, "retrieved_at_utc": retrieved_at_utc}
+    if listed:
+        doc["instruments"] = list(symbols)
+    doc["closes"], doc["missing"] = closes, missing
+    if verified:
+        unknown = sorted(set(verified) - set(closes))
+        if unknown:
+            raise ValueError(f"verified names without a close for {session_date}: {', '.join(unknown)}")
+        doc["verified"] = dict(verified)
+    return doc
+
+
+def too_many_missing(doc: dict, symbols: list[str]) -> bool:
+    return len(doc["missing"]) > MAX_MISSING_SHARE * len(symbols)

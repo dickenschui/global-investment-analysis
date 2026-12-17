@@ -1,7 +1,7 @@
 {
  "session_date": "2026-12-17",
- "source": "IBKR get_price_history ONE_DAY (step_count 3, outside_rth false), values as returned; bar chosen by session date so that no part-day bar is used",
- "retrieved_at_utc": "2026-12-17T09:24:03Z",
+ "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
+ "retrieved_at_utc": "2026-12-17T09:37:11Z",
  "instruments": [
   "2800",
   "700",
@@ -204,5 +204,9 @@
    "bar_time": "2026-12-17T01:00:00Z"
   }
  },
- "missing": {}
+ "missing": {},
+ "verified": {
+  "1211": "IBKR weekly bars with corporate actions, checked 2026-12-17: none returned; weekly closes fall from 75.60 to 55.30. Real move.",
+  "300750": "IBKR weekly bars with corporate actions, checked 2026-12-17: none returned; weekly closes fall from 297.75 to 206.71. Real move."
+ }
 }

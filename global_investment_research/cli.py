@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import alert_review, alert_state, alerts, app_data, backtest, brief, curve, data, evidence, decisions, desk, handbook, monitor, news, notify, options, options_desk, portfolio, reports
+from . import alert_review, alert_state, alerts, app_data, backtest, brief, curve, daily_file, data, evidence, decisions, desk, handbook, monitor, news, notify, options, options_desk, portfolio, reports, splits
 
 
 def _json_default(o):
@@ -216,6 +216,16 @@ def main(argv=None) -> int:
     ad.add_argument("--overnight", help="data/daily/<date>-asia.json: Hong Kong, China and Singapore closes for the "
                                         "session that opens next (the pre-open update)")
     ad.add_argument("--out", required=True)
+    df = sub.add_parser("daily-file", help="build data/daily/<date>.json from IBKR daily bars saved while collecting "
+                                           "(docs/DAILY_UPDATE.md); --list prints what is still to collect")
+    df.add_argument("--snapshot", required=True, help="data/snapshots/<date> directory: the instruments to price")
+    df.add_argument("--bars", required=True, help='scratch file of {"s": symbol, "t": [times], "c": [closes]} lines')
+    df.add_argument("--groups", nargs="+", help="only these snapshot groups, e.g. hk_cn sg for the pre-market update")
+    df.add_argument("--list", action="store_true", help="print the instruments not yet in --bars as JSON and stop")
+    df.add_argument("--session-date", help="the session to build (YYYY-MM-DD)")
+    df.add_argument("--verified", action="append", default=[], metavar="SYMBOL=EVIDENCE",
+                    help='a "to check" name whose move was verified as real, with the evidence; repeat per name')
+    df.add_argument("--out", help="the daily file to write")
     mf = sub.add_parser("manifest", help="write (or --verify) SHA-256 manifests for snapshot/history directories")
     mf.add_argument("dirs", nargs="+")
     mf.add_argument("--verify", action="store_true")
@@ -302,8 +312,30 @@ def main(argv=None) -> int:
             (out / "alert-review.md").write_text(md + "\n", encoding="utf-8")
         print(md)
         return 0
+    if args.cmd == "daily-file":
+        todo = daily_file.instruments(args.snapshot, args.groups)
+        bars = daily_file.read_bars(args.bars)
+        if args.list:
+            print(json.dumps([i for i in todo if i["symbol"] not in bars]))
+            return 0
+        if not (args.session_date and args.out):
+            p.error("daily-file needs --session-date and --out (or --list)")
+        verified = dict(v.split("=", 1) for v in args.verified)
+        symbols = [i["symbol"] for i in todo]
+        doc = daily_file.build(bars, symbols, args.session_date, listed=bool(args.groups), verified=verified,
+                               retrieved_at_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        Path(args.out).write_text(json.dumps(doc, indent=1))
+        gaps = [f"{s} ({why})" for s, why in list(doc["missing"].items())[:8]]
+        print(f"Daily file {args.session_date}: {len(doc['closes'])} of {len(symbols)} closes, missing "
+              f"{len(doc['missing'])}{': ' + '; '.join(gaps) if gaps else ''}"
+              f"{' ...' if len(doc['missing']) > len(gaps) else ''} -> {args.out}")
+        if daily_file.too_many_missing(doc, symbols):
+            print("More than a tenth of the closes are missing: do not publish.")
+            return 1
+        return 0
     if args.cmd == "app-data":
-        res = app_data.build(args.reports, args.snapshot, universe, args.state_dir, args.daily, args.overnight)
+        res = app_data.build(args.reports, args.snapshot, universe, args.state_dir, args.daily, args.overnight,
+                             splits=splits.load(Path(args.universe).parent / "splits.json"))
         Path(args.out).write_text(json.dumps(_clean(res), separators=(",", ":"), default=_json_default))
         print(f"App data {res['as_of']}: {len(res['calls'])} decisions, {len(res['others'])} other instruments, "
               f"{Path(args.out).stat().st_size / 1024:.0f} KB -> {args.out}")
@@ -339,6 +371,10 @@ def main(argv=None) -> int:
         dec = json.loads((rep / "decisions.json").read_text())
         mon = json.loads((rep / "monitor.json").read_text())
         opt = json.loads((rep / "options.json").read_text()) if (rep / "options.json").exists() else None
+        # levels older than a split are compared with quotes in the share units of the day they were taken
+        pulse = json.loads(Path(args.pulse).read_text()) if args.cmd == "alerts" else None
+        quoted = (pulse["retrieved_at_utc"] if pulse else dt.datetime.now(dt.timezone.utc).isoformat())[:10]
+        splits.adjust(dec, mon, opt, splits.load(Path(args.universe).parent / "splits.json"), until=quoted)
         if args.cmd == "watchlist":
             kinds = {i["symbol"]: i["kind"] for i in universe["instruments"]}
             print(json.dumps(alerts.watch_list(dec, opt, kinds)))
@@ -350,7 +386,6 @@ def main(argv=None) -> int:
             Path(args.out).write_text(json.dumps(pulse, indent=1))
             print(f"Pulse {pulse['retrieved_at_utc']}: {len(pulse['quotes'])} quotes, missing {pulse['missing'] or 'none'}")
             return 0
-        pulse = json.loads(Path(args.pulse).read_text())
         now = pulse["retrieved_at_utc"]
         found = alerts.evaluate(pulse, dec, mon, opt, kinds, max_age_minutes=args.max_age_minutes)
         usable, frozen = alerts.normalise_quotes(pulse, mon, max_age_minutes=args.max_age_minutes)

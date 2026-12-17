@@ -606,6 +606,8 @@ function openCall(sym) {
       <button class="btn ghost" id="sh-x" aria-label="Close">Close</button></div>
     <div class="bd">
       <p>${esc(c.rule)}</p>
+      ${c.split ? `<div class="flag info">Levels divided by ${esc(c.split.ratio)} for the share split on ${esc(c.split.dates.join(", "))}, which came after they were set on the ${esc(D.as_of)} close.</div>` : ""}
+      ${(D.daily?.rows[c.symbol]?.verified) ? `<div class="flag info">The ${esc(D.daily.session_date)} close was held back as unusually far from the ${esc(D.as_of)} close, then checked: ${esc(D.daily.rows[c.symbol].verified)}</div>` : ""}
       ${fl.map(f => `<div class="flag ${f[0]}">${esc(f[1])}</div>`).join("")}
       <div class="kv"><div><span>Weekly close</span><b>${px(c.last)}</b></div><div><span>Live</span><b>${q ? px(q.price) : "—"}</b></div>
         <div><span>Buy zone</span><b>${c.entry ? px(c.entry[0]) + "–" + px(c.entry[1]) : "—"}</b></div><div><span>${c.stop != null ? "Exit below" : "Revisit above"}</span><b>${px(c.stop ?? c.trigger)}</b></div>
