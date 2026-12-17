@@ -25,6 +25,9 @@ Output: ONE file data/snapshots/<YYYY-MM-DD>/<group>.json, written by a Python s
 Rules (audit-grade):
 - Copy numbers EXACTLY as the tool returned them. Do not round, estimate, interpolate, or compute anything. Missing -> null.
 - Keep time and close arrays the same length and in returned order.
+- A collection made before Friday's New York close (21:00 UTC) returns a bar for the week still trading. The loader
+  leaves out any bar whose week had not finished at the file's `retrieved_at_utc`, so the levels are dated to the last
+  completed week. If you omit that bar from the file yourself, say so in the instrument's note.
 - After writing, run a check script: valid JSON, every config symbol of your group present exactly once, len(time)==len(close) for each, closes all > 0.
 - Final message: a short table of symbol / status / contract_id / exchange / currency / n_weekly_bars, plus any notes. Do not git commit.
 

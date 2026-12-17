@@ -180,3 +180,101 @@ Two independent reviews: a code and methodology audit of this repo, and a compar
   artifact (read with ArtifactData, collection `journal`); it was also empty on 18 October, so the count of 0 stands.
   Journal entries should be counted as decisions in question 3. The one-day moves above were reconciled by hand from
   the rounded % in the alert text.
+
+### 2026-12-17 (first refresh since 11 October; run mid-week on the owner's request)
+
+Levels had been 69 days old. This run was started on a Thursday, so the levels are dated to the last completed week
+(Friday 11 December). The Saturday run on 19 December will add the week to 18 December.
+
+- **1. Accuracy.**
+
+  #### Data quality 2026-12-17 (vs 2026-10-11)
+
+  - **Accuracy:** manifest verified (7 files).
+    - identity: all rows on expected venue, currency and type
+    - snapshot vs weekly close: no gap over 10% (London x100 for pence)
+    - no weekly move over 25%
+    - contract ids unchanged
+    - SG dividend records changed: D05 +6/-0 (20250407 0.6, 20250516 0.15, 20250516 0.6, 20250814 0.15, 20250814 0.6, 20261113 0.81); O39 +3/-0 (20250425 0.16, 20250425 0.41, 20250808 0.41); Z74 +1/-1 (20261130 0.09) removed 20251120 0.082; CJLU +1/-1 (20261112 0.0274) removed 20251114 0.0271; J69U +1/-2 (20261029 0.06214) removed 20251031 0.0017, 20251031 0.05793; ME8U +2/-2 (20261103 0.0045, 20261103 0.0252) removed 20251105 0.0061, 20251105 0.0257; M44U +2/-2 (20261104 0.00791, 20261104 0.01025) removed 20251104 0.00637, 20251104 0.01178; N2IU +2/-2 (20261106 0.0002, 20261106 0.0192) removed 20251029 0.0003, 20251029 0.0198; C2PU +4/-0 (20250212 0.0061, 20250212 0.0177, 20250813 0.0225, 20250813 0.054); S63 +1/-1 (20261123 0.05) removed 20251121 0.04
+    - options: 11 underlyings, 165 contracts
+  - **Coverage:** 98/98 instruments with prices (100.0%).
+    - missing: none
+    - stale (last bar over 10 days old): none
+
+  Cross-checks beyond the quality command:
+  - Against the 11 October snapshot, every overlapping weekly bar is identical except SOXX (all 42 bars at one third:
+    the 3-for-1 split of 5 November, already in `config/splits.json`) and last-digit revisions by IBKR on five London
+    names (BA. 12 bars, ULVR 4, LLOY 2, HSBA 1, SSE 1). BA. was fetched a second time directly and matched the saved
+    bars.
+  - Against the daily closes on file, 440 weeks were compared and 13 differ: SOXX 3 (split); 9988 2, BA. 2 and SHEL 1
+    by 0.02 or less; and five A-shares for the week to 16 October. On those five the weekly bar is right and
+    `data/daily/2026-10-16.json` is wrong: IBKR's daily history now shows 600519 closing at 1324.97 on 16 October,
+    while the file holds 1329, a print taken before the Shanghai close. Today's Asia file was checked the same way and
+    matches (600519 1512).
+  - Rates: the 11 overlapping weekly bars of IRX, FVX, TNX, TYX and VIX3M matched exactly; 9 bars were appended.
+  - Older SG dividend records (2025) now come back from IBKR for D05, O39 and C2PU. The yield uses the last 365 days
+    only, so they do not change it.
+  - Options: bid is at or below ask on all 165 contracts and the chain check found 0 issues. Model value against the
+    quoted mid on the five ideas shown: within 2% on the two single puts and 7–17% on the three spreads, where the
+    far leg carries a higher implied volatility than the near leg.
+- **2. Calls vs outcomes.** The decision log is empty, so `review` has nothing to score. The 9 October calls were
+  scored against the 11 December closes instead (83 rated instruments, price only, SOXX split-adjusted):
+
+  | 9 October stance | Names | Mean return to 11 December |
+  |---|---|---|
+  | Accumulate | 12 | −15.0% |
+  | Hold | 13 | −6.6% |
+  | Watch | 26 | −3.3% |
+  | Avoid | 32 | −5.0% |
+  | All | 83 | −6.2% |
+
+  The Accumulate rule misfired on 7 of 12 names: NVDA −44.4%, SOXX −28.3%, GOOGL −23.5%, XLK −21.5%, CPER −19.4%,
+  QQQ −14.7% and SPY −9.4% all had a weekly close below their exit level. Two Hold names did too (META, NOW). Only
+  AAPL (+0.6%) and XLV (+5.1%) rose. This is one nine-week sample; it agrees with the 19-year result that the calls do
+  not forecast returns, and confidence stays LOW. The live rule is unchanged: the backtest reproduced last time's
+  result exactly, and no variant passes the adoption test.
+- **3. Blind spots and alert value.** `reports/2026-12-17/alert-review/` (levels of 9 October):
+  - The first week is as reported on 18 October: 13 conditions, 15 notices, 2 duplicates, 0 acted on.
+  - After 16 October another 130 checks ran against the same levels. "Weekly levels stale" was sent 48 times and
+    was right every time. The first-ranked coverage gap is that the weekly refresh did not run for nine weeks; it now
+    runs in a session that has the repository and the connectors.
+  - Exit-level notices were sent for ten names: GOOGL 22 October, NOW 29 October, META, NVDA and SOXX 5 November,
+    CPER 16 November, QQQ and XLK 17 November, SPY 20 November, XOM 16 December. Nine were real. SOXX was false: the
+    quote of 135.12 was post-split and the level of 455.48 pre-split. That is fixed (levels are split-adjusted from
+    the split date). XOM traded at 146.43 against a 146.82 exit and closed at 146.90.
+  - Nothing was acted on: `config/decision-log.csv` and the app's `journal` collection are both empty.
+  - Option ideas were dropped without a word for NVDA, GOOGL and QQQ: the desk had turned Avoid on them, the chain
+    held calls only, and the ideas code skipped a name with no contract of the needed right silently. Fixed below.
+- **4. Concentration.** Two names are rated Accumulate, both London-listed: LSEG (market infrastructure, max 1.7%) and
+  SSE (utilities, max 3.0%), after the 75% risk budget. SSE and NG. form one correlated cluster. Accumulate plus Hold
+  at max size is 45.3% gross. The options sleeve is one-sided: all five ideas are bearish and three of them (QQQ,
+  NVDA, GOOGL) share the US-technology driver, 2.8% of the portfolio in premium out of 4.75% used.
+- **5. Options.** Results dates are not verified for NVDA and GOOGL (no calendar credit), so treat both as spanning a
+  report. Too wide to trade and not shown: both ORCL structures, both FXI structures, the KWEB spread and the GOOGL
+  spread. Every option quote is frozen from the 16 December session; re-price before trading. 47 of 165 contracts
+  came back without greeks; the ideas do not use them.
+- **6. Coverage.** 98 of 98 instruments, none stale. NOW returned two years of bars; the A-shares 52. `prior_close`
+  was empty for 9 of 11 option underlyings. KWEB lists one regular expiry near the target. Macro: 30 of 30 official
+  series fetched on 16 December, none carried forward; HKMA HIBOR, MAS SORA and SingStat CPI are still not
+  configured. News: the BLS feed still fails (HTTP 403 on the 17 December run).
+- **Shipped this week (the one improvement): an unfinished week is no longer a weekly close.** A collection made
+  before Friday's New York close returns a bar for the week still trading. The loader now leaves out any bar whose
+  week had not finished when its file was retrieved, and names it in the instrument's `unfinished_week`
+  (`data.last_finished_week`, `tests/test_unfinished_week.py`). Without this, today's levels would have been dated
+  Friday 18 December, a day that has not happened, on Thursday-morning prices.
+- **Defects fixed, each with a test:**
+  - An underlying whose chain lacks the right the desk now needs is listed under "skipped" with the reason.
+  - Time to expiry runs from the option file's `quote_date` when it names one. Today the levels are as of 11 December
+    and the quotes are from 16 December; counting from the levels date gave 70 days where 65 remain.
+  - `docs/OPTIONS_COLLECTION.md`: which right to collect follows the current stance, not a fixed list, and the
+    underlying price must come from the same session as the quotes. Today the first pass paired Thursday pre-market
+    prints (NVDA 129.53) with Wednesday option quotes (NVDA closed at 123.28); the file now stores the 16 December
+    close as `last` and keeps the print as `premarket_last`. Puts for NVDA, GOOGL and QQQ were collected in a second
+    pass.
+- **Since the last entry, merged in pull requests 7 to 9:** a 13F holdings skill (needs a local fetch: the SEC blocks
+  cloud addresses); split-adjusted levels from the split date; a `daily-file` command that picks each session's bar
+  by date and counts a null or zero close as missing; evidence-backed release of closes held back "to check".
+- **7. Next improvement.** `data/history/weekly_long` holds prices to 9 October for everything except rates, so the
+  backtest window and the stress test's FX rate (`rate_date` 2026-10-09) are nine weeks behind. Append each week's
+  completed bars to the long history at collection time, with the same overlap check the rates file uses. Second:
+  `daily-file` should refuse a bar whose session has not closed, which is how the 16 October A-share prints got in.

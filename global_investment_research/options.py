@@ -122,7 +122,7 @@ def build_ideas(chains: dict, dec: dict, as_of: str, portfolio: float = 1_000_00
     stance = {c["symbol"]: c["stance"] for c in dec["calls"]}
     kind = {c["symbol"]: c.get("kind") for c in dec["calls"]}
     ideas, skipped = [], []
-    asof = date.fromisoformat(as_of)
+    asof = date.fromisoformat(chains.get("quote_date") or as_of)   # the session the quotes come from, when named
     chain_issues = payoff_engine.validate_chain(chains)
     flagged = {}
     for q in chain_issues:
@@ -154,6 +154,9 @@ def build_ideas(chains: dict, dec: dict, as_of: str, portfolio: float = 1_000_00
                           [(1, right, atm["strike"]), (-1, right, otm["strike"])], [atm, otm], [1, -1]))
         if single:
             cands.append(("Long call" if direction == "bull" else "Long put", [(1, right, single["strike"])], [single], [1]))
+        if not cands:
+            skipped.append({"symbol": sym, "reason": f"Decision Desk stance {st}: no {'calls' if right == 'C' else 'puts'} "
+                                                     f"in the saved chain for {exp['expiry']}"})
         for name, legs, cs, qtys in cands:
             bad = [f"{c['strike']:g}{c['right']}: {'; '.join(flagged[k])}" for c in cs
                    if (k := (sym, exp["expiry"], c["strike"], c["right"])) in flagged]

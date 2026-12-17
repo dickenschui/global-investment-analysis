@@ -1,0 +1,396 @@
+{
+ "as_of": "2026-12-17",
+ "current": "data/snapshots/2026-12-17",
+ "previous": "data/snapshots/2026-10-11",
+ "configured": 98,
+ "with_prices": 98,
+ "coverage": 1.0,
+ "status_counts": {
+  "ok": 98
+ },
+ "missing": [],
+ "stale": [],
+ "moves": [],
+ "mismatches": [],
+ "not_compared": [],
+ "contract_changes": [],
+ "dividend_changes": [
+  {
+   "symbol": "D05",
+   "added": [
+    {
+     "ex_date": "20250407",
+     "amount": 0.6,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250516",
+     "amount": 0.15,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250516",
+     "amount": 0.6,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250814",
+     "amount": 0.15,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250814",
+     "amount": 0.6,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20261113",
+     "amount": 0.81,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": []
+  },
+  {
+   "symbol": "O39",
+   "added": [
+    {
+     "ex_date": "20250425",
+     "amount": 0.16,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250425",
+     "amount": 0.41,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250808",
+     "amount": 0.41,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": []
+  },
+  {
+   "symbol": "Z74",
+   "added": [
+    {
+     "ex_date": "20261130",
+     "amount": 0.09,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251120",
+     "amount": 0.082,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "CJLU",
+   "added": [
+    {
+     "ex_date": "20261112",
+     "amount": 0.0274,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251114",
+     "amount": 0.0271,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "J69U",
+   "added": [
+    {
+     "ex_date": "20261029",
+     "amount": 0.06214,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251031",
+     "amount": 0.0017,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20251031",
+     "amount": 0.05793,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "ME8U",
+   "added": [
+    {
+     "ex_date": "20261103",
+     "amount": 0.0045,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20261103",
+     "amount": 0.0252,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251105",
+     "amount": 0.0061,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20251105",
+     "amount": 0.0257,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "M44U",
+   "added": [
+    {
+     "ex_date": "20261104",
+     "amount": 0.00791,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20261104",
+     "amount": 0.01025,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251104",
+     "amount": 0.00637,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20251104",
+     "amount": 0.01178,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "N2IU",
+   "added": [
+    {
+     "ex_date": "20261106",
+     "amount": 0.0002,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20261106",
+     "amount": 0.0192,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251029",
+     "amount": 0.0003,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20251029",
+     "amount": 0.0198,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  },
+  {
+   "symbol": "C2PU",
+   "added": [
+    {
+     "ex_date": "20250212",
+     "amount": 0.0061,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250212",
+     "amount": 0.0177,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250813",
+     "amount": 0.0225,
+     "currency": "SGD",
+     "type": "CashDividends"
+    },
+    {
+     "ex_date": "20250813",
+     "amount": 0.054,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": []
+  },
+  {
+   "symbol": "S63",
+   "added": [
+    {
+     "ex_date": "20261123",
+     "amount": 0.05,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ],
+   "removed": [
+    {
+     "ex_date": "20251121",
+     "amount": 0.04,
+     "currency": "SGD",
+     "type": "CashDividends"
+    }
+   ]
+  }
+ ],
+ "options": {
+  "underlyings": [
+   {
+    "symbol": "NVDA",
+    "contracts": 20,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "GOOGL",
+    "contracts": 20,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "AAPL",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "XOM",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "XLE",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "QQQ",
+    "contracts": 20,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "ORCL",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "GLD",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "FXI",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "KWEB",
+    "contracts": 7,
+    "expiries": [
+     "2027-02-19"
+    ]
+   }
+  ],
+  "contracts": 165,
+  "issues": [],
+  "retrieved_at_utc": "2026-12-17T10:21:39Z"
+ },
+ "identity": [],
+ "manifest": {
+  "directory": "data/snapshots/2026-12-17",
+  "status": "verified",
+  "problems": [],
+  "files": 7
+ },
+ "thresholds": {
+  "stale_days": 10,
+  "move": 0.25,
+  "mismatch": 0.1
+ }
+}
