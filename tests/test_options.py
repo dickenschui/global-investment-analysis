@@ -140,3 +140,24 @@ def test_telegram_refusal_reports_reason_without_token():
     with pytest.raises(RuntimeError) as e:
         notify.send_telegram("hi", token="SECRET123", chat_id="1", opener=opener)
     assert "chat not found" in str(e.value) and "400" in str(e.value) and "SECRET123" not in str(e.value)
+
+
+def test_underlying_without_the_needed_right_is_reported_not_dropped():
+    # The desk turned bearish on a name whose chain was collected with calls only: say so, never drop it silently.
+    chain = {"underlyings": [{"symbol": "AAA", "last": 100.0, "expiries": [{"expiry": "2026-12-18", "contracts": [
+        {"right": "C", "strike": k, "bid": b, "ask": b * 1.05, "iv": 0.30, "open_interest": 500}
+        for k, b in [(100, 6.0), (105, 3.8), (110, 2.3)]]}]}]}
+    out = O.build_ideas(chain, {"calls": [{"symbol": "AAA", "stance": "Avoid"}]}, "2026-10-09", portfolio=1_000_000)
+    assert out["ideas"] == []
+    assert [s for s in out["skipped"] if s["symbol"] == "AAA" and "no puts" in s["reason"]]
+
+
+def test_time_to_expiry_runs_from_the_quote_date_when_the_chain_names_one():
+    # A mid-week refresh dates levels to last Friday, but the option quotes are newer: count days from the quotes.
+    def chain(**extra):
+        return {**extra, "underlyings": [{"symbol": "AAA", "last": 100.0, "expiries": [{"expiry": "2026-12-18", "contracts": [
+            {"right": "C", "strike": k, "bid": b, "ask": b * 1.05, "iv": 0.30, "open_interest": 500}
+            for k, b in [(100, 6.0), (105, 3.8), (110, 2.3)]]}]}]}
+    dec = {"calls": [{"symbol": "AAA", "stance": "Accumulate"}]}
+    assert O.build_ideas(chain(), dec, "2026-10-09")["ideas"][0]["days"] == 70
+    assert O.build_ideas(chain(quote_date="2026-10-14"), dec, "2026-10-09")["ideas"][0]["days"] == 65

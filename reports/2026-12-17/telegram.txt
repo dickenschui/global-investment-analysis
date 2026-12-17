@@ -1,0 +1,44 @@
+<b>Weekly investment brief · week to 2026-12-11</b>
+Deploy 75% of the normal risk budget (Volatility elevated).
+
+⚠️ Rule confidence: LOW. On 83 instruments from 2008-01-04 to 2026-10-09, Accumulate calls returned +0.2% versus the average instrument over the next 13 weeks and Avoid calls -0.5%. Following the calls returned 8.7% a year against 9.9% for holding everything equally (worst fall -40% vs -44%). Treat Accumulate and Avoid as risk-control levels, not as return forecasts; keep a diversified core and size new positions at half the Max size until a rule passes the test.
+
+<b>Changed since last week</b>
+• Risk appetite: Volatility calm → Volatility elevated
+• Rates: Long yields rising (bond prices down-trend) → Rates: no clear trend
+• Oil: Oil in up-trend → Oil: no clear trend
+• Copper vs gold: Copper outpacing gold (growth-positive) → Gold outpacing copper (caution)
+• Credit: High-yield keeping pace with investment grade (credit calm) → High-yield lagging investment grade (credit stress building)
+• Yield curve: Curve upward-sloping, steepening → Curve upward-sloping, flattening
+• Yield curve (official): Yield curve (10y–3m) not inverted, steepening over 3 months → Yield curve (10y–3m) not inverted, flattening over 3 months
+• US credit spread: US high-yield spread tight (3.15 pp), widened 0.45 pp over 3 months → US high-yield spread moderate (3.80 pp), widened 1.15 pp over 3 months
+• US inflation: US CPI inflation 3.4% y/y (Aug 2026) → US CPI inflation 3.7% y/y (Nov 2026)
+• UK rates and inflation: UK Bank Rate 3.75%, CPIH 3.3% y/y (Aug 2026); real Bank Rate +0.45 pp → UK Bank Rate 4.00%, CPIH 3.6% y/y (Nov 2026); real Bank Rate +0.40 pp
+• US jobless claims: US initial jobless claims falling (-9.7% over 13 weeks) → US initial jobless claims falling (-7.0% over 13 weeks)
+
+<b>Markets (1w / 3m)</b>
+• US: -3.1% / -7.7% (mixed)
+• UK: -1.7% / +1.0% (up)
+• SG: -4.4% / -15.7% (down)
+• HK: -0.1% / -11.9% (down)
+• China: -1.6% / -11.3% (down)
+
+<b>Accumulate (2)</b>
+• LSEG: exit &lt; 87.62, max 1.7%
+• SSE: exit &lt; 24.31, max 3.0%
+
+<b>SG income (6–8%)</b>
+• ME8U 7.7%; add at 1.763 (7%)
+• M44U 7.4%; add at 1.038 (7%)
+• A17U 7.2%; add at 2.144 (7%)
+• N2IU 7.2%; add at 1.121 (7%)
+
+<b>Options sleeve (max 1% each, 5% total)</b>
+• QQQ Bear put spread: Buy 640P / Sell 575P 2027-02-19, $1,826/contract, PoP 40%
+• GLD Bear put spread: Buy 335P / Sell 305P 2027-02-19, $935/contract, PoP 39%
+• NVDA Bear put spread: Buy 125P / Sell 110P 2027-02-19, $630/contract, PoP 48%
+• KWEB Long put: Buy 21P 2027-02-19, $76/contract, PoP 31%
+• GOOGL Long put: Buy 255P 2027-02-19, $1,368/contract, PoP 32%
+
+<a href="https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn">Investment Desk app</a> · <a href="https://claude.ai/artifact/4VjjnbhJUG3a7Bh78RWvLf">Pack (start here)</a> · <a href="https://claude.ai/artifact/Fz1Pc2fafD3y3yA6HKm5jp">Weekly Brief</a> · <a href="https://claude.ai/artifact/SSQ1VK33aGvevMkNsappyW">Decision Desk</a> · <a href="https://claude.ai/artifact/556rrpW6C2Zb8Sjya6Z789">Options Sleeve</a> · <a href="https://claude.ai/artifact/2FxetPUFQZ5hfF7LyyiehH">Rule Evidence</a> · <a href="https://claude.ai/artifact/BdVG4ieQAZrjassRaoXWTi">Handbook</a>
+<i>Rule-based research, not personalised advice. Re-price before trading.</i>

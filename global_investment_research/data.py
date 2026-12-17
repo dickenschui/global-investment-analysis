@@ -59,11 +59,29 @@ def snapshot_integrity(directory: str | Path) -> dict:
             "files": len(integrity.covered_files(directory))}
 
 
+WEEK_CLOSE_HOUR_UTC = 21   # Friday's New York close (16:00) is 21:00 UTC in winter and 20:00 in summer
+
+
+def last_finished_week(retrieved_at_utc: str | None) -> pd.Timestamp | None:
+    """The latest week-ending Friday whose session had closed everywhere when the data was retrieved.
+
+    A weekly bar for a later week was still forming: it is not a weekly close, and using it would date the
+    levels on a Friday that has not happened. None when the retrieval time is unknown."""
+    if not retrieved_at_utc:
+        return None
+    t = pd.Timestamp(retrieved_at_utc)
+    t = t.tz_convert(None) if t.tzinfo else t
+    friday = t.to_period("W-FRI").end_time.normalize()
+    return friday if t >= friday + pd.Timedelta(hours=WEEK_CLOSE_HOUR_UTC) else friday - pd.Timedelta(days=7)
+
+
 def load_ibkr_snapshot(directory: str | Path, universe: dict) -> tuple[pd.DataFrame, dict]:
     """Read every <group>.json written by the IBKR collection step.
 
     If the directory has a manifest.json, every file must match it, otherwise ValueError names the
-    problems; without a manifest the files load as before (see `snapshot_integrity`)."""
+    problems; without a manifest the files load as before (see `snapshot_integrity`). A bar for a week
+    that had not finished when its file was retrieved is left out and named in that instrument's meta
+    (`unfinished_week`), so a mid-week collection yields levels as of the last completed week."""
     directory = Path(directory)
     check = snapshot_integrity(directory)
     if check["status"] == "failed":
@@ -103,6 +121,10 @@ def load_ibkr_snapshot(directory: str | Path, universe: dict) -> tuple[pd.DataFr
                 s = pd.Series(pd.to_numeric(closes, errors="coerce"), index=idx, name=sym)
                 if (s.dropna() <= 0).any():
                     raise ValueError(f"{sym}: non-positive close")
+                cut = last_finished_week(payload.get("retrieved_at_utc"))
+                if cut is not None and (s.index > cut).any():
+                    meta[sym]["unfinished_week"] = s.index.max().date().isoformat()
+                    s = s[s.index <= cut]
                 series[sym] = s[~s.index.duplicated(keep="last")]
     # Keep every configured instrument visible, so an absent group file or an omitted
     # row is reported as missing rather than silently shrinking the universe.
