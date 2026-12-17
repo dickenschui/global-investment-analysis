@@ -14,7 +14,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import data, decisions as D, evidence, monitor, notify
+from . import data, decisions as D, evidence, monitor, notify, splits as splits_mod
 
 SPARK_WEEKS = 53
 TOP_OPTIONS = 12
@@ -72,9 +72,12 @@ def daily_view(calls: list[dict], others: list[dict], doc: dict, levels_as_of: s
     weekly close (a London line in pence) is divided by 100; a bar that does not belong to the session date (a
     holiday, or IBKR not yet updated) is marked stale and not checked; a close further from the weekly close than
     DAILY_CHECK, or five weekly standard deviations of the instrument's own volatility if wider (VIX moves 35% in a
-    normal week), is flagged for checking instead of being used."""
+    normal week), is flagged for checking instead of being used, unless the file's "verified" map gives the evidence
+    that the move is real (no split or corporate action in IBKR's history); a verified close is checked against the
+    levels like any other."""
     session = dt.date.fromisoformat(doc["session_date"])
     expected = set(doc["instruments"]) if doc.get("instruments") else {r["symbol"] for r in calls + others}
+    verified = doc.get("verified") or {}
     rows, exceptions, stale, check = {}, [], [], []
     for r in calls + others:
         q = doc["closes"].get(r["symbol"])
@@ -89,12 +92,15 @@ def daily_view(calls: list[dict], others: list[dict], doc: dict, levels_as_of: s
         if bar is not None and (bar + dt.timedelta(hours=BAR_SHIFT_HOURS)).date() != session:
             row["stale"] = True
             stale.append(r["symbol"])
-        elif last and abs(close / last - 1) > max(DAILY_CHECK, 5 * (r.get("vol") or 0) / 52 ** 0.5):
+        elif (last and abs(close / last - 1) > max(DAILY_CHECK, 5 * (r.get("vol") or 0) / 52 ** 0.5)
+              and r["symbol"] not in verified):
             row["check"] = True
             check.append(r["symbol"])
         elif "stance" in r:
             row["flags"] = _flags(r, close, levels_as_of)
             exceptions += [{"symbol": r["symbol"], "kind": k, "text": t, "rule": rule} for k, t, rule in row["flags"]]
+        if r["symbol"] in verified and not row.get("stale"):
+            row["verified"] = verified[r["symbol"]]
         rows[r["symbol"]] = row
     order = {"crit": 0, "warn": 1, "info": 2, "good": 3}
     return {"session_date": doc["session_date"], "source": doc.get("source"), "retrieved_at_utc": doc.get("retrieved_at_utc"),
@@ -106,7 +112,7 @@ def daily_view(calls: list[dict], others: list[dict], doc: dict, levels_as_of: s
 
 def build(reports_dir: str | Path, snapshot_dir: str | Path, universe: dict,
           state_dir: str | Path | None = None, daily: str | Path | None = None,
-          overnight: str | Path | None = None) -> dict:
+          overnight: str | Path | None = None, splits: list[dict] | None = None) -> dict:
     rep, snap = Path(reports_dir), Path(snapshot_dir)
     dec = json.loads((rep / "decisions.json").read_text())
     mon = json.loads((rep / "monitor.json").read_text())
@@ -114,16 +120,19 @@ def build(reports_dir: str | Path, snapshot_dir: str | Path, universe: dict,
     bt = json.loads((rep / "backtest.json").read_text()) if (rep / "backtest.json").exists() else None
     prices, meta = data.load_ibkr_snapshot(snap, universe)
     contracts = _contracts(snap)
+    split = splits_mod.adjust(dec, mon, opt, splits)   # levels older than a split, into post-split units
 
     def spark(sym):
         s = prices[sym].dropna() if sym in prices else None
-        return [] if s is None else [float(v) for v in s.iloc[-SPARK_WEEKS:]]
+        return [] if s is None else [float(v) / split.get(sym, 1.0) for v in s.iloc[-SPARK_WEEKS:]]
 
     calls = []
     for c in dec["calls"]:
         row = {k: c.get(k) for k in ("symbol", "name", "market", "sector", "kind", "stance", "rule", "last", "entry",
                                      "stop", "stop_distance", "size", "trigger", "ret_3m", "ret_1y", "momentum", "vol",
                                      "trend")}
+        if c.get("split"):
+            row["split"] = c["split"]
         if c.get("income") and c.get("income_call"):
             inc, ic = c["income"], c["income_call"]
             row["income"] = {"yield": inc["yield"], "basis": inc.get("yield_basis"), "payments": inc.get("payments"),

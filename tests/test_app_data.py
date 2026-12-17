@@ -60,6 +60,11 @@ def test_daily_closes_are_checked_against_this_weeks_levels():
             "closes": {"2800": {"close": 25.1, "prior_close": 25.0, "bar_time": "2026-10-16T01:30:00Z"}}}
     o = app_data.daily_view(calls, others, asia)
     assert o["missing"] == ["ODD"] and list(o["rows"]) == ["2800"] and o["stale"] == []
+    # a held-back close with evidence that the move is real is judged like any other; evidence never revives a stale bar
+    v = app_data.daily_view(calls, others, doc | {"verified": {"ODD": "no split; real move", "LATE": "x"}})
+    assert v["check"] == [] and v["rows"]["ODD"]["verified"] == "no split; real move" and "check" not in v["rows"]["ODD"]
+    assert ("ODD", "crit") in {(x["symbol"], x["kind"]) for x in v["exceptions"]}
+    assert v["stale"] == ["2800", "LATE"] and "verified" not in v["rows"]["LATE"]
     move = app_data._flags({"stance": "Hold", "last": 100.0, "vol": 0.2}, 80.0, "2026-10-09")
     assert move == [["crit", "-20.0% since the 2026-10-09 close: 7.2 weekly standard deviations.", "move"]]
 

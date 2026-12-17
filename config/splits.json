@@ -1,0 +1,7 @@
+{
+  "note": "Splits that took effect after a week's levels were set (see global_investment_research/splits.py). ratio is new shares per old share: levels dated before the split are divided by it. Add an entry only with evidence, and only when the snapshot behind the levels was collected before the split.",
+  "splits": [
+    {"symbol": "SOXX", "date": "2026-11-05", "ratio": 3.0,
+     "source": "IBKR get_price_history (ONE_WEEK, include_corporate_actions) retrieved 2026-12-17: corp_actions Splits date 20261105 value 3.0, announced 20260821. Cross-check: IBKR's adjusted close for the week of 2026-10-05 is 186.4667 = 559.4 / 3, the close in data/snapshots/2026-10-11."}
+  ]
+}

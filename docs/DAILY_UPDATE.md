@@ -1,66 +1,97 @@
-# Daily after-hours publish of the Global Investment Desk
+# Daily updates of the Global Investment Desk
 
-Every weekday after the US close (16:20 New York time), the Desk at
-https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn is republished with that session's official closes.
+The Desk at https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn is republished twice every weekday:
+
+- **Post-market** (16:20 New York): that session's official closes for every instrument, with a digest.
+- **Pre-market** (08:41 New York): the Hong Kong, China and Singapore closes of the session about to open, with a digest.
 
 **What changes daily and what does not.** Only the closes change. Stances, buy zones, exits and revisit
 triggers stay those of the latest weekly refresh (`reports/<date>/`): the rules were tested on weekly closes and the
 Handbook acts on Friday's close, so a daily close below an exit is a warning for Friday, not a new decision.
-Read-only against markets: never place orders, create alerts or watchlists, or touch account tools.
+Read-only against markets: in IBKR use only `get_price_history` and `get_price_snapshot`; never place orders, create
+alerts or watchlists, or touch account tools. Copy numbers exactly; never estimate.
 
-1. **Start from main.** `git fetch origin main` and reset the working branch to it if it carries nothing unmerged.
+## Post-market update
+
+1. **Start from main.** `git fetch origin main`, check out the working branch and merge `origin/main`.
    Use the latest `reports/<date>/` and `data/snapshots/<date>/` (the newest dates).
 
-2. **Collect the closes** with the Interactive Brokers connector, in a subagent so the replies stay out of the main
-   context. For every instrument in `data/snapshots/<date>/*.json`, call `get_price_history` with its
-   `contract_id`, `exchange` and `security_type`, `step: "ONE_DAY"`, `step_count: 2`, `outside_rth: false`.
-   Copy the numbers exactly; never estimate. IBKR allows about 30 requests a minute: pace the calls and retry a
-   rate-limited one once. Write `data/daily/<session date>.json` (the New York session date):
+2. **Collect the bars**, saving each reply as it arrives so a restart loses nothing. Ask what is left:
 
-   ```json
-   {"session_date": "2026-10-16", "source": "IBKR get_price_history ONE_DAY, last two bars as returned",
-    "retrieved_at_utc": "2026-10-16T20:25:00Z",
-    "closes": {"LSEG": {"close": 87.94, "prior_close": 86.82, "bar_time": "2026-10-16T07:00:00Z"}},
-    "missing": {"XYZ": "no bars returned"}}
+   ```bash
+   .venv/bin/global-research daily-file --snapshot data/snapshots/<date> --bars <scratch>/bars-<session date>.jsonl --list
    ```
 
-   `close` and `bar_time` come from the last bar, `prior_close` from the one before. FX bars are stamped 21:15 UTC
-   on the previous day; keep the time as returned. Any instrument without a usable bar goes under `missing` with
-   the reason.
+   For each instrument listed call `get_price_history` with its `contract_id` and `security_type`,
+   `step: "ONE_DAY"`, `step_count: 3`, `outside_rth: false`. Pass the `exchange` for everything except US stocks and
+   ETFs (leave it out for those: SMART answers when a single venue does not). IBKR allows about 30 requests a
+   minute: send at most four calls at a time, and after each batch append one line per reply to the bars file:
 
-3. **Build the data file:**
+   ```json
+   {"s": "LSEG", "t": ["2026-12-15T08:00:00Z", "2026-12-16T08:00:00Z", "2026-12-17T08:00:00Z"], "c": [104.96, 105.26, 104.8]}
+   ```
+
+   `t` and `c` are the reply's `time` and `close`, copied exactly. Retry a failed call once in a later batch. Run
+   `--list` again until it prints `[]`; after a restart it lists only what is still missing.
+
+3. **Write the daily file** for the New York session date:
+
+   ```bash
+   .venv/bin/global-research daily-file --snapshot data/snapshots/<date> --bars <bars file> \
+       --session-date <session date> --out data/daily/<session date>.json
+   ```
+
+   It takes, for each instrument, the bar that belongs to that session (FX bars open the evening before; a bar
+   still forming for the next session is never used) and lists the rest as missing with the reason. It exits
+   non-zero when more than a tenth of the closes are missing: do not publish then; say what failed. If no US line
+   has a bar for the session, it was a US market holiday: publish nothing and say so in one line.
+
+4. **Build the data file:**
 
    ```bash
    .venv/bin/global-research app-data --reports reports/<date> --snapshot data/snapshots/<date> \
        --state-dir data/state --daily data/daily/<session date>.json --out app/data.json
    ```
 
-   It prints how many names were priced, the exceptions, and any lines missing, stale (no bar for that session: a holiday, or IBKR not yet updated) or
-   to check (further from the weekly close than 25%, or five weekly standard deviations if wider). Investigate every name listed as to check before publishing.
+   It prints how many names were priced, the exceptions, and any lines missing, stale (no bar for that session) or
+   **to check**: further from the weekly close than 25%, or five weekly standard deviations if wider. A name to
+   check is held back from the exit and buy-zone tests, because a unit, contract or split error looks the same as a
+   real move.
 
-4. **Publish** with the Artifact tool, as `docs/APP_UPDATE.md` step 2 describes: read the artifact, then publish
-   `app/index.html` to its URL with `files: {"data.json": "app/data.json"}`, omitting `capabilities`.
+5. **Check every name to check.** Call `get_price_history` for it with `step: "ONE_WEEK"`, `period:
+   "THREE_MONTHS"`, `include_corporate_actions: true`.
+   - No split or other corporate action since the levels' date, and the weekly closes lead to today's close: the
+     move is real. Re-run step 3 with `--verified "SYMBOL=<the evidence in one sentence>"` for each such name, then
+     step 4. A verified close is tested against the levels like any other, so a real fall through an exit shows as
+     an exit breach.
+   - A split since the levels' date: add it to `config/splits.json` with the IBKR evidence. `app-data` and the
+     hourly alerts then divide that instrument's levels by the ratio until a weekly refresh postdates the split.
+     Re-run step 4 and check the name again.
+   - Anything else (wrong contract, bad bar): leave it held back and report it.
 
-5. **Record.** Commit `data/daily/<session date>.json` and `app/data.json` to the working branch and push; they
-   ride into the next pull request. Reply in five lines or fewer: session date, names priced, exceptions (exit
-   breaches first), gaps, and the artifact link. Send nothing else: hourly alerts and the weekly email already
-   cover delivery.
+6. **Publish** with the Artifact tool: read the artifact, read its `data.json`, then publish `app/index.html` to
+   its URL with `files: {"data.json": "app/data.json"}`, omitting `capabilities`.
 
-If the connector is unavailable or more than a tenth of the closes are missing, do not publish; say what failed.
+7. **Record and send.** Commit `data/daily/<session date>.json` and `app/data.json` (and `config/splits.json` if it
+   changed) to the working branch and push; keep one open pull request from it to main. Send a digest of at most
+   five lines (session date and names priced; exit breaches first; the largest moves against the weekly levels;
+   gaps; the Desk link) to Telegram (Zapier TelegramCLIAPI send_message, chat_id 979860585, format html,
+   disable_link_preview true) and by Gmail to dickenschui@gmail.com, subject "Desk post-market · <date>".
 
-## Pre-open update (08:41 New York, weekdays)
+## Pre-market update
 
-Before the US bell the Desk is republished with the Asian closes of the session that is about to open, and the link is
-sent to the owner. The US and UK lines keep the previous session's official closes: nothing is re-priced live.
+Before the US bell the Desk is republished with the Asian closes of the session that is about to open. The US and UK
+lines keep the previous session's official closes: nothing is re-priced live.
 
-1. Start from main as above. The US file is the latest `data/daily/<date>.json` (the after-hours publish).
-2. Collect, in a subagent, today's ONE_DAY closes (step_count 2, read-only) for the Hong Kong, China and Singapore
-   instruments only: `data/snapshots/<date>/hk_cn.json` and `sg.json` (33 names). Write
-   `data/daily/<today>-asia.json` in the same form as the daily file, with one extra field, `"instruments"`: the
-   list of symbols attempted, so that only those count as missing. A closed market leaves its bars dated the previous
-   session; app-data then marks them stale and says so.
-3. Build with both files: `app-data ... --daily data/daily/<US date>.json --overnight data/daily/<today>-asia.json`.
-   Investigate anything listed as to check. Publish as in step 4 above; commit the Asia file and `app/data.json`.
-4. Send the Desk link with a digest of at most five lines (exit breaches first, then the overnight Asia flags, then
-   gaps) to Telegram (Zapier TelegramCLIAPI send_message, chat_id 979860585, format html) and by Gmail to
-   dickenschui@gmail.com, subject "Desk pre-open · <date>". On a US market holiday send one line saying so instead.
+1. Start from main as above. On a US market holiday send one line saying so and stop. The US file is the latest
+   `data/daily/<date>.json`.
+2. Collect as in step 2 above, for the Hong Kong, China and Singapore instruments only (33 names): add
+   `--groups hk_cn sg` to the `--list` command.
+3. Write `data/daily/<today>-asia.json` with `daily-file ... --groups hk_cn sg --session-date <today>`. The file
+   records the symbols attempted, so only those count as missing; a closed market's names are missing with the
+   reason.
+4. Build with both files: `app-data ... --daily data/daily/<US date>.json --overnight data/daily/<today>-asia.json`.
+   Check every name to check as in step 5 above. Publish as in step 6; commit the Asia file and `app/data.json`.
+5. Send the Desk link with a digest of at most five lines (exit breaches from the last US close first, then the
+   overnight Asia flags, then gaps and how old the US closes are) to Telegram and Gmail as above, subject
+   "Desk pre-market · <date>".

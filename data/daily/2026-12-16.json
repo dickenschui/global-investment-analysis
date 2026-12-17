@@ -1,7 +1,7 @@
 {
  "session_date": "2026-12-16",
- "source": "IBKR get_price_history ONE_DAY (step_count 3, outside_rth false), values as returned; bar chosen by session date so that no part-day bar is used",
- "retrieved_at_utc": "2026-12-17T09:24:03Z",
+ "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
+ "retrieved_at_utc": "2026-12-17T09:37:10Z",
  "closes": {
   "HYG": {
    "close": 76.08,
@@ -494,5 +494,12 @@
    "bar_time": "2026-12-15T22:15:00Z"
   }
  },
- "missing": {}
+ "missing": {},
+ "verified": {
+  "NVDA": "IBKR weekly bars with corporate actions, checked 2026-12-17: no split, only a cash dividend; weekly closes fall from 229.28 to 123.28. Real move.",
+  "NOW": "IBKR weekly bars with corporate actions, checked 2026-12-17: no corporate action since the 5-for-1 split of 2025-12-18; weekly closes fall from 140.86 to 75.91. Real move.",
+  "SOXX": "IBKR weekly bars with corporate actions, checked 2026-12-17: 3-for-1 split on 2026-11-05 applied to the levels (config/splits.json); adjusted weekly closes fall from 186.47 to 136.84. Real move.",
+  "1211": "IBKR weekly bars with corporate actions, checked 2026-12-17: none returned; weekly closes fall from 75.60 to 55.30. Real move.",
+  "300750": "IBKR weekly bars with corporate actions, checked 2026-12-17: none returned; weekly closes fall from 297.75 to 206.71. Real move."
+ }
 }
