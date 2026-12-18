@@ -1,0 +1,286 @@
+{
+ "retrieved_at_utc": "2026-12-18T18:16:33Z",
+ "levels_as_of": "2026-12-11",
+ "all": [
+  {
+   "severity": "WARN",
+   "symbol": "GOOGL",
+   "rule": "Option idea moving against",
+   "evidence": "GOOGL 282.25 vs 266.00 when the Long put was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Long put.",
+   "observed": 282.245,
+   "reference": 279.3,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Option idea moving against",
+   "evidence": "NVDA 139.09 vs 123.28 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 139.085,
+   "reference": 129.44400000000002,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "QQQ",
+   "rule": "Option idea moving against",
+   "evidence": "QQQ 675.02 vs 638.94 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 675.02,
+   "reference": 670.8870000000001,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AMZN",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AMZN 265.82 above revisit level 253.46",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 265.82,
+   "reference": 253.459,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 389.74 above revisit level 365.99",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 389.74,
+   "reference": 365.99125,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "CRWD",
+   "rule": "Revisit trigger crossed",
+   "evidence": "CRWD 254.84 above revisit level 239.93",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 254.845,
+   "reference": 239.929,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "IGV",
+   "rule": "Revisit trigger crossed",
+   "evidence": "IGV 103.68 above revisit level 101.92",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 103.68,
+   "reference": 101.916,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLC",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLC 113.59 above revisit level 110.84",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 113.59,
+   "reference": 110.84250000000002,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLRE",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLRE 44.54 above revisit level 43.63",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 44.541,
+   "reference": 43.6325,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLY",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLY 117.78 above revisit level 115.90",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 117.775,
+   "reference": 115.9,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-18T13:25:56Z; this check 2026-12-18T18:16:33Z; gap 4.8 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  }
+ ],
+ "sent": [
+  {
+   "severity": "WARN",
+   "symbol": "QQQ",
+   "rule": "Option idea moving against",
+   "evidence": "QQQ 675.02 vs 638.94 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 675.02,
+   "reference": 670.8870000000001,
+   "kind": "above",
+   "key": "QQQ|Option idea moving against",
+   "first_seen": "2026-12-18T18:16:33Z",
+   "last_seen": "2026-12-18T18:16:33Z",
+   "context": [
+    {
+     "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+     "published": "2026-12-17T20:30:00+00:00",
+     "source": "fed_press"
+    },
+    {
+     "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+     "published": "2026-12-17T16:00:00+00:00",
+     "source": "fed_press"
+    }
+   ]
+  },
+  {
+   "severity": "INFO",
+   "symbol": "IGV",
+   "rule": "Revisit trigger crossed",
+   "evidence": "IGV 103.68 above revisit level 101.92",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 103.68,
+   "reference": 101.916,
+   "kind": "above",
+   "key": "IGV|Revisit trigger crossed",
+   "first_seen": "2026-12-18T18:16:33Z",
+   "last_seen": "2026-12-18T18:16:33Z"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLY",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLY 117.78 above revisit level 115.90",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 117.775,
+   "reference": 115.9,
+   "kind": "above",
+   "key": "XLY|Revisit trigger crossed",
+   "first_seen": "2026-12-18T18:16:33Z",
+   "last_seen": "2026-12-18T18:16:33Z"
+  }
+ ],
+ "repeats": [],
+ "cleared": [
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Large daily move",
+   "evidence": "NVDA +11.6% vs prior close (+3.9 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 137.6201,
+   "reference": 123.28,
+   "kind": "move",
+   "key": "NVDA|Large daily move",
+   "first_seen": "2026-12-17T19:23:56Z",
+   "last_seen": "2026-12-17T19:23:56Z",
+   "cleared_at": "2026-12-18T18:16:33Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "QQQ",
+   "rule": "Large daily move",
+   "evidence": "QQQ +3.9% vs prior close (+2.7 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 663.97,
+   "reference": 638.94,
+   "kind": "move",
+   "key": "QQQ|Large daily move",
+   "first_seen": "2026-12-17T19:23:56Z",
+   "last_seen": "2026-12-17T19:23:56Z",
+   "cleared_at": "2026-12-18T18:16:33Z"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "SPY",
+   "rule": "Large daily move",
+   "evidence": "SPY +2.9% vs prior close (+2.9 standard deviations)",
+   "action": "Review position and options on this underlying.",
+   "observed": 716.61,
+   "reference": 696.15,
+   "kind": "move",
+   "key": "SPY|Large daily move",
+   "first_seen": "2026-12-17T19:23:56Z",
+   "last_seen": "2026-12-17T19:23:56Z",
+   "cleared_at": "2026-12-18T18:16:33Z"
+  }
+ ],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "AZN",
+  "BA.",
+  "D05",
+  "ES3",
+  "GSK",
+  "ISF",
+  "KWEB",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RR.",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "AZN",
+  "BA.",
+  "D05",
+  "ES3",
+  "GSK",
+  "ISF",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RR.",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "no_quote": [
+  "KWEB"
+ ],
+ "no_quote_reasons": {
+  "KWEB": "no Yahoo ticker in universe"
+ },
+ "news_fetched": true,
+ "news_failures": [
+  {
+   "source": "bls_releases",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "reason": "HTTPError 403: unavailable or not a valid feed"
+  }
+ ],
+ "pulse_source": "Yahoo Finance",
+ "pushed": [
+  "QQQ|Option idea moving against",
+  "IGV|Revisit trigger crossed",
+  "XLY|Revisit trigger crossed"
+ ]
+}
