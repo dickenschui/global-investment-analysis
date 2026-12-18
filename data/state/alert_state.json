@@ -40,18 +40,18 @@
   },
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
-   "first_seen": "2026-12-17T07:08:42Z",
-   "last_seen": "2026-12-17T22:56:32Z",
+   "first_seen": "2026-12-18T06:28:04Z",
+   "last_seen": "2026-12-18T06:28:04Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-17T19:23:56Z; this check 2026-12-17T22:56:32Z; gap 3.5 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-17T22:56:32Z; this check 2026-12-18T06:28:04Z; gap 7.5 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
-   "levels_as_of": "2026-10-09"
+   "levels_as_of": "2026-12-11"
   },
   "XLK|Exit level breached": {
    "severity": "URGENT",
@@ -71,42 +71,6 @@
    },
    "levels_as_of": "2026-10-09",
    "repeat_of": "2026-11-20T17:07:35Z"
-  },
-  "000333|Revisit trigger crossed": {
-   "severity": "INFO",
-   "first_seen": "2026-12-10T03:43:30Z",
-   "last_seen": "2026-12-16T06:01:58Z",
-   "notified_severity": "INFO",
-   "delivered": true,
-   "alert": {
-    "severity": "INFO",
-    "symbol": "000333",
-    "rule": "Revisit trigger crossed",
-    "evidence": "000333 93.10 above revisit level 84.05",
-    "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 93.1,
-    "reference": 84.05000000000001,
-    "kind": "above"
-   },
-   "levels_as_of": "2026-10-09"
-  },
-  "823|Revisit trigger crossed": {
-   "severity": "INFO",
-   "first_seen": "2026-12-10T03:43:30Z",
-   "last_seen": "2026-12-17T07:08:42Z",
-   "notified_severity": "INFO",
-   "delivered": true,
-   "alert": {
-    "severity": "INFO",
-    "symbol": "823",
-    "rule": "Revisit trigger crossed",
-    "evidence": "823 38.82 above revisit level 38.09",
-    "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 38.82,
-    "reference": 38.088,
-    "kind": "above"
-   },
-   "levels_as_of": "2026-10-09"
   },
   "NVDA|Option idea moving against": {
    "severity": "WARN",
@@ -307,7 +271,7 @@
    "levels_as_of": "2026-12-11"
   }
  },
- "last_run_utc": "2026-12-17T22:56:32Z",
+ "last_run_utc": "2026-12-18T06:28:04Z",
  "recent": {
   "AUD.USD|Large daily move": {
    "cleared_at": "2026-12-11T09:40:59Z",
@@ -440,6 +404,18 @@
    "first_seen": "2026-12-17T14:30:25Z",
    "notified_severity": "WARN",
    "levels_as_of": "2026-12-11"
+  },
+  "000333|Revisit trigger crossed": {
+   "cleared_at": "2026-12-18T06:28:04Z",
+   "first_seen": "2026-12-10T03:43:30Z",
+   "notified_severity": "INFO",
+   "levels_as_of": "2026-10-09"
+  },
+  "823|Revisit trigger crossed": {
+   "cleared_at": "2026-12-18T06:28:04Z",
+   "first_seen": "2026-12-10T03:43:30Z",
+   "notified_severity": "INFO",
+   "levels_as_of": "2026-10-09"
   }
  }
 }
