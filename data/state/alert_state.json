@@ -41,14 +41,14 @@
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
    "first_seen": "2026-12-18T06:28:04Z",
-   "last_seen": "2026-12-18T06:28:04Z",
+   "last_seen": "2026-12-18T13:25:56Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-17T22:56:32Z; this check 2026-12-18T06:28:04Z; gap 7.5 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-18T06:28:04Z; this check 2026-12-18T13:25:56Z; gap 7.0 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-12-11"
@@ -129,16 +129,16 @@
   "RR.|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T14:30:25Z",
-   "last_seen": "2026-12-17T14:30:25Z",
+   "last_seen": "2026-12-18T13:25:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "RR.",
     "rule": "Revisit trigger crossed",
-    "evidence": "RR. 14.04 above revisit level 13.42",
+    "evidence": "RR. 14.14 above revisit level 13.42",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 14.044,
+    "observed": 14.144,
     "reference": 13.424000000000001,
     "kind": "above"
    },
@@ -271,32 +271,8 @@
    "levels_as_of": "2026-12-11"
   }
  },
- "last_run_utc": "2026-12-18T06:28:04Z",
+ "last_run_utc": "2026-12-18T13:25:56Z",
  "recent": {
-  "AUD.USD|Large daily move": {
-   "cleared_at": "2026-12-11T09:40:59Z",
-   "first_seen": "2026-12-10T18:58:23Z",
-   "notified_severity": "WARN",
-   "levels_as_of": "2026-10-09"
-  },
-  "EUR.USD|Large daily move": {
-   "cleared_at": "2026-12-11T09:40:59Z",
-   "first_seen": "2026-12-10T18:58:23Z",
-   "notified_severity": "WARN",
-   "levels_as_of": "2026-10-09"
-  },
-  "USD.CHF|Large daily move": {
-   "cleared_at": "2026-12-11T09:40:59Z",
-   "first_seen": "2026-12-10T18:58:23Z",
-   "notified_severity": "WARN",
-   "levels_as_of": "2026-10-09"
-  },
-  "VIX|Volatility spike": {
-   "cleared_at": "2026-12-11T09:40:59Z",
-   "first_seen": "2026-12-10T18:58:23Z",
-   "notified_severity": "WARN",
-   "levels_as_of": "2026-10-09"
-  },
   "VIX|Volatility stress": {
    "cleared_at": "2026-12-14T15:31:17Z",
    "first_seen": "2026-12-10T18:58:23Z",
