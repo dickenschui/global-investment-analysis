@@ -41,14 +41,14 @@
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
    "first_seen": "2026-12-18T06:28:04Z",
-   "last_seen": "2026-12-18T18:16:33Z",
+   "last_seen": "2026-12-18T22:20:54Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-18T13:25:56Z; this check 2026-12-18T18:16:33Z; gap 4.8 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-18T18:16:33Z; this check 2026-12-18T22:20:54Z; gap 4.1 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-12-11"
@@ -271,7 +271,7 @@
    "levels_as_of": "2026-12-11"
   }
  },
- "last_run_utc": "2026-12-18T18:16:33Z",
+ "last_run_utc": "2026-12-18T22:20:54Z",
  "recent": {
   "VIX|Volatility stress": {
    "cleared_at": "2026-12-14T15:31:17Z",
