@@ -289,10 +289,8 @@ def main(argv=None) -> int:
         return 1 if bad else 0
     if args.cmd == "extend-history":
         from . import history
-        res = history.extend(args.history, args.snapshot)
-        if args.rates_bars:
-            when = args.retrieved_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            res.update(history.extend_rates(args.history, args.rates_bars, when))
+        when = args.retrieved_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        res = history.extend(args.history, args.snapshot, args.rates_bars, when)
         print(history.summary(res))
         print(f"Now run: global-research manifest {args.history}")
         return 1 if any(r["status"] == "refused" for r in res.values()) else 0

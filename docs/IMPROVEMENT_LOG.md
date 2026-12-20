@@ -363,7 +363,8 @@ hours late. Collected on a weekend, so every bar is a finished week and the leve
   finished weeks to `data/history/weekly_long`, but only to a series whose shared bars match the new data
   (`history.py`, `tests/test_extend_history.py`). It refuses a series that differs by a constant ratio (a split or
   unit change), reports last-digit restatements and keeps the stored bar, never adds a week twice, and moves the
-  file's retrieval time so the loader does not cut the new weeks off again. First run: 97 instruments gained 10
+  file's retrieval time so the loader does not cut the new weeks off again. After review it also compares week by
+  week rather than by date stamp, and stops if either folder has changed since its manifest was written. First run: 97 instruments gained 10
   weeks each and the five rate series one; BA., HSBA, LLOY, SSE and ULVR had 9 restated bars between them; SOXX
   was re-fetched in post-split prices first (847 bars). The stress test's FX date is now 2026-12-18.
 - **Defect fixed, with a test:** option underlyings that are not rated instruments (FXI, KWEB) now have a quote

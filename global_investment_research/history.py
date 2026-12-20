@@ -25,8 +25,11 @@ def extend_row(row: dict, times: list, closes: list, cut: pd.Timestamp | None) -
     """Append to one stored row the bars of (times, closes) for weeks after its last stored week that had finished
     by `cut`. The row is changed only when the returned status is 'extended'."""
     old_t, old_c = row["weekly"]["time"], row["weekly"]["close"]
-    stored = dict(zip(old_t, old_c))
-    overlap = [(t, stored[t], c) for t, c in zip(times, closes) if t in stored]
+    # Compare week by week, as the loader lines bars up: IBKR can stamp one week on different days in two requests,
+    # and a glued chart can hold a part-week bar and then the bar that closes the same week (the later one counts).
+    stored = {_week_end(t): (t, c) for t, c in zip(old_t, old_c)}
+    incoming = {_week_end(t): c for t, c in zip(times, closes)}
+    overlap = [(stored[w][0], stored[w][1], c) for w, c in sorted(incoming.items()) if w in stored]
     if not overlap:
         return {"status": "refused", "reason": "no bar in common with the stored history, so nothing to check against"}
     bad = [(t, s, c) for t, s, c in overlap if abs(c / s - 1) > REVISION_TOLERANCE]
@@ -47,6 +50,14 @@ def extend_row(row: dict, times: list, closes: list, cut: pd.Timestamp | None) -
     row["weekly"]["time"] = old_t + [t for t, _ in new]
     row["weekly"]["close"] = old_c + [c for _, c in new]
     return {"status": "extended", "added": len(new), "to": new[-1][0][:10], "overlap": len(overlap), "revised": revised}
+
+
+def _require_intact(directory: Path) -> None:
+    """A folder that no longer matches its manifest is neither read nor extended: sealing it again afterwards would
+    make the change look verified. A folder without a manifest passes, as it does in the loader."""
+    check = data.snapshot_integrity(directory)
+    if check["status"] == "failed":
+        raise ValueError(f"{directory}: integrity check failed: " + "; ".join(check["problems"]))
 
 
 def _apply(path: Path, bars: dict, retrieved_at: str | None, origin: str) -> dict:
@@ -73,33 +84,42 @@ def _apply(path: Path, bars: dict, retrieved_at: str | None, origin: str) -> dic
     return out
 
 
-def extend(history_dir: str | Path, snapshot_dir: str | Path) -> dict:
-    """Append the snapshot's completed weekly bars to every instrument group of the history directory.
-    Returns {symbol: result}. Changed files are rewritten, so write the manifest again afterwards."""
-    history_dir, snapshot_dir = Path(history_dir), Path(snapshot_dir)
+def extend(history_dir: str | Path, snapshot_dir: str | Path | None = None, rates_bars: str | Path | None = None,
+           retrieved_at: str | None = None) -> dict:
+    """Append the snapshot's completed weekly bars to every instrument group of the history directory and, when
+    `rates_bars` is given, the bars of that scratch file ({"s": symbol, "t": [times], "c": [closes]} lines,
+    retrieved at `retrieved_at`) to rates.json. Both folders are checked against their manifests before anything is
+    written. Returns {symbol: result}. Changed files are rewritten, so write the manifest again afterwards."""
+    history_dir = Path(history_dir)
+    _require_intact(history_dir)
     out = {}
-    for f in data.snapshot_files(history_dir):
-        src = snapshot_dir / f.name
-        origin = f"snapshot {snapshot_dir.name}"
-        if not src.exists():
-            rows = json.loads(f.read_text(encoding="utf-8"))["instruments"]
-            out.update({r["symbol"]: {"status": "refused", "reason": f"no {f.name} in {origin}"} for r in rows})
-            continue
-        snap = json.loads(src.read_text(encoding="utf-8"))
-        bars = {r["symbol"]: (r["weekly"]["time"], r["weekly"]["close"]) for r in snap.get("instruments") or []
-                if r.get("weekly")}
-        out.update(_apply(f, bars, snap.get("retrieved_at_utc"), origin))
+    if snapshot_dir is not None:
+        snapshot_dir = Path(snapshot_dir)
+        _require_intact(snapshot_dir)
+        for f in data.snapshot_files(history_dir):
+            src = snapshot_dir / f.name
+            origin = f"snapshot {snapshot_dir.name}"
+            if not src.exists():
+                rows = json.loads(f.read_text(encoding="utf-8"))["instruments"]
+                out.update({r["symbol"]: {"status": "refused", "reason": f"no {f.name} in {origin}"} for r in rows})
+                continue
+            snap = json.loads(src.read_text(encoding="utf-8"))
+            bars = {r["symbol"]: (r["weekly"]["time"], r["weekly"]["close"]) for r in snap.get("instruments") or []
+                    if r.get("weekly")}
+            out.update(_apply(f, bars, snap.get("retrieved_at_utc"), origin))
+    if rates_bars is not None:
+        bars = {}
+        for line in Path(rates_bars).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                bars[r["s"]] = (r["t"], r["c"])
+        out.update(_apply(history_dir / RATES_FILE, bars, retrieved_at, f"IBKR weekly bars retrieved {retrieved_at}"))
     return out
 
 
 def extend_rates(history_dir: str | Path, bars_file: str | Path, retrieved_at: str) -> dict:
-    """The same for rates.json, from a scratch file of {"s": symbol, "t": [times], "c": [closes]} lines."""
-    bars = {}
-    for line in Path(bars_file).read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            r = json.loads(line)
-            bars[r["s"]] = (r["t"], r["c"])
-    return _apply(Path(history_dir) / RATES_FILE, bars, retrieved_at, f"IBKR weekly bars retrieved {retrieved_at}")
+    """rates.json alone, from a scratch file of bars."""
+    return extend(history_dir, None, bars_file, retrieved_at)
 
 
 def summary(results: dict) -> str:

@@ -61,12 +61,14 @@ Copy `time` and `close` verbatim. Use closes only: the high and low fields carry
    .venv/bin/global-research manifest data/history/weekly_long
    ```
 
-   The command appends only finished weeks, and only to a series whose shared bars match the new data. For the rates
-   a short fetch is enough (`step_count 6`): it needs a few stored weeks to check against, not the whole series.
+   The command appends only finished weeks, and only to a series whose shared weeks match the new data (compared
+   week by week, so a bar stamped on another day of the same week is still checked). It first checks both folders
+   against their manifests and stops if either has changed since it was sealed. For the rates a short fetch is
+   enough (`step_count 6`): it needs a few stored weeks to check against, not the whole series.
    A non-zero exit lists the instruments it refused and why. "A split or unit change" means IBKR has restated the
-   whole series: fetch that instrument again with `step_count 1000`, replace its stored bars and say so in its note
-   (SOXX, 3-for-1 on 5 November 2026, was replaced this way on 20 December). Last-digit restatements of old bars are
-   listed and the stored bar is kept. The backtest and the stress test read this folder, so a week skipped here
+   whole series: fetch that instrument again with `step_count 1000`, replace its stored bars, say so in its note
+   and write the history manifest again before running the command (SOXX, 3-for-1 on 5 November 2026, was replaced
+   this way on 20 December). Last-digit restatements of old bars are listed and the stored bar is kept. The backtest and the stress test read this folder, so a week skipped here
    leaves both a week behind.
 3. `global-research quality --snapshot data/snapshots/<date> --previous data/snapshots/<last week> --out reports/<date>/quality`.
    A non-zero exit means a changed file or an identity problem (wrong venue, currency, type or contract id): fix it before
