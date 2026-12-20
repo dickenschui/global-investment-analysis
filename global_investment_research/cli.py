@@ -229,6 +229,12 @@ def main(argv=None) -> int:
     mf = sub.add_parser("manifest", help="write (or --verify) SHA-256 manifests for snapshot/history directories")
     mf.add_argument("dirs", nargs="+")
     mf.add_argument("--verify", action="store_true")
+    eh = sub.add_parser("extend-history", help="append the snapshot's completed weekly bars to the long history, "
+                                               "after checking every bar the two share")
+    eh.add_argument("--snapshot", required=True)
+    eh.add_argument("--history", default=HISTORY_DIR)
+    eh.add_argument("--rates-bars", help='scratch file of {"s", "t", "c"} lines for rates.json')
+    eh.add_argument("--retrieved-at", help="when --rates-bars was retrieved, UTC ISO (default: now)")
     qa = sub.add_parser("quality", help="weekly data-quality review: coverage, staleness, cross-checks, identity, manifest")
     qa.add_argument("--snapshot", required=True)
     qa.add_argument("--previous", help="last week's snapshot directory, for contract and dividend changes")
@@ -281,6 +287,15 @@ def main(argv=None) -> int:
                 path = integrity.write_manifest(d)
                 print(f"{path}: {len(json.loads(path.read_text())['files'])} files")
         return 1 if bad else 0
+    if args.cmd == "extend-history":
+        from . import history
+        res = history.extend(args.history, args.snapshot)
+        if args.rates_bars:
+            when = args.retrieved_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            res.update(history.extend_rates(args.history, args.rates_bars, when))
+        print(history.summary(res))
+        print(f"Now run: global-research manifest {args.history}")
+        return 1 if any(r["status"] == "refused" for r in res.values()) else 0
     if args.cmd == "quality":
         from . import quality
         rev = quality.review(args.snapshot, args.previous, universe)

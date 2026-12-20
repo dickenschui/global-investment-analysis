@@ -35,7 +35,9 @@ Rules (audit-grade):
 
 Refresh `data/history/weekly_long/rates.json` each week so the monitor's curve readings stay current
 (the monitor skips them and says "refresh rates.json" when the file ends more than 10 days before the snapshot).
-Call `get_price_history` with security_type IND, exchange CBOE, step ONE_WEEK, step_count 1000, outside_rth false for:
+Call `get_price_history` with security_type IND, exchange CBOE, step ONE_WEEK, step_count 6, outside_rth false for
+each series below, save `time` and `close` as one `{"s","t","c"}` line per series in a scratch file, and pass that
+file to `extend-history --rates-bars` (see "Seal and check"). Use step_count 1000 only to rebuild a series:
 
 | Symbol | contract_id | Series | Scale |
 |---|---|---|---|
@@ -45,16 +47,29 @@ Call `get_price_history` with security_type IND, exchange CBOE, step ONE_WEEK, s
 | TYX | 416933 | 30-year Treasury yield | ten times the yield in percent |
 | VIX3M | 47511905 | 3-month S&P 500 volatility | points |
 
-Copy `time` and `close` verbatim (record schema as in the existing file). Use closes only: the high and low
-fields carry bad prints. `curve.load_rates` rejects a yield above 25%, which catches a lost ×10 scale.
+Copy `time` and `close` verbatim. Use closes only: the high and low fields carry bad prints. `curve.load_rates` rejects a yield above 25%, which catches a lost ×10 scale.
 
 ## Seal and check the week's data (main session, after everything above)
 
 1. `global-research manifest data/snapshots/<date>` once every file, including `options.json`, is written.
-   A file added later counts as "extra" and the loader then refuses the folder. After refreshing `rates.json`,
-   re-run `global-research manifest data/history/weekly_long`.
-2. `global-research quality --snapshot data/snapshots/<date> --previous data/snapshots/<last week> --out reports/<date>/quality`.
+   A file added later counts as "extra" and the loader then refuses the folder.
+2. Bring the long history up to the same week, then seal it:
+
+   ```bash
+   .venv/bin/global-research extend-history --snapshot data/snapshots/<date> \
+       --rates-bars <scratch file of {"s","t","c"} lines for IRX, FVX, TNX, TYX, VIX3M>
+   .venv/bin/global-research manifest data/history/weekly_long
+   ```
+
+   The command appends only finished weeks, and only to a series whose shared bars match the new data. For the rates
+   a short fetch is enough (`step_count 6`): it needs a few stored weeks to check against, not the whole series.
+   A non-zero exit lists the instruments it refused and why. "A split or unit change" means IBKR has restated the
+   whole series: fetch that instrument again with `step_count 1000`, replace its stored bars and say so in its note
+   (SOXX, 3-for-1 on 5 November 2026, was replaced this way on 20 December). Last-digit restatements of old bars are
+   listed and the stored bar is kept. The backtest and the stress test read this folder, so a week skipped here
+   leaves both a week behind.
+3. `global-research quality --snapshot data/snapshots/<date> --previous data/snapshots/<last week> --out reports/<date>/quality`.
    A non-zero exit means a changed file or an identity problem (wrong venue, currency, type or contract id): fix it before
    running the monitor. Paste `quality.md` into the week's Improvement Log entry (questions 1 and 6).
-3. Before the monitor, bring in the latest official macro snapshot from the default branch
+4. Before the monitor, bring in the latest official macro snapshot from the default branch
    (`git fetch origin main && git checkout origin/main -- data/macro`), where the daily workflow commits it.

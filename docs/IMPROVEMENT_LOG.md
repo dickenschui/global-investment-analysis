@@ -18,7 +18,7 @@ below, appends an entry here and ships **one** improvement (code, data or rule) 
 | Breadth beyond the monitored names | **Partial** | 9–15 names per market is a thin breadth sample | Add equal-weight ETFs (RSP) and advance/decline via IBKR | Medium |
 | News and sentiment | **Missing** | Explains exceptions in hourly alerts | Bigdata.com search/sentiment (needs credit) | Medium |
 | Positioning: short interest, futures positioning (COT), put/call ratios | **Missing** | Crowding risk | IBKR option volumes; CFTC (blocked) | Low |
-| Longer price history | **Full universe 2026-10-11**: all 98 instruments, up to 1,000 weekly bars each, plus the 13-week T-bill (IRX) | Backtest through 2008, 2011, 2018, 2020 and 2022 | IBKR `step_count` weekly bars | — |
+| Longer price history | **Full universe 2026-10-11**: all 98 instruments, up to 1,000 weekly bars each, plus the 13-week T-bill (IRX). **Extended every week from 2026-12-20** (`extend-history`) | Backtest through 2008, 2011, 2018, 2020 and 2022 | IBKR `step_count` weekly bars | — |
 | Total return (dividends in) | **Missing** for equities | Understates income names | IBKR corporate actions for all stocks | Medium |
 | Live and delayed quotes | **Delayed / frozen at weekends** | Option prices must be re-checked live | IBKR market-data subscription | Note only |
 
@@ -278,3 +278,99 @@ Levels had been 69 days old. This run was started on a Thursday, so the levels a
   backtest window and the stress test's FX rate (`rate_date` 2026-10-09) are nine weeks behind. Append each week's
   completed bars to the long history at collection time, with the same overlap check the rates file uses. Second:
   `daily-file` should refuse a bar whose session has not closed, which is how the 16 October A-share prints got in.
+
+### 2026-12-20 (week to 18 December; the long history now moves with the weekly data)
+
+The Saturday run was delivered to this session while it was not running and started on Sunday evening, about 36
+hours late. Collected on a weekend, so every bar is a finished week and the levels are as of Friday 18 December.
+
+- **1. Accuracy.**
+
+  #### Data quality 2026-12-20 (vs 2026-12-17)
+
+  - **Accuracy:** manifest verified (7 files).
+    - identity: all rows on expected venue, currency and type
+    - snapshot vs weekly close: no gap over 10% (London x100 for pence)
+    - weekly moves over 25% (check before acting): VIX 23.25 -> 17.39 (-25.2%, 2026-12-14)
+    - contract ids unchanged
+    - SG dividend records changed: D05 +0/-6 removed 20250407 0.6, 20250516 0.15, 20250516 0.6, 20250814 0.15, 20250814 0.6, 20251113 0.75; O39 +0/-3 removed 20250425 0.16, 20250425 0.41, 20250808 0.41; C2PU +0/-4 removed 20250212 0.0061, 20250212 0.0177, 20250813 0.0225, 20250813 0.054
+    - options: 11 underlyings, 161 contracts
+  - **Coverage:** 98/98 instruments with prices (100.0%).
+    - missing: none
+    - stale (last bar over 10 days old): none
+
+  Cross-checks beyond the quality command:
+  - The VIX move is real: the quote snapshot shows 17.39 too, after a week in which SPY rose 3.1%.
+  - Against the 17 December snapshot every shared finished week is identical, except 15 last-digit restatements on
+    BA. (17.115 back to 17.116, the value stored in October).
+  - Against the daily closes on file, 440 weeks compared and 12 differ, all known: SOXX 3 (pre-split daily files),
+    9988 2, BA. 1 and SHEL 1 by 0.02 or less, and the five A-share prints of 16 October. There is no daily file for 17
+    or 18 December (see question 3), so Friday's weekly closes were checked against the quote snapshot instead.
+  - Quote against last weekly close: 52 of 98 are identical. The 15 London quotes are last trades in pence and sit
+    0.05% to 0.9% from the official close. 18 US quotes are after-hours or weekend prints. 13 US funds carry a
+    reference close below Friday's close; the daily bars for DBA, UUP and XLE confirm the weekly close (26.24, 30.49,
+    60.05), so the weekly bars are right and the quote has been marked down ahead of Monday (question 3).
+  - Four sector funds (XLK, XLF, XLU, XLB) came back with two years for a one-year request. The earlier year carries
+    a half-price bar on 2025-12-01 for XLK, XLU and XLB (73.3 against 146.6 in the long history). The snapshot keeps
+    the requested year as `weekly` and stores the other 53 bars, as returned, under `weekly_outside_request`.
+  - SOXX long history: all 837 stored bars were exactly 3 times the re-fetched ones, and the 52 bars shared with
+    this week's one-year series are identical. Rates: 7 shared weeks matched.
+  - Options: bid is at or below ask on all 161 contracts. The chain check flags one contract (XLE 2027-02-19 72C, an
+    ask with no bid); no idea uses it. Model value against the quoted mid on the four ideas: NVDA −3%, GOOGL +7%,
+    GLD +9%, SPY +28%. The SPY spread sells a put 10% below the market, where implied volatility is far above the
+    at-the-money level the model uses.
+- **2. Calls vs outcomes.** The decision log is empty. The 11 December calls against the 18 December closes (83
+  names, price only): Accumulate (2) −0.0%, Hold (11) +2.2%, Watch (30) +0.8%, Avoid (40) +1.5%, all +1.3%. No
+  Accumulate or Hold name closed the week below its exit. Avoid was wrong on the week's leaders: ORCL +24.0%, SOXX
+  +11.2%, NVDA +10.7%, XLK +7.8%, QQQ +5.8%. The bearish option ideas sent on Thursday moved against at once: from
+  the 16 December close to the 18 December close NVDA rose 14.6%, GOOGL 6.2% and QQQ 6.1% (KWEB +0.8%, GLD −0.3%).
+  One week proves nothing about the rule, but it is a fair picture of what LOW confidence means. The backtest now
+  runs to 18 December: following the calls 8.2% a year against 9.5% for equal weight, and no variant passes the
+  adoption test (the pullback rule wins both halves and two of three thirds, active t 0.68). The live rule is
+  unchanged.
+- **3. Blind spots and alert value.** `reports/2026-12-20/alert-review/` (levels of 11 December, live on GitHub from
+  Thursday 17 December):
+  - 7 checks ran between Thursday 14:30 and Friday 22:20 UTC. 15 conditions, 15 notices, no duplicates, all pushed.
+    At Friday's close 14 were verified and 1 refuted (EUR.GBP, a one-day move that reversed).
+  - "Option idea moving against" fired for NVDA, GOOGL and QQQ and all three were right. Eight revisit triggers
+    fired and all eight held at the close (AMZN, AVGO, CRWD, IGV, RR., XLC, XLRE, XLY). Nothing was acted on: the
+    decision log and the app's journal are empty.
+  - **Missed: the Desk went two sessions without an update.** Thursday's post-market, Friday's pre-market and
+    post-market runs and Saturday's weekly run were all delivered to a session that was not running, and nothing
+    said so. The hourly job on GitHub kept working, which is why the alerts above exist. This ranks first.
+  - **No quote for KWEB in 7 of 7 checks**, so its option idea could not be watched. Fixed below.
+  - **Distributions going ex on Monday 21 December.** The quote feed's reference close sits below Friday's close for
+    13 US funds: DBA −3.1%, UUP −2.3%, XLRE −1.0%, XLB and XLU −0.8%, XLE −0.7%, XLV and XLF −0.4%, XLI and XLC −0.3%,
+    XLY and QQQ −0.2%, XLK −0.15%. IBKR lists no record for this year yet; last year's went ex on 22 December (DBA
+    0.91237, UUP 0.92686). Levels are price-only, so Monday's close will read these as falls. No exit is in reach
+    (XLY is the only Hold among them, 4.9% above its exit), but the dollar reading uses UUP.
+  - BLS feed: HTTP 403 on 4 of 4 fetches. World Bank GDP for Singapore and Hong Kong timed out on 18 December and
+    was carried forward.
+- **4. Concentration.** Five names are rated Accumulate, 12.2% of the portfolio at max size after the 75% budget.
+  Three are China A-shares (000333, 600519, 600900: 7.2%, 59% of the list) while the desk's own market reading says
+  to underweight China A-shares and its proxy 3188 is Avoid. Two are utilities (600900, SSE: 6.3%, 51%). Both are
+  over the 30% line. The options sleeve is again one-sided: four bearish ideas, 3.8% of the 5% cap.
+- **5. Options.** Results dates for GOOGL and NVDA are not verified: treat both as spanning a report. Too wide and
+  not shown: the NVDA spread, both FXI structures and both KWEB structures. Quotes are frozen from the 18 December
+  close. Volume came back empty for all 161 contracts and greeks for 30 (XLE 14, FXI 10, ORCL 6); the ideas use
+  neither. Greeks on deep in-the-money SPY and QQQ puts are plainly wrong as returned (delta beyond −1) and are
+  stored as returned.
+- **6. Coverage.** 98 of 98 instruments, none stale. `prior_close` was empty for 54 quotes. KWEB lists one regular
+  expiry near the target. Macro: 30 of 30 series present, 2 carried forward. HKMA HIBOR, MAS SORA and SingStat CPI
+  are still not configured.
+- **Shipped this week (the one improvement): `extend-history`.** The long history stood still after 11 October, so
+  the backtest window and the stress test's FX rate were ten weeks old. The new command appends each snapshot's
+  finished weeks to `data/history/weekly_long`, but only to a series whose shared bars match the new data
+  (`history.py`, `tests/test_extend_history.py`). It refuses a series that differs by a constant ratio (a split or
+  unit change), reports last-digit restatements and keeps the stored bar, never adds a week twice, and moves the
+  file's retrieval time so the loader does not cut the new weeks off again. First run: 97 instruments gained 10
+  weeks each and the five rate series one; BA., HSBA, LLOY, SSE and ULVR had 9 restated bars between them; SOXX
+  was re-fetched in post-split prices first (847 bars). The stress test's FX date is now 2026-12-18.
+- **Defect fixed, with a test:** option underlyings that are not rated instruments (FXI, KWEB) now have a quote
+  ticker (`option_underlyings` in `config/universe.json`), so the hourly check can watch their ideas.
+- **Collection rules tightened:** the option brief now covers weekend quotes (QQQ's reference close was 676.72
+  against a Friday close of 677.9) and names the stored field `snapshot_last`.
+- **7. Next improvement.** A monitor notice on GitHub when the Desk's newest daily file is older than the last
+  completed US session, in the same way "Weekly levels stale" works: this week two sessions went by unseen. Then:
+  `daily-file` should refuse a bar whose session has not closed, and distributions should be marked on their ex-date
+  so a price-only level is not read as a fall.

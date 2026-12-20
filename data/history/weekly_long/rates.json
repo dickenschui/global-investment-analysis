@@ -1,7 +1,7 @@
 {
  "group": "rates",
  "source": "Interactive Brokers via MCP",
- "retrieved_at_utc": "2026-12-17T10:06:30Z",
+ "retrieved_at_utc": "2026-12-20T20:50:00Z",
  "instruments": [
   {
    "symbol": "IRX",
@@ -10,7 +10,7 @@
    "currency": "USD",
    "security_type": "IND",
    "status": "ok",
-   "note": "CBOE 13-week T-bill yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim. Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.",
+   "note": "CBOE 13-week T-bill yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim. Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.; extended with 1 weekly bars to 2026-12-14 from IBKR weekly bars retrieved 2026-12-20T20:50:00Z (7 overlapping bars checked)",
    "weekly": {
     "time": [
      "2009-08-12T00:00:00Z",
@@ -918,7 +918,8 @@
      "2026-11-16T00:00:00Z",
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
-     "2026-12-07T00:00:00Z"
+     "2026-12-07T00:00:00Z",
+     "2026-12-14T00:00:00Z"
     ],
     "close": [
      1.7,
@@ -1826,7 +1827,8 @@
      41.22,
      41.53,
      42.18,
-     42.45
+     42.45,
+     42.9
     ]
    }
   },
@@ -1837,7 +1839,7 @@
    "currency": "USD",
    "security_type": "IND",
    "status": "ok",
-   "note": "CBOE 10-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.",
+   "note": "CBOE 10-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.; extended with 1 weekly bars to 2026-12-14 from IBKR weekly bars retrieved 2026-12-20T20:50:00Z (7 overlapping bars checked)",
    "weekly": {
     "time": [
      "2009-08-12T00:00:00Z",
@@ -2745,7 +2747,8 @@
      "2026-11-16T00:00:00Z",
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
-     "2026-12-07T00:00:00Z"
+     "2026-12-07T00:00:00Z",
+     "2026-12-14T00:00:00Z"
     ],
     "close": [
      35.58,
@@ -3653,7 +3656,8 @@
      49.12,
      49.36,
      50.22,
-     48.83
+     48.83,
+     49.79
     ]
    }
   },
@@ -3664,7 +3668,7 @@
    "currency": "USD",
    "security_type": "IND",
    "status": "ok",
-   "note": "CBOE 5-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.",
+   "note": "CBOE 5-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.; extended with 1 weekly bars to 2026-12-14 from IBKR weekly bars retrieved 2026-12-20T20:50:00Z (7 overlapping bars checked)",
    "weekly": {
     "time": [
      "2009-08-12T00:00:00Z",
@@ -4572,7 +4576,8 @@
      "2026-11-16T00:00:00Z",
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
-     "2026-12-07T00:00:00Z"
+     "2026-12-07T00:00:00Z",
+     "2026-12-14T00:00:00Z"
     ],
     "close": [
      24.98,
@@ -5480,7 +5485,8 @@
      47.01,
      47.46,
      48.59,
-     47.34
+     47.34,
+     48.18
     ]
    }
   },
@@ -5491,7 +5497,7 @@
    "currency": "USD",
    "security_type": "IND",
    "status": "ok",
-   "note": "CBOE 30-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.",
+   "note": "CBOE 30-year Treasury yield index (quoted x10). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.; extended with 1 weekly bars to 2026-12-14 from IBKR weekly bars retrieved 2026-12-20T20:50:00Z (7 overlapping bars checked)",
    "weekly": {
     "time": [
      "2009-08-12T00:00:00Z",
@@ -6399,7 +6405,8 @@
      "2026-11-16T00:00:00Z",
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
-     "2026-12-07T00:00:00Z"
+     "2026-12-07T00:00:00Z",
+     "2026-12-14T00:00:00Z"
     ],
     "close": [
      44.06,
@@ -7307,7 +7314,8 @@
      53.03,
      53.25,
      53.78,
-     52.67
+     52.67,
+     53.72
     ]
    }
   },
@@ -7318,7 +7326,7 @@
    "currency": "USD",
    "security_type": "IND",
    "status": "ok",
-   "note": "CBOE S&P 500 3-month volatility index (points). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.",
+   "note": "CBOE S&P 500 3-month volatility index (points). get_price_history step_count=1000 ONE_WEEK; chart_start 1999-03-16T00:00:00Z; 897 bars verbatim; closes only (high/low carry bad prints). Extended on 2026-12-17: 9 weekly bars (2026-10-12 to 2026-12-07) appended verbatim from get_price_history ONE_WEEK step_count 15; the 11 overlapping bars matched the stored closes exactly; the unfinished week of 2026-12-14 is omitted.; extended with 1 weekly bars to 2026-12-14 from IBKR weekly bars retrieved 2026-12-20T20:50:00Z (7 overlapping bars checked)",
    "weekly": {
     "time": [
      "2009-08-12T00:00:00Z",
@@ -8226,7 +8234,8 @@
      "2026-11-16T00:00:00Z",
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
-     "2026-12-07T00:00:00Z"
+     "2026-12-07T00:00:00Z",
+     "2026-12-14T00:00:00Z"
     ],
     "close": [
      27.2,
@@ -9134,7 +9143,8 @@
      30.94,
      23.82,
      22.54,
-     24.22
+     24.22,
+     20.29
     ]
    }
   }

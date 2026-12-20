@@ -12,10 +12,13 @@ new weekly bars first to get the stances. For any other stance collect the right
 comparable. On 2026-12-17 NVDA, GOOGL and QQQ had turned Avoid with only calls on file, and their ideas were dropped
 without a word; the ideas now report a missing right, but the collection should not rely on that.
 
-One timestamp for price and quotes: when the option quotes are frozen from an earlier session (top_status
-FROZEN or FROZEN_DELAYED) and the underlying snapshot is a later pre-market print, store that session's close from
-the daily bar as `last`, keep the print as `premarket_last`, name the source in `last_basis`, and set the top-level
-`quote_date` to that session ("YYYY-MM-DD"). Time to expiry is counted from `quote_date` when it is present.
+One timestamp for price and quotes: option quotes collected outside market hours are frozen from the last session
+(top_status FROZEN or FROZEN_DELAYED), while the underlying snapshot can be a later print: pre-market, after-hours,
+or at a weekend a reference close already marked down for a distribution going ex on Monday (on 2026-12-20: QQQ
+676.72 against a Friday close of 677.9). Store that session's close from the weekly or daily bar as `last`, keep the
+snapshot's own value as `snapshot_last` (`premarket_last` in the 2026-12-17 file), name the source in `last_basis`,
+and set the top-level `quote_date` to that session ("YYYY-MM-DD"). Time to expiry is counted from `quote_date`
+when it is present.
 
 For each underlying:
 1. Resolve the contract and get the underlying last price (get_price_snapshot "last","prior_close").
