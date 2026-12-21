@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "retrieved_at": "2026-12-21T15:56:49Z",
+ "retrieved_at": "2026-12-21T18:52:05Z",
  "series": {
   "DGS3MO": {
    "id": "DGS3MO",
@@ -29011,7 +29011,7 @@
    "purpose": "EUR/USD cross for USD exposure and GBP/USD derivation",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-21T16:01:58Z",
+   "retrieved_at": "2026-12-21T18:56:48Z",
    "status": "ok",
    "observations": [
     {
@@ -31036,13 +31036,9 @@
    "purpose": "Singapore dollar for the SG income sleeve",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.SGD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-18T18:25:28Z",
+   "retrieved_at": "2026-12-21T18:57:00Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2025-01-07",
-     "value": 1.415
-    },
     {
      "date": "2025-01-08",
      "value": 1.4096
@@ -33038,16 +33034,18 @@
     {
      "date": "2026-12-18",
      "value": 1.3933
+    },
+    {
+     "date": "2026-12-21",
+     "value": 1.3934
     }
    ],
    "latest": {
-    "date": "2026-12-18",
-    "value": 1.3933
+    "date": "2026-12-21",
+    "value": 1.3934
    },
-   "sha256": "98f10c9a1b10bed13e7d95289b1d3fc5a9ef963cd1a234fe3dce73ea6531f56a",
-   "bytes": 111287,
-   "carried_forward": true,
-   "last_error": "fetch failed: TimeoutError: The read operation timed out"
+   "sha256": "98e811a5fcd9382dad9268d07b71f4812b4926dcc93af4ebaa7704830f14e21a",
+   "bytes": 111288
   },
   "ECB_HKD_EUR": {
    "id": "ECB_HKD_EUR",
@@ -33063,13 +33061,9 @@
    "purpose": "Hong Kong dollar (pegged to USD) for HK holdings",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.HKD.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-18T18:25:30Z",
+   "retrieved_at": "2026-12-21T18:57:24Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2025-01-07",
-     "value": 8.0824
-    },
     {
      "date": "2025-01-08",
      "value": 8.0018
@@ -35065,16 +35059,18 @@
     {
      "date": "2026-12-18",
      "value": 8.3868
+    },
+    {
+     "date": "2026-12-21",
+     "value": 8.384
     }
    ],
    "latest": {
-    "date": "2026-12-18",
-    "value": 8.3868
+    "date": "2026-12-21",
+    "value": 8.384
    },
-   "sha256": "7e7495f31783f9ae16deea51652186cbc9f5795e244135de9210cf190040eaf3",
-   "bytes": 111279,
-   "carried_forward": true,
-   "last_error": "fetch failed: TimeoutError: The read operation timed out"
+   "sha256": "7a7f83e40ecae471e8a4a17289e4ad3d1c18a0d3dacb5440b47329d4765ad2aa",
+   "bytes": 111278
   },
   "ECB_CNY_EUR": {
    "id": "ECB_CNY_EUR",
@@ -35090,13 +35086,9 @@
    "purpose": "Chinese renminbi for China holdings",
    "verified": true,
    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.CNY.EUR.SP00.A?format=csvdata&lastNObservations=500",
-   "retrieved_at": "2026-12-18T18:25:32Z",
+   "retrieved_at": "2026-12-21T18:57:43Z",
    "status": "ok",
    "observations": [
-    {
-     "date": "2025-01-07",
-     "value": 7.6142
-    },
     {
      "date": "2025-01-08",
      "value": 7.5413
@@ -37092,16 +37084,18 @@
     {
      "date": "2026-12-18",
      "value": 7.1757
+    },
+    {
+     "date": "2026-12-21",
+     "value": 7.1782
     }
    ],
    "latest": {
-    "date": "2026-12-18",
-    "value": 7.1757
+    "date": "2026-12-21",
+    "value": 7.1782
    },
-   "sha256": "6e3292ae4df5da0aa14a17e889220a527340f7b3a46861d54d17b9aace10178e",
-   "bytes": 116272,
-   "carried_forward": true,
-   "last_error": "fetch failed: TimeoutError: The read operation timed out"
+   "sha256": "53c451fd1e886bf93b56ae77b9f85cf2d0a4aba96eeb32a1ba2a6b795188ffd8",
+   "bytes": 116272
   },
   "BOE_IUDBEDR": {
    "id": "BOE_IUDBEDR",
@@ -37113,7 +37107,7 @@
    "purpose": "UK Bank Rate (official policy rate)",
    "verified": true,
    "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=17/Dec/2023&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
-   "retrieved_at": "2026-12-21T16:05:00Z",
+   "retrieved_at": "2026-12-21T18:57:43Z",
    "status": "ok",
    "observations": [
     {
@@ -40178,7 +40172,7 @@
    "purpose": "UK 10-year nominal zero-coupon gilt yield (BoE yield-curve estimate); UK discount rate",
    "verified": true,
    "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=17/Dec/2023&Dateto=now&SeriesCodes=IUDMNZC&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:43Z",
    "status": "ok",
    "observations": [
     {
@@ -43240,7 +43234,7 @@
    "purpose": "UK CPIH annual rate (CPI including owner-occupiers' housing costs); headline UK inflation measure",
    "verified": true,
    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l55o/mm23/data",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -45082,7 +45076,7 @@
    "purpose": "UK CPI annual rate (the Bank of England's 2% target measure); cross-check for CPIH",
    "verified": true,
    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -46924,7 +46918,7 @@
    "purpose": "Primary-source 3-month Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -47914,7 +47908,7 @@
    "purpose": "Primary-source 2-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -48904,7 +48898,7 @@
    "purpose": "Primary-source 10-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -49894,7 +49888,7 @@
    "purpose": "Primary-source 30-year Treasury par yield; cross-check for the FRED constant-maturity series (same underlying data, not independent)",
    "verified": true,
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "retrieved_at": "2026-12-21T16:05:01Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -50885,7 +50879,7 @@
    "purpose": "Singapore real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/SG/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-18T15:44:57Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -51158,9 +51152,7 @@
     "value": 5.02588199508003
    },
    "sha256": "de3fe51d5a0abace991c54434a665507c3737be1a1b28faa47f90be6e823f5be",
-   "bytes": 14337,
-   "carried_forward": true,
-   "last_error": "fetch failed: TimeoutError: The read operation timed out"
+   "bytes": 14337
   },
   "WB_GDP_HK": {
    "id": "WB_GDP_HK",
@@ -51174,7 +51166,7 @@
    "purpose": "Hong Kong SAR, China real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/HK/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-21T16:06:50Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -51461,7 +51453,7 @@
    "purpose": "China real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/CN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-21T16:06:50Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -51748,7 +51740,7 @@
    "purpose": "United Kingdom real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/GB/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-21T16:06:50Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -52035,7 +52027,7 @@
    "purpose": "United States real GDP growth; slow-moving growth backdrop (latest year often lags by one year)",
    "verified": true,
    "url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
-   "retrieved_at": "2026-12-21T16:06:50Z",
+   "retrieved_at": "2026-12-21T18:57:44Z",
    "status": "ok",
    "observations": [
     {
@@ -52336,7 +52328,7 @@
   "configured": 30,
   "ok": 30,
   "failed": 0,
-  "carried_forward": 17
+  "carried_forward": 13
  },
  "note": "Current/revised official data, not first-release vintages. Missing values are None, never filled.",
  "carried_forward": [
@@ -52390,22 +52382,6 @@
   },
   {
    "id": "ECB_GBP_EUR",
-   "error": "fetch failed: TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "ECB_SGD_EUR",
-   "error": "fetch failed: TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "ECB_HKD_EUR",
-   "error": "fetch failed: TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "ECB_CNY_EUR",
-   "error": "fetch failed: TimeoutError: The read operation timed out"
-  },
-  {
-   "id": "WB_GDP_SG",
    "error": "fetch failed: TimeoutError: The read operation timed out"
   }
  ]
