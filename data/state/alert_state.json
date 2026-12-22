@@ -60,16 +60,16 @@
   "NVDA|Option idea moving against": {
    "severity": "WARN",
    "first_seen": "2026-12-17T14:30:25Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "NVDA",
     "rule": "Option idea moving against",
-    "evidence": "NVDA 141.47 vs 123.28 when the Bear put spread was priced",
+    "evidence": "NVDA 135.75 vs 123.28 when the Bear put spread was priced",
     "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
-    "observed": 141.4711,
+    "observed": 135.75,
     "reference": 129.44400000000002,
     "kind": "above"
    },
@@ -78,16 +78,16 @@
   "AMZN|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T14:30:25Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "AMZN",
     "rule": "Revisit trigger crossed",
-    "evidence": "AMZN 268.24 above revisit level 253.46",
+    "evidence": "AMZN 271.73 above revisit level 253.46",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 268.24,
+    "observed": 271.73,
     "reference": 253.459,
     "kind": "above"
    },
@@ -96,16 +96,16 @@
   "AVGO|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T14:30:25Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "AVGO",
     "rule": "Revisit trigger crossed",
-    "evidence": "AVGO 392.20 above revisit level 365.99",
+    "evidence": "AVGO 381.93 above revisit level 365.99",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 392.205,
+    "observed": 381.93,
     "reference": 365.99125,
     "kind": "above"
    },
@@ -114,16 +114,16 @@
   "RR.|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T14:30:25Z",
-   "last_seen": "2026-12-18T13:25:56Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "RR.",
     "rule": "Revisit trigger crossed",
-    "evidence": "RR. 14.14 above revisit level 13.42",
+    "evidence": "RR. 14.73 above revisit level 13.42",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 14.144,
+    "observed": 14.725999999999999,
     "reference": 13.424000000000001,
     "kind": "above"
    },
@@ -132,16 +132,16 @@
   "GOOGL|Option idea moving against": {
    "severity": "WARN",
    "first_seen": "2026-12-17T19:23:56Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "GOOGL",
     "rule": "Option idea moving against",
-    "evidence": "GOOGL 290.27 vs 266.00 when the Long put was priced",
+    "evidence": "GOOGL 288.81 vs 266.00 when the Long put was priced",
     "action": "Handbook \u00a79: check the \u221250% premium stop on any open Long put.",
-    "observed": 290.27,
+    "observed": 288.805,
     "reference": 279.3,
     "kind": "above"
    },
@@ -150,16 +150,16 @@
   "CRWD|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T19:23:56Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "CRWD",
     "rule": "Revisit trigger crossed",
-    "evidence": "CRWD 253.96 above revisit level 239.93",
+    "evidence": "CRWD 255.76 above revisit level 239.93",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 253.96,
+    "observed": 255.765,
     "reference": 239.929,
     "kind": "above"
    },
@@ -168,16 +168,16 @@
   "XLC|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T19:23:56Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "XLC",
     "rule": "Revisit trigger crossed",
-    "evidence": "XLC 115.56 above revisit level 110.84",
+    "evidence": "XLC 115.96 above revisit level 110.84",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 115.555,
+    "observed": 115.96,
     "reference": 110.84250000000002,
     "kind": "above"
    },
@@ -186,35 +186,17 @@
   "XLRE|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-17T19:23:56Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "XLRE",
     "rule": "Revisit trigger crossed",
-    "evidence": "XLRE 43.86 above revisit level 43.63",
+    "evidence": "XLRE 44.08 above revisit level 43.63",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 43.86,
+    "observed": 44.08,
     "reference": 43.6325,
-    "kind": "above"
-   },
-   "levels_as_of": "2026-12-11"
-  },
-  "QQQ|Option idea moving against": {
-   "severity": "WARN",
-   "first_seen": "2026-12-18T18:16:33Z",
-   "last_seen": "2026-12-21T17:00:42Z",
-   "notified_severity": "WARN",
-   "delivered": true,
-   "alert": {
-    "severity": "WARN",
-    "symbol": "QQQ",
-    "rule": "Option idea moving against",
-    "evidence": "QQQ 674.24 vs 638.94 when the Bear put spread was priced",
-    "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
-    "observed": 674.2399,
-    "reference": 670.8870000000001,
     "kind": "above"
    },
    "levels_as_of": "2026-12-11"
@@ -222,16 +204,16 @@
   "IGV|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-18T18:16:33Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "IGV",
     "rule": "Revisit trigger crossed",
-    "evidence": "IGV 104.90 above revisit level 101.92",
+    "evidence": "IGV 103.99 above revisit level 101.92",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 104.9,
+    "observed": 103.99,
     "reference": 101.916,
     "kind": "above"
    },
@@ -240,16 +222,16 @@
   "XLY|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-18T18:16:33Z",
-   "last_seen": "2026-12-21T17:00:42Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "XLY",
     "rule": "Revisit trigger crossed",
-    "evidence": "XLY 117.51 above revisit level 115.90",
+    "evidence": "XLY 117.77 above revisit level 115.90",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 117.51,
+    "observed": 117.77,
     "reference": 115.9,
     "kind": "above"
    },
@@ -258,14 +240,14 @@
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
    "first_seen": "2026-12-22T07:29:21Z",
-   "last_seen": "2026-12-22T07:29:21Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-21T23:31:30Z; this check 2026-12-22T07:29:21Z; gap 8.0 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-22T07:29:21Z; this check 2026-12-22T15:19:44Z; gap 7.8 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-12-11"
@@ -273,7 +255,7 @@
   "MONITOR|Weekly levels stale": {
    "severity": "WARN",
    "first_seen": "2026-12-22T07:29:21Z",
-   "last_seen": "2026-12-22T07:29:21Z",
+   "last_seen": "2026-12-22T15:19:44Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
@@ -284,16 +266,46 @@
     "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request."
    },
    "levels_as_of": "2026-12-11"
+  },
+  "BA.|Revisit trigger crossed": {
+   "severity": "INFO",
+   "first_seen": "2026-12-22T15:19:44Z",
+   "last_seen": "2026-12-22T15:19:44Z",
+   "notified_severity": "INFO",
+   "delivered": true,
+   "alert": {
+    "severity": "INFO",
+    "symbol": "BA.",
+    "rule": "Revisit trigger crossed",
+    "evidence": "BA. 21.50 above revisit level 20.10",
+    "action": "Opportunity: confirm on the weekly close before upgrading.",
+    "observed": 21.5,
+    "reference": 20.104875,
+    "kind": "above"
+   },
+   "levels_as_of": "2026-12-11"
+  },
+  "SHEL|Revisit trigger crossed": {
+   "severity": "INFO",
+   "first_seen": "2026-12-22T15:19:44Z",
+   "last_seen": "2026-12-22T15:19:44Z",
+   "notified_severity": "INFO",
+   "delivered": true,
+   "alert": {
+    "severity": "INFO",
+    "symbol": "SHEL",
+    "rule": "Revisit trigger crossed",
+    "evidence": "SHEL 38.03 above revisit level 37.82",
+    "action": "Opportunity: confirm on the weekly close before upgrading.",
+    "observed": 38.03,
+    "reference": 37.8212,
+    "kind": "above"
+   },
+   "levels_as_of": "2026-12-11"
   }
  },
- "last_run_utc": "2026-12-22T07:29:21Z",
+ "last_run_utc": "2026-12-22T15:19:44Z",
  "recent": {
-  "ISF|Revisit trigger crossed": {
-   "cleared_at": "2026-12-15T12:13:36Z",
-   "first_seen": "2026-12-14T15:31:17Z",
-   "notified_severity": "INFO",
-   "levels_as_of": "2026-10-09"
-  },
   "SSE|Revisit trigger crossed": {
    "cleared_at": "2026-12-17T14:30:25Z",
    "first_seen": "2026-10-13T07:37:18Z",
@@ -387,6 +399,12 @@
   "SPY|Large daily move": {
    "cleared_at": "2026-12-18T18:16:33Z",
    "first_seen": "2026-12-17T19:23:56Z",
+   "notified_severity": "WARN",
+   "levels_as_of": "2026-12-11"
+  },
+  "QQQ|Option idea moving against": {
+   "cleared_at": "2026-12-22T15:19:44Z",
+   "first_seen": "2026-12-18T18:16:33Z",
    "notified_severity": "WARN",
    "levels_as_of": "2026-12-11"
   }
