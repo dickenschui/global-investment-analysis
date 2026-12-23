@@ -1,0 +1,186 @@
+{
+ "retrieved_at_utc": "2026-12-23T20:49:19Z",
+ "levels_as_of": "2026-12-11",
+ "all": [
+  {
+   "severity": "WARN",
+   "symbol": "GOOGL",
+   "rule": "Option idea moving against",
+   "evidence": "GOOGL 289.16 vs 266.00 when the Long put was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Long put.",
+   "observed": 289.16,
+   "reference": 279.3,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "NVDA",
+   "rule": "Option idea moving against",
+   "evidence": "NVDA 139.66 vs 123.28 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 139.665,
+   "reference": 129.44400000000002,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "QQQ",
+   "rule": "Option idea moving against",
+   "evidence": "QQQ 676.03 vs 638.94 when the Bear put spread was priced",
+   "action": "Handbook \u00a79: check the \u221250% premium stop on any open Bear put spread.",
+   "observed": 676.03,
+   "reference": 670.8870000000001,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AMZN",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AMZN 272.74 above revisit level 253.46",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 272.735,
+   "reference": 253.459,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 399.08 above revisit level 365.99",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 399.085,
+   "reference": 365.99125,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "CRWD",
+   "rule": "Revisit trigger crossed",
+   "evidence": "CRWD 255.65 above revisit level 239.93",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 255.65,
+   "reference": 239.929,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "IGV",
+   "rule": "Revisit trigger crossed",
+   "evidence": "IGV 103.32 above revisit level 101.92",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 103.32,
+   "reference": 101.916,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLC",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLC 116.55 above revisit level 110.84",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 116.545,
+   "reference": 110.84250000000002,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLRE",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLRE 44.65 above revisit level 43.63",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 44.65,
+   "reference": 43.6325,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLY",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLY 118.40 above revisit level 115.90",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 118.4,
+   "reference": 115.9,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-23T15:14:23Z; this check 2026-12-23T20:49:19Z; gap 5.6 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Weekly levels stale",
+   "evidence": "Levels as of 2026-12-11 are 12 days old (limit 9)",
+   "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the weekly routine and merge its pull request."
+  }
+ ],
+ "sent": [],
+ "repeats": [],
+ "cleared": [],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "AZN",
+  "BA.",
+  "D05",
+  "ES3",
+  "GSK",
+  "ISF",
+  "KWEB",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RR.",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "AZN",
+  "BA.",
+  "D05",
+  "ES3",
+  "GSK",
+  "ISF",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RR.",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "no_quote": [
+  "KWEB"
+ ],
+ "no_quote_reasons": {
+  "KWEB": "no Yahoo ticker in universe"
+ },
+ "news_fetched": false,
+ "news_failures": [],
+ "pulse_source": "Yahoo Finance",
+ "pushed": []
+}
