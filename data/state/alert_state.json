@@ -257,7 +257,7 @@
   "USD.CNH|Large daily move": {
    "severity": "WARN",
    "first_seen": "2026-12-24T07:37:00Z",
-   "last_seen": "2026-12-24T20:25:11Z",
+   "last_seen": "2026-12-24T20:45:57Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
@@ -266,14 +266,14 @@
     "rule": "Large daily move",
     "evidence": "USD.CNH -0.4% vs prior close (-2.9 standard deviations)",
     "action": "Review position and options on this underlying.",
-    "observed": 6.68097,
+    "observed": 6.68076,
     "reference": 6.70747,
     "kind": "move"
    },
    "levels_as_of": "2026-12-11"
   }
  },
- "last_run_utc": "2026-12-24T20:25:11Z",
+ "last_run_utc": "2026-12-24T20:45:57Z",
  "recent": {
   "000333|Revisit trigger crossed": {
    "cleared_at": "2026-12-18T06:28:04Z",
