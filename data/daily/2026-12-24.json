@@ -1,0 +1,525 @@
+{
+ "session_date": "2026-12-24",
+ "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
+ "retrieved_at_utc": "2026-12-24T20:48:49Z",
+ "closes": {
+  "HYG": {
+   "close": 76.37,
+   "prior_close": 76.2,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "LQD": {
+   "close": 103.04,
+   "prior_close": 103.03,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "2800": {
+   "close": 22.86,
+   "prior_close": 22.78,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "700": {
+   "close": 359,
+   "prior_close": 360.6,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "9988": {
+   "close": 83.76,
+   "prior_close": 83.84,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "3690": {
+   "close": 71.34,
+   "prior_close": 70.96,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "1299": {
+   "close": 73.2,
+   "prior_close": 73.04,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "5": {
+   "close": 123.4,
+   "prior_close": 123,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "941": {
+   "close": 79.2,
+   "prior_close": 79.3,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "857": {
+   "close": 9.785,
+   "prior_close": 9.7,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "388": {
+   "close": 358.4,
+   "prior_close": 357.8,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "823": {
+   "close": 39.28,
+   "prior_close": 39.38,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "1211": {
+   "close": 57.04,
+   "prior_close": 56.54,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "3188": {
+   "close": 47.74,
+   "prior_close": 47.78,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600519": {
+   "close": 1526.75,
+   "prior_close": 1535.84,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "601318": {
+   "close": 54.3,
+   "prior_close": 54.9,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600036": {
+   "close": 43.8,
+   "prior_close": 43.92,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "300750": {
+   "close": 206.45,
+   "prior_close": 209.7,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "000333": {
+   "close": 94.32,
+   "prior_close": 94.68,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600900": {
+   "close": 30.92,
+   "prior_close": 30.72,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "ES3": {
+   "close": 4.915,
+   "prior_close": 4.892,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "D05": {
+   "close": 61.13,
+   "prior_close": 60.84,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "O39": {
+   "close": 24.86,
+   "prior_close": 24.78,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "U11": {
+   "close": 34.14,
+   "prior_close": 34,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "Z74": {
+   "close": 4.27,
+   "prior_close": 4.28,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "CJLU": {
+   "close": 0.92,
+   "prior_close": 0.92,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "A17U": {
+   "close": 2.15,
+   "prior_close": 2.14,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "J69U": {
+   "close": 2.11,
+   "prior_close": 2.1,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "ME8U": {
+   "close": 1.66,
+   "prior_close": 1.65,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "M44U": {
+   "close": 1.02,
+   "prior_close": 1.02,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "N2IU": {
+   "close": 1.13,
+   "prior_close": 1.13,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "C38U": {
+   "close": 2.27,
+   "prior_close": 2.26,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "C2PU": {
+   "close": 4.05,
+   "prior_close": 4.04,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "AJBU": {
+   "close": 2.07,
+   "prior_close": 2.06,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "S63": {
+   "close": 9.29,
+   "prior_close": 9.26,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "ISF": {
+   "close": 10.63,
+   "prior_close": 10.602,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "REL": {
+   "close": 33.32,
+   "prior_close": 33.36,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "LSEG": {
+   "close": 109.54,
+   "prior_close": 109.5,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "BA.": {
+   "close": 21.63,
+   "prior_close": 21.57,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "RR.": {
+   "close": 15,
+   "prior_close": 14.972,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "BARC": {
+   "close": 4.0976,
+   "prior_close": 4.0694,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "HSBA": {
+   "close": 12.306,
+   "prior_close": 12.172,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "LLOY": {
+   "close": 0.9464,
+   "prior_close": 0.9398,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "AZN": {
+   "close": 139.16,
+   "prior_close": 138.62,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "GSK": {
+   "close": 19.29,
+   "prior_close": 19.18,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "SHEL": {
+   "close": 38.36,
+   "prior_close": 38.196,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "RIO": {
+   "close": 60.72,
+   "prior_close": 60.84,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "NG.": {
+   "close": 12.71,
+   "prior_close": 12.65,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "SSE": {
+   "close": 27.02,
+   "prior_close": 26.88,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "ULVR": {
+   "close": 51.11,
+   "prior_close": 51.27,
+   "bar_time": "2026-12-24T08:00:00Z"
+  },
+  "SPY": {
+   "close": 740.23,
+   "prior_close": 734.44,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "QQQ": {
+   "close": 680.84,
+   "prior_close": 677.26,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "SOXX": {
+   "close": 141.76,
+   "prior_close": 143.13,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "IGV": {
+   "close": 104.87,
+   "prior_close": 103.58,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "NVDA": {
+   "close": 141.83,
+   "prior_close": 140.81,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "MSFT": {
+   "close": 466.63,
+   "prior_close": 460.21,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "AVGO": {
+   "close": 398.38,
+   "prior_close": 399.65,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "ANET": {
+   "close": 234.54,
+   "prior_close": 231.83,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "NOW": {
+   "close": 80.26,
+   "prior_close": 78.08,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "GOOGL": {
+   "close": 292.91,
+   "prior_close": 289.42,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "META": {
+   "close": 736.89,
+   "prior_close": 730.22,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "AMZN": {
+   "close": 274.21,
+   "prior_close": 273.24,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "AAPL": {
+   "close": 345.67,
+   "prior_close": 342.43,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "CRWD": {
+   "close": 259.64,
+   "prior_close": 257.07,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "PANW": {
+   "close": 500.95,
+   "prior_close": 496.6,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "ORCL": {
+   "close": 120.04,
+   "prior_close": 117.82,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "JPM": {
+   "close": 311.5,
+   "prior_close": 308.99,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XOM": {
+   "close": 160.16,
+   "prior_close": 159.18,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLK": {
+   "close": 167.56,
+   "prior_close": 166.81,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLF": {
+   "close": 56.1,
+   "prior_close": 55.52,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLE": {
+   "close": 62.08,
+   "prior_close": 61.54,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLV": {
+   "close": 181.48,
+   "prior_close": 179.76,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLI": {
+   "close": 169.66,
+   "prior_close": 168.57,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLY": {
+   "close": 119.01,
+   "prior_close": 118.39,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLP": {
+   "close": 89.01,
+   "prior_close": 88.37,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLU": {
+   "close": 43.69,
+   "prior_close": 43.35,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLB": {
+   "close": 49.73,
+   "prior_close": 49.31,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLRE": {
+   "close": 45.17,
+   "prior_close": 44.64,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "XLC": {
+   "close": 118.03,
+   "prior_close": 116.62,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "GLD": {
+   "close": 332.44,
+   "prior_close": 331.31,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "SLV": {
+   "close": 38.3,
+   "prior_close": 37.86,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "CPER": {
+   "close": 32.75,
+   "prior_close": 32.62,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "USO": {
+   "close": 136.02,
+   "prior_close": 137.47,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "UNG": {
+   "close": 10.13,
+   "prior_close": 10.35,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "DBA": {
+   "close": 25.79,
+   "prior_close": 25.83,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "TLT": {
+   "close": 79.67,
+   "prior_close": 79.89,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "IEF": {
+   "close": 90.73,
+   "prior_close": 90.75,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "UUP": {
+   "close": 29.68,
+   "prior_close": 29.75,
+   "bar_time": "2026-12-24T14:30:00Z"
+  },
+  "VIX": {
+   "close": 14.82,
+   "prior_close": 15.68,
+   "bar_time": "2026-12-24T08:15:00Z"
+  }
+ },
+ "missing": {
+  "GBP.USD": "no bars returned",
+  "EUR.USD": "no bars returned",
+  "EUR.GBP": "no bars returned",
+  "USD.JPY": "no bars returned",
+  "USD.SGD": "no bars returned",
+  "USD.HKD": "no bars returned",
+  "USD.CNH": "no bars returned",
+  "AUD.USD": "no bars returned",
+  "USD.CHF": "no bars returned"
+ },
+ "prior_restated": {
+  "2800": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 22.86,
+   "record": 22.78
+  },
+  "700": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 359,
+   "record": 360.6
+  },
+  "9988": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 83.76,
+   "record": 83.84
+  },
+  "3690": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 71.36,
+   "record": 70.96
+  },
+  "1299": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 73.2,
+   "record": 73.04
+  },
+  "5": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 123.4,
+   "record": 123
+  },
+  "941": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 79.2,
+   "record": 79.3
+  },
+  "857": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 9.785,
+   "record": 9.7
+  },
+  "388": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 358.4,
+   "record": 357.8
+  },
+  "823": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 39.28,
+   "record": 39.38
+  },
+  "1211": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 57.06,
+   "record": 56.54
+  },
+  "3188": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 47.74,
+   "record": 47.78
+  }
+ }
+}
