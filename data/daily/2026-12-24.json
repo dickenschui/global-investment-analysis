@@ -1,7 +1,7 @@
 {
  "session_date": "2026-12-24",
  "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
- "retrieved_at_utc": "2026-12-24T20:48:49Z",
+ "retrieved_at_utc": "2026-12-24T22:04:14Z",
  "closes": {
   "HYG": {
    "close": 76.37,
@@ -447,19 +447,54 @@
    "close": 14.82,
    "prior_close": 15.68,
    "bar_time": "2026-12-24T08:15:00Z"
+  },
+  "GBP.USD": {
+   "close": 1.2795,
+   "prior_close": 1.27545,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "EUR.USD": {
+   "close": 1.07065,
+   "prior_close": 1.06765,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "EUR.GBP": {
+   "close": 0.8368,
+   "prior_close": 0.8373,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "USD.JPY": {
+   "close": 161.935,
+   "prior_close": 161.815,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "USD.SGD": {
+   "close": 1.298475,
+   "prior_close": 1.3011,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "USD.HKD": {
+   "close": 7.838775,
+   "prior_close": 7.8351,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "USD.CNH": {
+   "close": 6.681025,
+   "prior_close": 6.709,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "AUD.USD": {
+   "close": 0.651725,
+   "prior_close": 0.650575,
+   "bar_time": "2026-12-23T22:15:00Z"
+  },
+  "USD.CHF": {
+   "close": 0.8625,
+   "prior_close": 0.8653,
+   "bar_time": "2026-12-23T22:15:00Z"
   }
  },
- "missing": {
-  "GBP.USD": "no bars returned",
-  "EUR.USD": "no bars returned",
-  "EUR.GBP": "no bars returned",
-  "USD.JPY": "no bars returned",
-  "USD.SGD": "no bars returned",
-  "USD.HKD": "no bars returned",
-  "USD.CNH": "no bars returned",
-  "AUD.USD": "no bars returned",
-  "USD.CHF": "no bars returned"
- },
+ "missing": {},
  "prior_restated": {
   "2800": {
    "bar_time": "2026-12-23T01:30:00Z",
