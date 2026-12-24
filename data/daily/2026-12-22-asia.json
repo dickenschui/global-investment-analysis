@@ -1,0 +1,208 @@
+{
+ "session_date": "2026-12-22",
+ "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
+ "retrieved_at_utc": "2026-12-22T13:46:20Z",
+ "instruments": [
+  "2800",
+  "700",
+  "9988",
+  "3690",
+  "1299",
+  "5",
+  "941",
+  "857",
+  "388",
+  "823",
+  "1211",
+  "3188",
+  "600519",
+  "601318",
+  "600036",
+  "300750",
+  "000333",
+  "600900",
+  "ES3",
+  "D05",
+  "O39",
+  "U11",
+  "Z74",
+  "CJLU",
+  "A17U",
+  "J69U",
+  "ME8U",
+  "M44U",
+  "N2IU",
+  "C38U",
+  "C2PU",
+  "AJBU",
+  "S63"
+ ],
+ "closes": {
+  "2800": {
+   "close": 22.44,
+   "prior_close": 22.38,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "700": {
+   "close": 344.6,
+   "prior_close": 349.4,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "9988": {
+   "close": 81.5,
+   "prior_close": 84.46,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "3690": {
+   "close": 68.34,
+   "prior_close": 69.26,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "1299": {
+   "close": 71.66,
+   "prior_close": 70.04,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "5": {
+   "close": 120.9,
+   "prior_close": 119.6,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "941": {
+   "close": 78.1,
+   "prior_close": 77.76,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "857": {
+   "close": 9.465,
+   "prior_close": 9.36,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "388": {
+   "close": 353.4,
+   "prior_close": 353.2,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "823": {
+   "close": 39.08,
+   "prior_close": 38.8,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "1211": {
+   "close": 56.14,
+   "prior_close": 56.3,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "3188": {
+   "close": 47.96,
+   "prior_close": 48.8,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "600519": {
+   "close": 1530,
+   "prior_close": 1500.93,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "601318": {
+   "close": 54.26,
+   "prior_close": 53.81,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "600036": {
+   "close": 42.93,
+   "prior_close": 42.52,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "300750": {
+   "close": 207.79,
+   "prior_close": 208.81,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "000333": {
+   "close": 93.7,
+   "prior_close": 92.1,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "600900": {
+   "close": 30.54,
+   "prior_close": 30.07,
+   "bar_time": "2026-12-22T01:30:00Z"
+  },
+  "ES3": {
+   "close": 4.872,
+   "prior_close": 4.856,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "D05": {
+   "close": 60.5,
+   "prior_close": 60.61,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "O39": {
+   "close": 24.65,
+   "prior_close": 24.66,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "U11": {
+   "close": 33.8,
+   "prior_close": 34,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "Z74": {
+   "close": 4.25,
+   "prior_close": 4.22,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "CJLU": {
+   "close": 0.92,
+   "prior_close": 0.92,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "A17U": {
+   "close": 2.14,
+   "prior_close": 2.12,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "J69U": {
+   "close": 2.1,
+   "prior_close": 2.09,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "ME8U": {
+   "close": 1.63,
+   "prior_close": 1.63,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "M44U": {
+   "close": 1.01,
+   "prior_close": 0.995,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "N2IU": {
+   "close": 1.13,
+   "prior_close": 1.11,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "C38U": {
+   "close": 2.26,
+   "prior_close": 2.23,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "C2PU": {
+   "close": 4.02,
+   "prior_close": 3.99,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "AJBU": {
+   "close": 2.05,
+   "prior_close": 2.04,
+   "bar_time": "2026-12-22T01:00:00Z"
+  },
+  "S63": {
+   "close": 9.26,
+   "prior_close": 9.18,
+   "bar_time": "2026-12-22T01:00:00Z"
+  }
+ },
+ "missing": {}
+}

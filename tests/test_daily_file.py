@@ -75,3 +75,42 @@ def test_cli_lists_what_is_left_refuses_a_thin_file_and_carries_verified_moves_t
     d = json.loads(app.read_text())["daily"]
     assert d["check"] == [] and d["rows"]["NVDA"]["verified"] == "no split in IBKR history; real move"
     assert {"symbol": "NVDA", "rule": "exit"}.items() <= d["exceptions"][0].items()
+
+
+def test_the_prior_close_comes_from_the_record_when_the_feed_rewrites_yesterdays_bar(tmp_path, capsys):
+    # 24 December 2026: IBKR's daily bar for 23 December carried the 24 December close for seven Hong Kong names
+    # (700: 359 for both days). The close on record for 23 December, 360.6, matched the hourly bars and the
+    # exchange's own prior close. Measured from the rewritten bar the day's move would read 0.00%, not -0.44%.
+    t = ["2026-12-22T01:30:00Z", "2026-12-23T01:30:00Z", "2026-12-24T01:30:00Z"]
+    previous = {"session_date": "2026-12-23", "closes": {
+        "700": {"close": 360.6, "prior_close": 344.6, "bar_time": t[1]},
+        "823": {"close": 39.38, "prior_close": 39.08, "bar_time": t[1]},
+        "5": {"close": 123, "prior_close": 120.9, "bar_time": t[1]},
+        "941": {"close": 78.1, "prior_close": 77.9, "bar_time": t[0]}}}          # a record of an older session
+    bars = {"700": {"s": "700", "t": t, "c": [344.6, 359, 359]},
+            "823": {"s": "823", "t": t, "c": [39.08, 39.28, 39.28]},
+            "5": {"s": "5", "t": t, "c": [120.9, 123, 123.4]},
+            "941": {"s": "941", "t": t, "c": [78.1, 79.3, 79.2]},
+            "NEW": {"s": "NEW", "t": t, "c": [1.0, 1.1, 1.2]},
+            "GAP": {"s": "GAP", "t": t, "c": [5.0, None, 5.2]}}
+    previous["closes"]["GAP"] = {"close": 5.1, "prior_close": 5.0, "bar_time": t[1]}
+    doc = daily_file.build(bars, list(bars), "2026-12-24", retrieved_at_utc=NOW, previous=previous)
+    assert doc["closes"]["700"] == {"close": 359, "prior_close": 360.6, "bar_time": t[2]}
+    assert doc["closes"]["823"]["prior_close"] == 39.38 and doc["closes"]["GAP"]["prior_close"] == 5.1
+    # the reply's own prior bar stands where the record agrees, is for another session, or has no such name
+    assert [doc["closes"][s]["prior_close"] for s in ("5", "941", "NEW")] == [123, 79.3, 1.1]
+    assert doc["prior_restated"] == {"700": {"bar_time": t[1], "reply": 359, "record": 360.6},
+                                     "823": {"bar_time": t[1], "reply": 39.28, "record": 39.38},
+                                     "GAP": {"bar_time": t[1], "reply": None, "record": 5.1}}
+    plain = daily_file.build(bars, ["700"], "2026-12-24", retrieved_at_utc=NOW)
+    assert plain["closes"]["700"]["prior_close"] == 359 and "prior_restated" not in plain
+    assert "prior_restated" not in daily_file.build(bars, ["5", "941"], "2026-12-24", retrieved_at_utc=NOW, previous=previous)
+    # the command takes the record as a file and says which prior closes it replaced
+    (tmp_path / "bars.jsonl").write_text("\n".join(json.dumps(b) for b in bars.values()) + "\n")
+    (tmp_path / "2026-12-23.json").write_text(json.dumps(previous))
+    out = tmp_path / "2026-12-24-asia.json"
+    main(["daily-file", "--snapshot", str(SNAP), "--bars", str(tmp_path / "bars.jsonl"), "--groups", "hk_cn",
+          "--session-date", "2026-12-24", "--previous", str(tmp_path / "2026-12-23.json"), "--out", str(out)])
+    said = capsys.readouterr().out
+    assert "700 360.6 on record, 359 in this reply (-0.44%)" in said and "823 39.38 on record" in said
+    assert json.loads(out.read_text())["prior_restated"]["700"]["record"] == 360.6

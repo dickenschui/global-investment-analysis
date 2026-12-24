@@ -1,0 +1,36 @@
+{
+ "algorithm": "sha256",
+ "files": {
+  "credit.json": {
+   "bytes": 6763,
+   "sha256": "9ab5b73e99657b43539c79232476632d2701ff324161ed1d523acf087ca3faa6"
+  },
+  "hk_cn.json": {
+   "bytes": 59032,
+   "sha256": "1d49c689fb0ad0cffbce26f885fb8e1619f1e6a9bf502c95b8d300c009b2eccd"
+  },
+  "options.json": {
+   "bytes": 84295,
+   "sha256": "f9981e948d426ba49265b500cdcd898c9138622012d10ae5b84cc851607f6d96"
+  },
+  "sg.json": {
+   "bytes": 68269,
+   "sha256": "02d149c359cdc3034b74e36f23d0e96813480eca55b40f0dd2c3a58b06a979e4"
+  },
+  "uk.json": {
+   "bytes": 62659,
+   "sha256": "6e0095b6285eb0a41f45ef23d102110873a941a0ac2fc6fdace1c4d2ced5c401"
+  },
+  "us_equity.json": {
+   "bytes": 60365,
+   "sha256": "0d1d2d4ae92f4e9cb4f63e7e3995c73a9dee610c641bfc76cca9333cf9fa9142"
+  },
+  "us_sector_macro.json": {
+   "bytes": 109234,
+   "sha256": "3310d5371b2f5a156c88bca3b28210e02b222782b8e22c22e8319687924a3834"
+  }
+ },
+ "instruments": [],
+ "note": "Integrity manifest: verify with integrity.verify_manifest; not an instrument group.",
+ "schema_version": 1
+}

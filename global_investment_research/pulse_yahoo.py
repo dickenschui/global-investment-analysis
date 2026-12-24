@@ -16,8 +16,10 @@ SOURCE = "Yahoo Finance"
 
 
 def yahoo_symbol_map(universe: dict) -> dict[str, str]:
-    """{repo symbol: Yahoo ticker} from config/universe.json's per-instrument "yahoo" field."""
-    return {i["symbol"]: i["yahoo"] for i in universe.get("instruments", []) if i.get("yahoo")}
+    """{repo symbol: Yahoo ticker} from config/universe.json's per-instrument "yahoo" field. Option underlyings that
+    are not rated instruments (the China proxies) are listed under "option_underlyings" so their ideas can be watched."""
+    rows = list(universe.get("instruments", [])) + list(universe.get("option_underlyings", []))
+    return {i["symbol"]: i["yahoo"] for i in rows if i.get("yahoo")}
 
 
 class _YFinanceClient:

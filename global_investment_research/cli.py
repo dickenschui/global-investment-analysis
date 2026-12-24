@@ -225,10 +225,18 @@ def main(argv=None) -> int:
     df.add_argument("--session-date", help="the session to build (YYYY-MM-DD)")
     df.add_argument("--verified", action="append", default=[], metavar="SYMBOL=EVIDENCE",
                     help='a "to check" name whose move was verified as real, with the evidence; repeat per name')
+    df.add_argument("--previous", help="the prior session's data/daily/<date>.json: its closes are the prior closes "
+                                       "on record, used where this reply's prior bar disagrees")
     df.add_argument("--out", help="the daily file to write")
     mf = sub.add_parser("manifest", help="write (or --verify) SHA-256 manifests for snapshot/history directories")
     mf.add_argument("dirs", nargs="+")
     mf.add_argument("--verify", action="store_true")
+    eh = sub.add_parser("extend-history", help="append the snapshot's completed weekly bars to the long history, "
+                                               "after checking every bar the two share")
+    eh.add_argument("--snapshot", required=True)
+    eh.add_argument("--history", default=HISTORY_DIR)
+    eh.add_argument("--rates-bars", help='scratch file of {"s", "t", "c"} lines for rates.json')
+    eh.add_argument("--retrieved-at", help="when --rates-bars was retrieved, UTC ISO (default: now)")
     qa = sub.add_parser("quality", help="weekly data-quality review: coverage, staleness, cross-checks, identity, manifest")
     qa.add_argument("--snapshot", required=True)
     qa.add_argument("--previous", help="last week's snapshot directory, for contract and dividend changes")
@@ -281,6 +289,13 @@ def main(argv=None) -> int:
                 path = integrity.write_manifest(d)
                 print(f"{path}: {len(json.loads(path.read_text())['files'])} files")
         return 1 if bad else 0
+    if args.cmd == "extend-history":
+        from . import history
+        when = args.retrieved_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        res = history.extend(args.history, args.snapshot, args.rates_bars, when)
+        print(history.summary(res))
+        print(f"Now run: global-research manifest {args.history}")
+        return 1 if any(r["status"] == "refused" for r in res.values()) else 0
     if args.cmd == "quality":
         from . import quality
         rev = quality.review(args.snapshot, args.previous, universe)
@@ -323,12 +338,17 @@ def main(argv=None) -> int:
         verified = dict(v.split("=", 1) for v in args.verified)
         symbols = [i["symbol"] for i in todo]
         doc = daily_file.build(bars, symbols, args.session_date, listed=bool(args.groups), verified=verified,
+                               previous=json.loads(Path(args.previous).read_text()) if args.previous else None,
                                retrieved_at_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         Path(args.out).write_text(json.dumps(doc, indent=1))
         gaps = [f"{s} ({why})" for s, why in list(doc["missing"].items())[:8]]
         print(f"Daily file {args.session_date}: {len(doc['closes'])} of {len(symbols)} closes, missing "
               f"{len(doc['missing'])}{': ' + '; '.join(gaps) if gaps else ''}"
               f"{' ...' if len(doc['missing']) > len(gaps) else ''} -> {args.out}")
+        for s, r in sorted(doc.get("prior_restated", {}).items(),
+                           key=lambda kv: -abs((kv[1]["reply"] or kv[1]["record"]) / kv[1]["record"] - 1)):
+            gap = f" ({r['reply'] / r['record'] - 1:+.2%})" if r["reply"] else ""
+            print(f"Prior close {s} {r['record']} on record, {r['reply']} in this reply{gap}: the record is used.")
         if daily_file.too_many_missing(doc, symbols):
             print("More than a tenth of the closes are missing: do not publish.")
             return 1

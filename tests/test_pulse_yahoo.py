@@ -59,3 +59,12 @@ def test_pulse_feeds_alerts_end_to_end():
     assert stale == ["D05"]                                     # CLOSED -> FROZEN -> stale
     dec = {"calls": [{"symbol": "XOM", "stance": "Accumulate", "stop": 146.0, "trigger": None}]}
     assert ("XOM", "Exit level breached") in {(a["symbol"], a["rule"]) for a in A.evaluate(p, dec, mon)}
+
+
+def test_option_underlyings_outside_the_rated_universe_are_quoted():
+    # KWEB and FXI carry option ideas but are not rated instruments: without a ticker the hourly check cannot see them
+    uni = {"instruments": [{"symbol": "SPY", "yahoo": "SPY"}], "option_underlyings": [{"symbol": "KWEB", "yahoo": "KWEB"}]}
+    assert P.yahoo_symbol_map(uni) == {"SPY": "SPY", "KWEB": "KWEB"}
+    from global_investment_research import data
+    live = P.yahoo_symbol_map(data.load_universe())
+    assert live["KWEB"] == "KWEB" and live["FXI"] == "FXI"

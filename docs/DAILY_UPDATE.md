@@ -38,11 +38,16 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
 
    ```bash
    .venv/bin/global-research daily-file --snapshot data/snapshots/<date> --bars <bars file> \
-       --session-date <session date> --out data/daily/<session date>.json
+       --session-date <session date> --previous data/daily/<prior session date>.json \
+       --out data/daily/<session date>.json
    ```
 
    It takes, for each instrument, the bar that belongs to that session (FX bars open the evening before; a bar
-   still forming for the next session is never used) and lists the rest as missing with the reason. It exits
+   still forming for the next session is never used) and lists the rest as missing with the reason. With
+   `--previous`, the prior close is the close on record for the prior session, and every name whose reply gives
+   a different prior bar is printed with both values. A last-digit difference is the feed's rounding. A larger one
+   means the feed rewrote yesterday's bar or yesterday's file was not final: check the name's hourly bars and
+   `get_price_snapshot` (`last`, `change`, `prior_close`), and say in the commit which was right. It exits
    non-zero when more than a tenth of the closes are missing: do not publish then; say what failed. If no US line
    has a bar for the session, it was a US market holiday: publish nothing and say so in one line.
 
@@ -87,7 +92,8 @@ lines keep the previous session's official closes: nothing is re-priced live.
    `data/daily/<date>.json`.
 2. Collect as in step 2 above, for the Hong Kong, China and Singapore instruments only (33 names): add
    `--groups hk_cn sg` to the `--list` command.
-3. Write `data/daily/<today>-asia.json` with `daily-file ... --groups hk_cn sg --session-date <today>`. The file
+3. Write `data/daily/<today>-asia.json` with `daily-file ... --groups hk_cn sg --session-date <today>
+   --previous data/daily/<US date>.json`. The file
    records the symbols attempted, so only those count as missing; a closed market's names are missing with the
    reason.
 4. Build with both files: `app-data ... --daily data/daily/<US date>.json --overnight data/daily/<today>-asia.json`.

@@ -1,0 +1,245 @@
+{
+ "session_date": "2026-12-24",
+ "source": "IBKR get_price_history ONE_DAY, outside_rth false, values as returned; bar chosen by session date",
+ "retrieved_at_utc": "2026-12-24T13:49:56Z",
+ "instruments": [
+  "2800",
+  "700",
+  "9988",
+  "3690",
+  "1299",
+  "5",
+  "941",
+  "857",
+  "388",
+  "823",
+  "1211",
+  "3188",
+  "600519",
+  "601318",
+  "600036",
+  "300750",
+  "000333",
+  "600900",
+  "ES3",
+  "D05",
+  "O39",
+  "U11",
+  "Z74",
+  "CJLU",
+  "A17U",
+  "J69U",
+  "ME8U",
+  "M44U",
+  "N2IU",
+  "C38U",
+  "C2PU",
+  "AJBU",
+  "S63"
+ ],
+ "closes": {
+  "2800": {
+   "close": 22.86,
+   "prior_close": 22.78,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "700": {
+   "close": 359,
+   "prior_close": 360.6,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "9988": {
+   "close": 83.76,
+   "prior_close": 83.84,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "3690": {
+   "close": 71.36,
+   "prior_close": 70.96,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "1299": {
+   "close": 73.2,
+   "prior_close": 73.04,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "5": {
+   "close": 123.4,
+   "prior_close": 123,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "941": {
+   "close": 79.2,
+   "prior_close": 79.3,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "857": {
+   "close": 9.785,
+   "prior_close": 9.7,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "388": {
+   "close": 358.4,
+   "prior_close": 357.8,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "823": {
+   "close": 39.28,
+   "prior_close": 39.38,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "1211": {
+   "close": 57.06,
+   "prior_close": 56.54,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "3188": {
+   "close": 47.74,
+   "prior_close": 47.78,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600519": {
+   "close": 1526.75,
+   "prior_close": 1535.84,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "601318": {
+   "close": 54.3,
+   "prior_close": 54.9,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600036": {
+   "close": 43.8,
+   "prior_close": 43.92,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "300750": {
+   "close": 206.45,
+   "prior_close": 209.7,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "000333": {
+   "close": 94.53,
+   "prior_close": 94.68,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "600900": {
+   "close": 30.92,
+   "prior_close": 30.72,
+   "bar_time": "2026-12-24T01:30:00Z"
+  },
+  "ES3": {
+   "close": 4.915,
+   "prior_close": 4.892,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "D05": {
+   "close": 61.13,
+   "prior_close": 60.84,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "O39": {
+   "close": 24.86,
+   "prior_close": 24.78,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "U11": {
+   "close": 34.14,
+   "prior_close": 34,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "Z74": {
+   "close": 4.27,
+   "prior_close": 4.28,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "CJLU": {
+   "close": 0.92,
+   "prior_close": 0.92,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "A17U": {
+   "close": 2.15,
+   "prior_close": 2.14,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "J69U": {
+   "close": 2.11,
+   "prior_close": 2.1,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "ME8U": {
+   "close": 1.66,
+   "prior_close": 1.65,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "M44U": {
+   "close": 1.02,
+   "prior_close": 1.02,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "N2IU": {
+   "close": 1.13,
+   "prior_close": 1.13,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "C38U": {
+   "close": 2.27,
+   "prior_close": 2.26,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "C2PU": {
+   "close": 4.05,
+   "prior_close": 4.04,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "AJBU": {
+   "close": 2.07,
+   "prior_close": 2.06,
+   "bar_time": "2026-12-24T01:00:00Z"
+  },
+  "S63": {
+   "close": 9.29,
+   "prior_close": 9.26,
+   "bar_time": "2026-12-24T01:00:00Z"
+  }
+ },
+ "missing": {},
+ "prior_restated": {
+  "700": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 359,
+   "record": 360.6
+  },
+  "9988": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 83.76,
+   "record": 83.84
+  },
+  "1299": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 73.2,
+   "record": 73.04
+  },
+  "857": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 9.785,
+   "record": 9.7
+  },
+  "388": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 358.4,
+   "record": 357.8
+  },
+  "823": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 39.28,
+   "record": 39.38
+  },
+  "3188": {
+   "bar_time": "2026-12-23T01:30:00Z",
+   "reply": 47.74,
+   "record": 47.78
+  }
+ }
+}

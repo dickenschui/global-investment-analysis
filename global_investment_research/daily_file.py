@@ -54,10 +54,15 @@ def _usable(v) -> bool:
 
 
 def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retrieved_at_utc: str,
-          listed: bool = False, verified: dict[str, str] | None = None) -> dict:
+          listed: bool = False, verified: dict[str, str] | None = None, previous: dict | None = None) -> dict:
     """The daily file for `session_date`. `listed` records the symbols attempted (a pre-market Asia file), so only
-    those count as missing. `verified` maps a symbol held back as "to check" to the evidence that its move is real."""
-    closes, missing = {}, {}
+    those count as missing. `verified` maps a symbol held back as "to check" to the evidence that its move is real.
+    `previous` is the prior session's daily file: where it holds a close for the very bar this reply gives as the
+    prior one, that close on record is the prior close, and a reply that disagrees is listed under
+    "prior_restated". The feed can rewrite yesterday's bar (on 24 December 2026 seven Hong Kong bars for the 23rd
+    carried the 24th's close), which would otherwise show the day's move as zero."""
+    closes, missing, restated = {}, {}, {}
+    record = (previous or {}).get("closes") or {}
     for s in symbols:
         b = bars.get(s)
         if not b:
@@ -72,11 +77,17 @@ def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retri
             missing[s] = f"no usable close for {session_date} (got {b['c'][i]!r})"
             continue
         prior = b["c"][i - 1] if i and _usable(b["c"][i - 1]) else None
+        kept = record.get(s) or {}
+        if i and kept.get("bar_time") == b["t"][i - 1] and _usable(kept.get("close")) and kept["close"] != prior:
+            restated[s] = {"bar_time": b["t"][i - 1], "reply": prior, "record": kept["close"]}
+            prior = kept["close"]
         closes[s] = {"close": b["c"][i], "prior_close": prior, "bar_time": b["t"][i]}
     doc = {"session_date": session_date, "source": SOURCE, "retrieved_at_utc": retrieved_at_utc}
     if listed:
         doc["instruments"] = list(symbols)
     doc["closes"], doc["missing"] = closes, missing
+    if restated:
+        doc["prior_restated"] = restated
     if verified:
         unknown = sorted(set(verified) - set(closes))
         if unknown:

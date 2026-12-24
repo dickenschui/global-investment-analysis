@@ -905,5 +905,17 @@
       "sector": "Investment-grade credit",
       "yahoo": "LQD"
     }
+  ],
+  "option_underlyings": [
+    {
+      "symbol": "FXI",
+      "name": "iShares China Large-Cap ETF",
+      "yahoo": "FXI"
+    },
+    {
+      "symbol": "KWEB",
+      "name": "KraneShares CSI China Internet ETF",
+      "yahoo": "KWEB"
+    }
   ]
 }
