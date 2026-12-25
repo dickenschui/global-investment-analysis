@@ -253,16 +253,25 @@
    },
    "levels_as_of": "2026-12-11",
    "repeat_of": "2026-12-18T18:16:33Z"
+  },
+  "MONITOR|Monitor heartbeat gap": {
+   "severity": "WARN",
+   "first_seen": "2026-12-25T07:36:33Z",
+   "last_seen": "2026-12-25T07:36:33Z",
+   "notified_severity": "WARN",
+   "delivered": true,
+   "alert": {
+    "severity": "WARN",
+    "symbol": "MONITOR",
+    "rule": "Monitor heartbeat gap",
+    "evidence": "Previous check 2026-12-25T00:53:15Z; this check 2026-12-25T07:36:33Z; gap 6.7 hours (limit 2.5)",
+    "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+   },
+   "levels_as_of": "2026-12-18"
   }
  },
- "last_run_utc": "2026-12-25T00:53:15Z",
+ "last_run_utc": "2026-12-25T07:36:33Z",
  "recent": {
-  "000333|Revisit trigger crossed": {
-   "cleared_at": "2026-12-18T06:28:04Z",
-   "first_seen": "2026-12-10T03:43:30Z",
-   "notified_severity": "INFO",
-   "levels_as_of": "2026-10-09"
-  },
   "NVDA|Large daily move": {
    "cleared_at": "2026-12-18T18:16:33Z",
    "first_seen": "2026-12-17T19:23:56Z",
@@ -284,12 +293,6 @@
   "MONITOR|Weekly levels stale": {
    "cleared_at": "2026-12-24T20:24:20Z",
    "first_seen": "2026-12-24T01:22:09Z",
-   "notified_severity": "WARN",
-   "levels_as_of": "2026-12-11"
-  },
-  "MONITOR|Monitor heartbeat gap": {
-   "cleared_at": "2026-12-24T20:25:11Z",
-   "first_seen": "2026-12-24T07:37:00Z",
    "notified_severity": "WARN",
    "levels_as_of": "2026-12-11"
   },
