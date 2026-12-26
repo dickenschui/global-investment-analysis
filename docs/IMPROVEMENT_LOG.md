@@ -375,3 +375,116 @@ hours late. Collected on a weekend, so every bar is a finished week and the leve
   completed US session, in the same way "Weekly levels stale" works: this week two sessions went by unseen. Then:
   `daily-file` should refuse a bar whose session has not closed, and distributions should be marked on their ex-date
   so a price-only level is not read as a fall.
+
+### 2026-12-26 (week to 25 December; the hourly job now says when the Desk update is missing)
+
+The Saturday run started on time. A short week: the US, UK, Hong Kong and Singapore last traded on Thursday 24
+December (half days) and were shut on Friday; the mainland exchanges were open on Friday. Levels are as of Friday
+25 December.
+
+- **1. Accuracy.**
+
+  #### Data quality 2026-12-26 (vs 2026-12-20)
+
+  - **Accuracy:** manifest verified (7 files).
+    - identity: all rows on expected venue, currency and type
+    - snapshot vs weekly close: no gap over 10% (London x100 for pence)
+    - no weekly move over 25%
+    - contract ids unchanged
+    - SG dividend records unchanged
+    - options: 11 underlyings, 154 contracts
+  - **Coverage:** 98/98 instruments with prices (100.0%).
+    - missing: none
+    - stale (last bar over 10 days old): none
+
+  Cross-checks beyond the quality command:
+  - Against the 20 December snapshot, 5,057 weeks are shared and 5,041 are identical. The 16 that differ: 14
+    last-digit restatements on BA., one on 3690 (67.34 to 67.36), and NOW's bar for the week of 15 December 2025,
+    which came back as 31.062 against 155.31 on file (one fifth: the split applied twice). That bar is outside this
+    week's one-year window, is stored unused under `weekly_outside_request`, and the long history keeps 155.31.
+  - Against Thursday's daily closes on file, 82 weekly closes were compared and 3 differ, each by 0.02: 3690 71.36
+    against 71.34, 1211 57.06 against 57.04, LSEG 109.56 against 109.54.
+  - **Why last digits flicker.** IBKR's bars are rounded to a price grid coarser than the exchange tick on some
+    lines: 0.02 for Hong Kong names priced between 20 and 100, 0.002 on some London lines. A close half-way between
+    two grid points lands on either side from one pull to the next: 9988 closed at 83.85 on 23 December (quote
+    snapshot: last 83.75, change −0.10) and the bar read 83.86, then 83.84. The quote snapshot gives the exact price.
+  - **Mainland closes are unconfirmed.** IBKR's daily and hourly bars for all six mainland names end on Thursday
+    24 December, and the quote feed still shows Thursday's last continuous trade: Stock Connect was shut on Friday
+    for the Hong Kong holiday. Yet Thursday's daily bar now carries a different close for the five Connect names,
+    and the weekly bar carries the same number: 000333 95.7 (94.32 read on Thursday evening; above that bar's own
+    high of 94.9), 600519 1531.49 (1526.75), 601318 54.93 (54.30), 600036 44.09 (43.80; above the bar's high of
+    43.84), 600900 30.91 (30.92). The only reading that fits is Friday's Shanghai and Shenzhen close attached to
+    Thursday's bar. Nothing confirms it: there is no Friday bar, trade or quote, and Yahoo cannot be reached from
+    the collection session. 300750 (ChiNext) has Thursday's close only. The numbers are stored as returned and each
+    instrument's note says so. Run both ways, one call depends on it: 601318 is Hold on 54.93 and Watch on 54.30.
+    The other five stances are the same either way.
+  - Three funds came back with two years for a one-year request (SOXX 113 bars, IGV 106, NOW 106; last week it was
+    XLK, XLF, XLU and XLB). The requested year is the weekly series; the rest is stored beside it, unused.
+  - Quote against last weekly close: 63 of 98 identical. Ten US quotes are prints after Thursday's close (NVDA
+    140.20 against 141.83, GOOGL 290.2 against 292.91, QQQ 678.0 against 680.84). Eight London quotes are within
+    0.01%.
+  - `extend-history`: 103 series extended by one week, none refused. 23 restated bars were listed and the stored
+    bar kept (BA. 14, ULVR 4, LLOY 2, 3690 1, HSBA 1, SSE 1). Rates: the eight shared weeks matched.
+  - Options: bid is below ask on all 154 contracts. **Open interest came back as 0 for all 154** (the 42 also
+    quoted last week had open interest then, for example NVDA March 150P 67,815), volume was empty for all 154 and
+    greeks for 71. Every strike in the ideas is therefore marked thin. Model value against the quoted mid: KWEB
+    +4%, GLD +6%, NVDA +9%.
+  - **Daily feed fault, 24 December.** IBKR's daily bar for 23 December carried the 24 December close, first for
+    seven Hong Kong names and by the evening for all twelve, so each day move read 0.00%. Hourly bars and the quote
+    snapshot's prior close agreed with the closes on file. `daily-file --previous` now takes the prior close from
+    the record and lists every reply that disagrees (shipped on Thursday, with a test).
+- **2. Calls vs outcomes.** The decision log and the app's journal are empty. The 18 December calls against the 25
+  December closes (83 names, price only): Accumulate (5) +2.1%, Hold (9) +2.3%, Watch (30) +1.8%, Avoid (39) +2.1%,
+  all +2.0%. No Accumulate or Hold name closed below its exit. Avoid was wrong on Hong Kong: 3690 +5.9%, 700
+  +5.3%, 857 +5.1%, 1299 +5.0%. Last week's option ideas: SPY rose from 727.39 to 740.23 and GOOGL from 282.49 to
+  292.91, both against their put spreads, and both names are now Watch, so those two ideas have no stance behind
+  them; GLD 333.99 to 332.44; NVDA 141.22 to 141.83. The backtest now runs to 25 December: following the calls 8.3%
+  a year against 9.6% for equal weight (worst fall −40% against −44%). No variant passes the adoption test; the
+  pullback rule wins both halves and two of three thirds with an active t of 0.68. The live rule is unchanged.
+- **3. Blind spots and alert value.**
+  - **The new levels reached GitHub four sessions late.** The 18 December levels were merged on Thursday 24
+    December at 20:23 UTC, after the week's last US session. Seven checks used them and found no market condition
+    (`reports/2026-12-26/alert-review/`). Until then the hourly job ran on the 11 December levels: 13 checks from
+    Monday to Thursday. It said "Weekly levels stale" on each of the four days, which was right, and sent revisit
+    triggers for BA. and SHEL (22 December) and 823 (23 December) and a large move in USD.CNH (24 December). SHEL
+    held above its trigger and is Accumulate this week. Nothing was acted on.
+  - **Caught by hand, not by the system:** the Hong Kong feed fault above; a pre-market close for 000333 that was
+    the last continuous trade and not the auction close (92.15 then 92.10 on 21 December, 94.53 then 94.32 on 24
+    December); and US bars that were not final 20 minutes after the close (35 of 40 changed on 21 December). The
+    post-market closes were pulled after 17:00 New York all week, and `docs/DAILY_UPDATE.md` now says so.
+  - **Friday's mainland session is not in IBKR** (question 1). A weekly run on Saturday morning cannot confirm a
+    Friday close for Connect names when Hong Kong is shut.
+  - Every scheduled daily run reached the session this week; none was missed.
+  - BLS feed: HTTP 403 on 6 of 6 fetches. Macro: 30 of 30 series fetched, none carried forward.
+- **4. Concentration.** Four names are rated Accumulate, 14.7% of the portfolio at max size with the full budget.
+  Three are London listings (LSEG, SHEL, SSE: 8.7%, 59% of the list). Two are rate-sensitive (XLRE property and SSE
+  utilities: 9.8%, 67%) while the desk's own reading is that long yields are rising. Both are over the 30% line.
+  The Hold list grew from 9 names to 17 and from a 75% to a 100% budget: Accumulate plus Hold at max size is 75.6%
+  of the portfolio (43.0% last week). Five of the Holds are China A-shares, 19.7% of the portfolio, while the desk
+  says to underweight China A-shares. **Stress test:** no completed window breaches the 20% limit (Covid −12.4%,
+  China/oil −7.9%, 2022 −6.5%). The financial-crisis window shows −18.2% and gets no verdict, because those five
+  China names have no 2007–09 history and carry 19.7% of the weight: the limit would be breached if they fell more
+  than 9% in that window. The options sleeve is again one-sided: three bearish ideas, 3.0% of the 5% cap.
+- **5. Options.** Three ideas: GLD and NVDA put spreads for March, a KWEB put for February. Results dates for NVDA
+  and KWEB's holdings are not verified (the calendar source has no credit): treat NVDA's March expiry as spanning a
+  report. Too wide and not shown: both FXI structures and the KWEB spread. Quotes are frozen from Thursday's half
+  day. With open interest at zero on every contract, check live open interest before trading any of the three.
+- **6. Coverage.** 98 of 98 instruments, none stale by the quality command, but see the mainland names above.
+  `prior_close` was empty for 65 quotes. XLE and KWEB list one regular expiry near the targets. Bigdata.com has no
+  credit, so there is again no earnings or macro calendar. HKMA HIBOR, MAS SORA and SingStat CPI are still not
+  configured.
+- **Shipped this week (the one improvement): "Desk daily update missing".** Last week two sessions went by with
+  no Desk update and nothing said so. The hourly job on GitHub now runs `alerts --desk-check`. It reads SPY's last
+  regular-session trade from the quote pulse and the newest `data/daily/<date>.json` on any branch
+  (`daily_file.newest_session`; the daily update is pushed to its own branch and reaches main only on merge). Five
+  hours after that trade, if no branch holds a file for that session, it sends one WARN a day
+  (`alert_state.desk_update_missing`). A holiday needs no calendar: nothing trades, so the last trade stays on the
+  session before. Three tests cover the rule, the branch scan and the command.
+- **Also shipped, on Thursday:** `daily-file --previous` (question 1), with a test built from that day's numbers.
+- **Collection rules tightened:** `docs/DAILY_UPDATE.md` now says to collect only final closes (US lines an hour
+  after the close, FX after 17:00 New York) and that a Shenzhen Connect close read before the evening is
+  provisional.
+- **7. Next improvement.** The quality review should compare each instrument's last daily bar with the last session
+  its market traded that week, and mark the week close unconfirmed when the daily series stops early: this week it
+  passed six mainland names whose Friday session IBKR did not have. Then: `daily-file` should refuse a bar pulled
+  before its session is final, and distributions should be marked on their ex-date.

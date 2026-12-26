@@ -1,0 +1,36 @@
+<b>Weekly investment brief · week to 2026-12-25</b>
+Deploy 100% of the normal risk budget (Volatility calm).
+
+⚠️ Rule confidence: LOW. On 83 instruments from 2008-01-04 to 2026-12-25, Accumulate calls returned +0.2% versus the average instrument over the next 13 weeks and Avoid calls -0.4%. Following the calls returned 8.3% a year against 9.6% for holding everything equally (worst fall -40% vs -44%). Treat Accumulate and Avoid as risk-control levels, not as return forecasts; keep a diversified core and size new positions at half the Max size until a rule passes the test.
+
+<b>Changed since last week</b>
+• Risk appetite: Volatility elevated → Volatility calm
+• US credit spread: US high-yield spread moderate (3.71 pp), widened 1.01 pp over 3 months → US high-yield spread moderate (3.55 pp), widened 0.82 pp over 3 months
+• US jobless claims: US initial jobless claims falling (-8.3% over 13 weeks) → US initial jobless claims falling (-8.9% over 13 weeks)
+
+<b>Markets (1w / 3m)</b>
+• US: +1.8% / -4.0% (mixed)
+• UK: +2.4% / +2.2% (up)
+• SG: +2.2% / -15.3% (down)
+• HK: +3.0% / -9.0% (down)
+• China: -1.4% / -12.1% (down)
+
+<b>Accumulate (4)</b>
+• LSEG: exit &lt; 88.61, max 2.0%
+• SHEL: exit &lt; 33.33, max 2.9%
+• XLRE: exit &lt; 42.48, max 6.0%
+• SSE: exit &lt; 24.32, max 3.8%
+
+<b>SG income (6–8%)</b>
+• ME8U 7.4%; add at 1.763 (7%)
+• M44U 7.1%; add at 1.038 (7%)
+• A17U 7.0%; add at 2.144 (7%)
+• N2IU 6.9%; add at 1.121 (7%)
+
+<b>Options sleeve (max 1% each, 5% total)</b>
+• GLD Bear put spread: Buy 330P / Sell 300P 2027-03-19, $880/contract, PoP 37%
+• NVDA Bear put spread: Buy 140P / Sell 130P 2027-03-19, $410/contract, PoP 46%
+• KWEB Long put: Buy 21P 2027-02-19, $39/contract, PoP 23%
+
+<a href="https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn">Investment Desk app</a> · <a href="https://claude.ai/artifact/4VjjnbhJUG3a7Bh78RWvLf">Pack (start here)</a> · <a href="https://claude.ai/artifact/Fz1Pc2fafD3y3yA6HKm5jp">Weekly Brief</a> · <a href="https://claude.ai/artifact/SSQ1VK33aGvevMkNsappyW">Decision Desk</a> · <a href="https://claude.ai/artifact/556rrpW6C2Zb8Sjya6Z789">Options Sleeve</a> · <a href="https://claude.ai/artifact/2FxetPUFQZ5hfF7LyyiehH">Rule Evidence</a> · <a href="https://claude.ai/artifact/BdVG4ieQAZrjassRaoXWTi">Handbook</a>
+<i>Rule-based research, not personalised advice. Re-price before trading.</i>

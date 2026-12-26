@@ -2,32 +2,32 @@
  "algorithm": "sha256",
  "files": {
   "credit.json": {
-   "bytes": 85672,
-   "sha256": "970ca5802ddab24991d41c5d3830e1a714b75efc5db52c28234a5dde4b37f2a9"
+   "bytes": 85951,
+   "sha256": "a7e301008e4effda7a5e34a8d41f0d61a0c1385546b537665d918a0705cbaeab"
   },
   "hk_cn.json": {
-   "bytes": 645176,
-   "sha256": "0d26cb97e598c645adca834cdbc99a52724e1b39610bb951df5c50809a28c391"
+   "bytes": 647676,
+   "sha256": "25c9732e0f5083030dc0ce4d1683a296befbc2876bc49de637555733c31c28e1"
   },
   "rates.json": {
-   "bytes": 188334,
-   "sha256": "a3510f754c0aa4465db904e1ab3b0c5e9dffa85eabc0428cdae21bef4668ec8f"
+   "bytes": 189163,
+   "sha256": "487844cfb444dabca505a6dca3b50ae8a6fd6abd98da4fea199bc5dfc8c6a33e"
   },
   "sg.json": {
-   "bytes": 466128,
-   "sha256": "052fa0d9746c09a51dba52e0fdde3a68fae2f18b41fd2b394485512ed0474448"
+   "bytes": 468202,
+   "sha256": "5a1e018bbf45b1927e1af2fa6afb58a1c4a987d1017edc84f8bf2fd58d4ccf74"
   },
   "uk.json": {
-   "bytes": 794760,
-   "sha256": "74d1672e95169b9465a9986b8ed4c46c76b3d8dca1159ea3c016eafd95b939c2"
+   "bytes": 796847,
+   "sha256": "b7bd04e866e81b5ee889695403bc456b0b38e7dbb2653a5dddbe0b79d6316878"
   },
   "us_equity.json": {
-   "bytes": 741025,
-   "sha256": "e755d4fe305672c92743e690d21b57aeb804b06ec905ef5bd0e036286edcd741"
+   "bytes": 743543,
+   "sha256": "6e592fea1acfd65f55352f0af41bd59c4189f93216e2f24d185d5f687f45c5ee"
   },
   "us_sector_macro.json": {
-   "bytes": 1225706,
-   "sha256": "b17ddc970c47819c7637600181c20bbf7fc9a76219088445f40ec13330120a83"
+   "bytes": 1229900,
+   "sha256": "e344891eda19c836b9ce3cfa71567ac0861ca477b0822309b5e5463f196be9b7"
   }
  },
  "instruments": [],
