@@ -1,0 +1,123 @@
+{
+ "as_of": "2026-12-26",
+ "current": "data/snapshots/2026-12-26",
+ "previous": "data/snapshots/2026-12-20",
+ "configured": 98,
+ "with_prices": 98,
+ "coverage": 1.0,
+ "status_counts": {
+  "ok": 98
+ },
+ "missing": [],
+ "stale": [],
+ "moves": [],
+ "mismatches": [],
+ "not_compared": [],
+ "contract_changes": [],
+ "dividend_changes": [],
+ "options": {
+  "underlyings": [
+   {
+    "symbol": "NVDA",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "GOOGL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "AAPL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "XOM",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "XLE",
+    "contracts": 7,
+    "expiries": [
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "QQQ",
+    "contracts": 28,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "ORCL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "GLD",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "FXI",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "KWEB",
+    "contracts": 7,
+    "expiries": [
+     "2027-02-19"
+    ]
+   }
+  ],
+  "contracts": 154,
+  "issues": [],
+  "retrieved_at_utc": "2026-12-26T08:32:30Z"
+ },
+ "identity": [],
+ "manifest": {
+  "directory": "data/snapshots/2026-12-26",
+  "status": "verified",
+  "problems": [],
+  "files": 7
+ },
+ "thresholds": {
+  "stale_days": 10,
+  "move": 0.25,
+  "mismatch": 0.1
+ }
+}

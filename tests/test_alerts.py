@@ -203,3 +203,24 @@ def test_cli_alerts_record_pushes_quote_gaps_and_repeats(tmp_path, capsys, monke
     assert r["sent"] == [] and [x["key"] for x in r["repeats"]] == [f"{watch['symbol']}|Revisit trigger crossed"]
     r = run([{"symbol": acc["symbol"], "last": 90.0, "prior_close": 110.0}], "2026-10-12T10:07:00Z")
     assert f"{acc['symbol']}|Exit level breached" in r["pushed"] and len(sent) == 1
+
+
+def test_cli_desk_check_warns_when_no_branch_has_the_last_sessions_file(tmp_path, capsys, monkeypatch):
+    from global_investment_research import daily_file
+    rep = tmp_path / "rep"
+    assert main(["demo", "--out", str(rep)]) == 0
+    capsys.readouterr()
+    pf = tmp_path / "pulse.json"
+    # Friday 02:07 UTC: SPY last traded at Thursday's close, five hours ago; the newest daily file is Wednesday's
+    pf.write_text(json.dumps({"retrieved_at_utc": "2026-12-18T02:07:00Z", "quotes": [
+        {"symbol": "SPY", "last": 700.0, "prior_close": 699.0, "ts": "2026-12-17T21:00:01Z", "data_status": "FROZEN"}]}))
+    monkeypatch.setattr(daily_file, "newest_session", lambda repo=".": "2026-12-16")
+    base = ["alerts", "--pulse", str(pf), "--reports", str(rep)]
+    assert main(base + ["--state-dir", str(tmp_path / "off")]) == 0
+    assert "Desk daily update missing" not in capsys.readouterr().out                  # only when asked for
+    assert main(base + ["--state-dir", str(tmp_path / "on"), "--desk-check"]) == 0
+    out = capsys.readouterr().out
+    assert "Desk daily update missing" in out and "2026-12-17" in out and "2026-12-16" in out
+    monkeypatch.setattr(daily_file, "newest_session", lambda repo=".": "2026-12-17")
+    assert main(base + ["--state-dir", str(tmp_path / "done"), "--desk-check"]) == 0
+    assert "Desk daily update missing" not in capsys.readouterr().out
