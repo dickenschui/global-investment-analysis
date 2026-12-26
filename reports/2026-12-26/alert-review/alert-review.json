@@ -64,17 +64,9 @@
   },
   "review_alerts": 0,
   "review_alerts_with_headline": 0,
-  "checks_after_week_end": 1
+  "checks_after_week_end": 0
  },
  "gaps": [
-  {
-   "tier": 1,
-   "scope": "all",
-   "gap": "Weekly levels stale",
-   "share": 1.0,
-   "measure": "1 checks after the week end still used these levels",
-   "fix": "Run the weekly refresh (the routine needs the repository attached) and merge its PR."
-  },
   {
    "tier": 1,
    "scope": "all",

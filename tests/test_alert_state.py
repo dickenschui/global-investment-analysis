@@ -171,3 +171,17 @@ def test_desk_update_missing():
     assert S.desk_update_missing("2026-12-16", None, "2026-12-18T02:07:00Z") is None
     assert S.desk_update_missing(None, close, "2026-12-18T02:07:00Z") is None
     assert "Desk daily update missing" in S.DAY_SCOPED_RULES                             # one reminder a day
+
+
+def test_the_hourly_job_checks_once_friday_nights_grace_period_is_over():
+    # The schedule is Monday to Friday, and the Desk warning waits DESK_GRACE_HOURS after the close. A missed Friday
+    # update would go unflagged until Monday unless the job also runs on Saturday, after 21:00 UTC plus the grace.
+    import re
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / ".github/workflows/hourly-alerts.yml").read_text()
+    crons = [c.split() for c in re.findall(r"- cron: '([^']+)'", text)]
+    saturday = [c for c in crons if c[4] == "6"]
+    assert saturday, "no Saturday slot in hourly-alerts.yml"
+    first_hour_utc = 21 + S.DESK_GRACE_HOURS - 24
+    for minute, hours, *_ in saturday:
+        assert all(int(h) + int(minute) / 60 >= first_hour_utc for h in hours.split(","))

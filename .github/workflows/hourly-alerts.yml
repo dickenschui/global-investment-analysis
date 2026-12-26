@@ -7,6 +7,9 @@ on:
     # Every 20 minutes: GitHub drops some scheduled runs, so a missed slot is covered by the next one.
     # Alert state dedupes, so extra runs never repeat a notice.
     - cron: '7,27,47 1-21 * * 1-5'
+    # Saturday, after the grace period that follows Friday's US close (21:00 UTC plus five hours): without it a
+    # missed Friday Desk update would not be flagged until Monday. Two slots, because GitHub drops some runs.
+    - cron: '27 2,3 * * 6'
   workflow_dispatch:
     inputs:
       test_delivery:

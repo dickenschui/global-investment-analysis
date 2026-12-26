@@ -479,7 +479,9 @@ December (half days) and were shut on Friday; the mainland exchanges were open o
   (`daily_file.newest_session`; the daily update is pushed to its own branch and reaches main only on merge). Five
   hours after that trade, if no branch holds a file for that session, it sends one WARN a day
   (`alert_state.desk_update_missing`). A holiday needs no calendar: nothing trades, so the last trade stays on the
-  session before. Three tests cover the rule, the branch scan and the command.
+  session before. Three tests cover the rule, the branch scan and the command. After review the job also runs on
+  Saturday morning, once Friday's grace period is over, so a missed Friday update is flagged before the weekend
+  and not on Monday; the weekly alert review no longer counts that weekend check as one made on stale levels.
 - **Also shipped, on Thursday:** `daily-file --previous` (question 1), with a test built from that day's numbers.
 - **Collection rules tightened:** `docs/DAILY_UPDATE.md` now says to collect only final closes (US lines an hour
   after the close, FX after 17:00 New York) and that a Shenzhen Connect close read before the evening is

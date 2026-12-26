@@ -92,7 +92,8 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
 
    The hourly job on GitHub watches for this push (`alerts --desk-check`). Five hours after SPY's last trade, if no
    branch holds `data/daily/<that session>.json`, it sends "Desk daily update missing", once a day until the file
-   lands. A holiday needs no calendar: nothing trades, so the last trade stays on the session before.
+   lands. A holiday needs no calendar: nothing trades, so the last trade stays on the session before. The job
+   also runs on Saturday morning, so a missed Friday update is flagged before the weekend.
 
 ## Pre-market update
 
