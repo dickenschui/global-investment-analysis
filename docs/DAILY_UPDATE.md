@@ -34,6 +34,13 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
    `t` and `c` are the reply's `time` and `close`, copied exactly. Retry a failed call once in a later batch. Run
    `--list` again until it prints `[]`; after a restart it lists only what is still missing.
 
+   **Collect only closes that are final.** A US bar pulled 20 minutes after the close changed afterwards (35 of 40
+   on 21 December 2026), and the FX session ends at 17:00 New York. Collect the US lines at least an hour after the
+   US close and the FX lines after 17:00 New York; when the task fires earlier, collect the UK and Asian lines
+   first and come back for the rest. A Shenzhen Connect line (000333) read before the evening shows the last
+   continuous trade, not the closing auction (94.53 against 94.32 on 24 December), so the pre-market file's close
+   for it is provisional.
+
 3. **Write the daily file** for the New York session date:
 
    ```bash
@@ -82,6 +89,10 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
    five lines (session date and names priced; exit breaches first; the largest moves against the weekly levels;
    gaps; the Desk link) to Telegram (Zapier TelegramCLIAPI send_message, chat_id 979860585, format html,
    disable_link_preview true) and by Gmail to dickenschui@gmail.com, subject "Desk post-market · <date>".
+
+   The hourly job on GitHub watches for this push (`alerts --desk-check`). Five hours after SPY's last trade, if no
+   branch holds `data/daily/<that session>.json`, it sends "Desk daily update missing", once a day until the file
+   lands. A holiday needs no calendar: nothing trades, so the last trade stays on the session before.
 
 ## Pre-market update
 

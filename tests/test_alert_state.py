@@ -150,3 +150,24 @@ def test_conditions_stored_before_levels_were_recorded_are_not_reset(tmp_path):
     assert r["new"] == []                                                   # no burst on upgrade
     r = S.update([al("JPM", "Revisit trigger crossed", "INFO")], {"JPM"}, p, T3, levels_as_of="2026-10-16")
     assert keys(r["new"]) == ["JPM|Revisit trigger crossed"]               # but next week's levels do reset it
+
+
+def test_desk_update_missing():
+    # Thursday 17 December 2026: the US closed at 21:00 UTC and no post-market update ran, because the session the
+    # scheduled task fires into was not running. The Desk showed Wednesday's closes for two sessions unseen.
+    close = "2026-12-17T21:00:01Z"
+    assert S.desk_update_missing("2026-12-16", close, "2026-12-17T21:47:00Z") is None     # the update still has time
+    assert S.desk_update_missing("2026-12-16", close, "2026-12-18T01:47:00Z") is None     # 4.8 hours after the close
+    w = S.desk_update_missing("2026-12-16", close, "2026-12-18T02:07:00Z")                # 5.1 hours, no file yet
+    assert w["severity"] == "WARN" and w["symbol"] == S.HEARTBEAT_SYMBOL and w["rule"] == "Desk daily update missing"
+    assert "2026-12-17" in w["evidence"] and "2026-12-16" in w["evidence"]
+    assert S.desk_update_missing("2026-12-17", close, "2026-12-18T02:07:00Z") is None     # the file landed
+    assert S.desk_update_missing("2026-12-16", 1797541201, "2026-12-18T02:07:00Z") == w   # epoch seconds, as Yahoo gives
+    # a holiday needs no calendar: nothing traded on Friday 25 December, so the last trade is still Thursday's
+    half_day = "2026-12-24T18:00:00Z"
+    assert S.desk_update_missing("2026-12-24", half_day, "2026-12-28T01:07:00Z") is None
+    assert "2026-12-24" in S.desk_update_missing("2026-12-23", half_day, "2026-12-28T01:07:00Z")["evidence"]
+    # without a quote time or a file list there is no evidence either way
+    assert S.desk_update_missing("2026-12-16", None, "2026-12-18T02:07:00Z") is None
+    assert S.desk_update_missing(None, close, "2026-12-18T02:07:00Z") is None
+    assert "Desk daily update missing" in S.DAY_SCOPED_RULES                             # one reminder a day

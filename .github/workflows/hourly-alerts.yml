@@ -128,7 +128,7 @@ jobs:
           fi
           tg=""
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then tg="--telegram"; else echo "Telegram skipped: TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID secrets not set"; fi
-          global-research alerts --pulse pulse.json --reports "${{ steps.reports.outputs.dir }}" --state-dir data/state --news --email $tg
+          global-research alerts --pulse pulse.json --reports "${{ steps.reports.outputs.dir }}" --state-dir data/state --news --email --desk-check $tg
       - name: Commit alert state to the alert-state branch
         if: always() && steps.reports.outputs.dir != ''
         env:

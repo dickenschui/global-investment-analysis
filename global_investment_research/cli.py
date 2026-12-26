@@ -201,6 +201,8 @@ def main(argv=None) -> int:
                     help="quotes older than this are set aside as stale")
     al.add_argument("--news", action="store_true", help="attach official headlines (config/news-sources.json) to URGENT alerts")
     al.add_argument("--telegram", action="store_true", help="also send new WARN/URGENT exceptions to Telegram")
+    al.add_argument("--desk-check", action="store_true",
+                    help="also warn when no branch holds a Desk daily file for the last US session")
     al.add_argument("--email", action="store_true",
                     help="also email new WARN/URGENT exceptions (MAIL_USERNAME, MAIL_APP_PASSWORD, MAIL_TO secrets)")
     mc = sub.add_parser("macro", help="fetch official macro series (FRED, ECB, BoE, ONS, Treasury, World Bank)")
@@ -411,7 +413,11 @@ def main(argv=None) -> int:
         usable, frozen = alerts.normalise_quotes(pulse, mon, max_age_minutes=args.max_age_minutes)
         state = Path(args.state_dir) / "alert_state.json"
         hb = alert_state.heartbeat_gap(state, now, weekday=_missed_scheduled_run(alert_state.load(state).get("last_run_utc"), now))
-        found += [a for a in (hb, alert_state.levels_stale(dec.get("as_of"), now)) if a]
+        desk = None
+        if args.desk_check:
+            spy = next((x for x in pulse["quotes"] if x["symbol"] == "SPY" and x.get("ts")), None)
+            desk = alert_state.desk_update_missing(daily_file.newest_session("."), spy and spy["ts"], now)
+        found += [a for a in (hb, alert_state.levels_stale(dec.get("as_of"), now), desk) if a]
         # only quoted symbols can clear a condition; repeats within the desk week (or day, for moves) stay quiet
         res = alert_state.update(found, set(usable), state, now, levels_as_of=dec.get("as_of"))
         to_send = res["escalated"] + res["new"] + res["pending"]

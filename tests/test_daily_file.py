@@ -114,3 +114,30 @@ def test_the_prior_close_comes_from_the_record_when_the_feed_rewrites_yesterdays
     said = capsys.readouterr().out
     assert "700 360.6 on record, 359 in this reply (-0.44%)" in said and "823 39.38 on record" in said
     assert json.loads(out.read_text())["prior_restated"]["700"]["record"] == 360.6
+
+
+def test_newest_session_looks_at_every_fetched_branch(tmp_path):
+    import subprocess
+
+    def git(*a):
+        subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.com")
+    git("config", "user.name", "t")
+    d = tmp_path / "data/daily"
+    d.mkdir(parents=True)
+    (d / "2026-12-22.json").write_text("{}")
+    (d / "2026-12-23-asia.json").write_text("{}")
+    git("add", ".")
+    git("commit", "-qm", "main")
+    assert daily_file.newest_session(tmp_path) == "2026-12-22"           # a pre-market Asia file is not a session
+    # the daily update is pushed to its own branch; main gets the file only when the pull request is merged
+    git("checkout", "-qb", "work")
+    (d / "2026-12-24.json").write_text("{}")
+    git("add", ".")
+    git("commit", "-qm", "work")
+    git("update-ref", "refs/remotes/origin/work", "HEAD")
+    git("checkout", "-q", "-")
+    assert not (d / "2026-12-24.json").exists() and daily_file.newest_session(tmp_path) == "2026-12-24"
+    assert daily_file.newest_session(tmp_path / "nowhere") is None
