@@ -54,7 +54,10 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
    `--previous`, the prior close is the close on record for the prior session, and every name whose reply gives
    a different prior bar is printed with both values. A last-digit difference is the feed's rounding. A larger one
    means the feed rewrote yesterday's bar or yesterday's file was not final: check the name's hourly bars and
-   `get_price_snapshot` (`last`, `change`, `prior_close`), and say in the commit which was right. It exits
+   `get_price_snapshot` (`last`, `change`, `prior_close`), and say in the commit which was right. Where the
+   reply is the one that is right, run the command again with `--accept-prior "SYMBOL=<the evidence>"` for that
+   name: the reply's prior close is kept and the file records why. (Stock Connect names after a Hong Kong holiday
+   that Shanghai and Shenzhen traded through: IBKR puts the missed session's close on the bar before it.) It exits
    non-zero when more than a tenth of the closes are missing: do not publish then; say what failed. If no US line
    has a bar for the session, it was a US market holiday: publish nothing and say so in one line.
 
