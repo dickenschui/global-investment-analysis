@@ -1,0 +1,119 @@
+{
+ "levels_as_of": "2026-12-18",
+ "week_end": "2026-12-25",
+ "conditions": [
+  {
+   "key": "MONITOR|Monitor heartbeat gap",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "severity": "WARN",
+   "first_notice": "2026-12-25T07:36:33Z",
+   "notices": 1,
+   "duplicates": 0,
+   "repeats_suppressed": 0,
+   "pushed": true,
+   "pushed_inferred": false,
+   "headline_context": false,
+   "observed": null,
+   "reference": null,
+   "close": null,
+   "outcome": "system",
+   "usefulness": "system"
+  }
+ ],
+ "by_rule": {
+  "Monitor heartbeat gap": {
+   "conditions": 1,
+   "notices": 1,
+   "duplicates": 0,
+   "pushed": 1,
+   "verified": 0,
+   "refuted": 0,
+   "unscored": 0,
+   "acted": 0,
+   "verified_rate": null
+  }
+ },
+ "totals": {
+  "conditions": 0,
+  "notices": 0,
+  "duplicates": 0,
+  "verified": 0,
+  "refuted": 0,
+  "acted": 0,
+  "pushed": 0,
+  "system_notices": 1,
+  "decision_log_entries": 0
+ },
+ "coverage": {
+  "runs": 8,
+  "runs_in_week": 7,
+  "scheduled_slots": 315,
+  "observed_share": 0.022,
+  "runs_recording_quote_gaps": 8,
+  "no_quote_runs_by_symbol": {},
+  "news_attempts": 1,
+  "news_failures": {
+   "bls_releases": {
+    "failures": 1,
+    "reasons": [
+     "HTTPError 403: unavailable or not a valid feed"
+    ],
+    "rate": 1.0
+   }
+  },
+  "review_alerts": 0,
+  "review_alerts_with_headline": 0,
+  "checks_after_week_end": 0
+ },
+ "gaps": [
+  {
+   "tier": 1,
+   "scope": "all",
+   "gap": "Scheduled checks did not run",
+   "share": 0.978,
+   "measure": "7 of 315 scheduled checks ran",
+   "fix": "Start hourly-alerts.yml from an external scheduler (workflow_dispatch); GitHub's own schedule drops most runs on this repository."
+  },
+  {
+   "tier": 2,
+   "scope": "one",
+   "gap": "News feed bls_releases failing",
+   "share": 1.0,
+   "measure": "1 failures in 1 fetches (HTTPError 403: unavailable or not a valid feed)",
+   "fix": "Fix or replace the feed URL in config/news-sources.json; the reason names the HTTP status."
+  },
+  {
+   "tier": 3,
+   "scope": "one",
+   "gap": "No official source: mas_media_releases",
+   "share": null,
+   "measure": "not configured",
+   "fix": "No documented MAS RSS URL was found in the reference app; the reference only links https://www.mas.gov.sg/ and /monetary-policy as pages. Add once the URL is confirmed on mas.gov.sg."
+  },
+  {
+   "tier": 3,
+   "scope": "one",
+   "gap": "No official source: HKMA_HIBOR",
+   "share": null,
+   "measure": "not configured",
+   "fix": "Not configured: the HKMA Open API is key-less, but no documentation for the HIBOR endpoint or its field names was available in the reference repo (it only uses the HKMA press-release RSS) and the API documentation site could not be reached from the build container. Confirm the endpoint and fields at apidocs.hkma.gov.hk, add a parser with a fixture, then configure."
+  },
+  {
+   "tier": 3,
+   "scope": "one",
+   "gap": "No official source: MAS_SORA",
+   "share": null,
+   "measure": "not configured",
+   "fix": "Not configured: MAS statistics APIs have moved behind an API gateway that issues keys; no documented key-less endpoint was found in the reference repo or reachable official docs."
+  },
+  {
+   "tier": 3,
+   "scope": "one",
+   "gap": "No official source: SINGSTAT_CPI",
+   "share": null,
+   "measure": "not configured",
+   "fix": "Not configured: the SingStat Table Builder API is described as public, but the table id and JSON layout for headline CPI could not be confirmed from the reference repo or reachable official docs."
+  }
+ ]
+}

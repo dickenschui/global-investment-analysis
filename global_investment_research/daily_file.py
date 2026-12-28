@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
+import subprocess
 from pathlib import Path
 
 from . import data
@@ -98,3 +100,23 @@ def build(bars: dict[str, dict], symbols: list[str], session_date: str, *, retri
 
 def too_many_missing(doc: dict, symbols: list[str]) -> bool:
     return len(doc["missing"]) > MAX_MISSING_SHARE * len(symbols)
+
+
+def newest_session(repo: str | Path = ".") -> str | None:
+    """The newest session with a data/daily/<date>.json in the checkout or on any fetched remote branch.
+
+    The daily update is pushed to its own branch and reaches main only when its pull request is merged, so main
+    alone would look a session or more behind. Pre-market "-asia" files are not sessions. None when nothing is found
+    (not a repository, no daily files)."""
+    names = {p.name for p in (Path(repo) / "data/daily").glob("*.json")}
+    try:
+        refs = subprocess.run(["git", "-C", str(repo), "for-each-ref", "--format=%(refname)", "refs/remotes"],
+                              capture_output=True, text=True, check=True).stdout.split()
+        for ref in refs:
+            out = subprocess.run(["git", "-C", str(repo), "ls-tree", "--name-only", ref, "data/daily/"],
+                                 capture_output=True, text=True)
+            names |= {Path(n).name for n in out.stdout.split()}
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    sessions = sorted(n[:-5] for n in names if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", n))
+    return sessions[-1] if sessions else None

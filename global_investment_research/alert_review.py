@@ -91,7 +91,9 @@ def review(runs: list[dict], dec: dict, closes: dict[str, float], *, decision_lo
     as_of = dec["as_of"]
     end = week_end(as_of)
     start = date.fromisoformat(as_of[:10]) + timedelta(days=1)
-    late = [r for r in runs if date.fromisoformat(r["at"][:10]) > end]  # checks still on these levels after the week
+    # Checks still on these levels once the next ones should have landed. The refresh runs on Saturday and is merged
+    # before Monday, so a weekend check (the hourly job runs once on Saturday morning) is not late; Monday's is.
+    late = [r for r in runs if date.fromisoformat(r["at"][:10]) > end + timedelta(days=2)]
     runs = [r for r in runs if start <= date.fromisoformat(r["at"][:10]) <= end]
     levels = {c["symbol"]: c for c in dec.get("calls", [])}
     acted_on = {}

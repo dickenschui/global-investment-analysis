@@ -1,7 +1,7 @@
 {
  "group": "hk_cn",
  "source": "Interactive Brokers via MCP",
- "retrieved_at_utc": "2026-12-20T19:53:00Z",
+ "retrieved_at_utc": "2026-12-26T08:14:00Z",
  "instruments": [
   {
    "symbol": "2800",
@@ -10,7 +10,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1275 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1275 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2002-05-13T00:00:00Z",
@@ -1297,7 +1297,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      12.05,
@@ -2584,7 +2585,8 @@
      22.84,
      22.42,
      22.4,
-     22.2
+     22.2,
+     22.86
     ]
    }
   },
@@ -2595,7 +2597,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-08-22T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 999 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-08-22T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 999 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2007-08-22T00:00:00Z",
@@ -3606,7 +3608,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      6.50779286842872,
@@ -4617,7 +4620,8 @@
      352,
      334.4,
      347.2,
-     341
+     341,
+     359
     ]
    }
   },
@@ -4628,7 +4632,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1996-10-18T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 359 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1996-10-18T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 359 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2019-11-26T00:00:00Z",
@@ -4999,7 +5003,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      198.4,
@@ -5370,7 +5375,8 @@
      88.3,
      83.76,
      84.4,
-     81.46
+     81.46,
+     83.76
     ]
    }
   },
@@ -5381,7 +5387,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2002-07-31T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 422 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2002-07-31T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 422 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2018-09-20T00:00:00Z",
@@ -5815,7 +5821,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      72.1,
@@ -6249,7 +6256,8 @@
      67.86,
      63.96,
      71.9,
-     67.34
+     67.34,
+     71.36
     ]
    }
   },
@@ -6260,7 +6268,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 834 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 834 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2010-10-29T00:00:00Z",
@@ -7106,7 +7114,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      23.1,
@@ -7952,7 +7961,8 @@
      75.04,
      74.9,
      72.04,
-     69.7
+     69.7,
+     73.2
     ]
    }
   },
@@ -7963,7 +7973,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1999-07-05T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1424 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1999-07-05T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1424 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "1999-07-05T00:00:00Z",
@@ -9399,7 +9409,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      99.76,
@@ -10835,7 +10846,8 @@
      129.9,
      129.2,
      123.4,
-     118.8
+     118.8,
+     123.4
     ]
    }
   },
@@ -10846,7 +10858,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1456 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1456 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "1998-11-26T00:00:00Z",
@@ -12314,7 +12326,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      15.8,
@@ -13782,7 +13795,8 @@
      77.76,
      77.06,
      77.16,
-     78
+     78,
+     79.2
     ]
    }
   },
@@ -13793,7 +13807,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-07-25T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1004 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-07-25T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1004 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2007-07-25T00:00:00Z",
@@ -14809,7 +14823,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      11.76,
@@ -15825,7 +15840,8 @@
      9.705,
      9.555,
      9.16,
-     9.31
+     9.31,
+     9.785
     ]
    }
   },
@@ -15836,7 +15852,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-04-27T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1016 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-04-27T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1016 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2007-04-30T00:00:00Z",
@@ -16864,7 +16880,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      77,
@@ -17892,7 +17909,8 @@
      363.4,
      362.2,
      357,
-     351.6
+     351.6,
+     358.4
     ]
    }
   },
@@ -17903,7 +17921,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1091 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1091 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2005-11-25T00:00:00Z",
@@ -19006,7 +19024,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      11.8,
@@ -20109,7 +20128,8 @@
      39.34,
      39.64,
      38.92,
-     38.72
+     38.72,
+     39.28
     ]
    }
   },
@@ -20120,7 +20140,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-08-23T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1001 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 2007-08-23T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 1001 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2007-08-23T00:00:00Z",
@@ -21133,7 +21153,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      4.5,
@@ -22146,7 +22167,8 @@
      59,
      54.76,
      56.16,
-     54.96
+     54.96,
+     57.06
     ]
    }
   },
@@ -22157,7 +22179,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 730 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHK; chart_start 1998-11-26T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 730 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (42 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (51 overlapping bars checked)",
    "weekly": {
     "time": [
      "2012-10-26T00:00:00Z",
@@ -22899,7 +22921,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      28.15,
@@ -23641,7 +23664,8 @@
      49.58,
      49.22,
      48.44,
-     48.4
+     48.4,
+     47.74
     ]
    }
   },
@@ -23652,7 +23676,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 2004-02-13T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 2004-02-13T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2014-11-14T00:00:00Z",
@@ -24276,7 +24300,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      142.99090909090907,
@@ -24900,7 +24925,8 @@
      1472.36,
      1513,
      1542,
-     1516.44
+     1516.44,
+     1531.49
     ]
    }
   },
@@ -24911,7 +24937,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 2004-02-03T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 2004-02-03T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2014-11-14T00:00:00Z",
@@ -25535,7 +25561,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      22.265,
@@ -26159,7 +26186,8 @@
      55.01,
      55.13,
      54.98,
-     53.69
+     53.69,
+     54.93
     ]
    }
   },
@@ -26170,7 +26198,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 1998-09-04T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 1998-09-04T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 612 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2014-11-14T00:00:00Z",
@@ -26794,7 +26822,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      10.92,
@@ -27418,7 +27447,8 @@
      42.58,
      42.18,
      42.51,
-     42.78
+     42.78,
+     44.09
     ]
    }
   },
@@ -27429,7 +27459,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=CHINEXT; chart_start 1992-11-24T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 399 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=CHINEXT; chart_start 1992-11-24T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 399 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2019-01-02T00:00:00Z",
@@ -27840,7 +27870,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      42.75555555555555,
@@ -28251,7 +28282,8 @@
      216.15,
      205.28,
      206.85,
-     205.3
+     205.3,
+     206.45
     ]
    }
   },
@@ -28262,7 +28294,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKSZSE; chart_start 1998-11-23T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 506 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKSZSE; chart_start 1998-11-23T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 506 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2016-12-05T00:00:00Z",
@@ -28780,7 +28812,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      30.18,
@@ -29298,7 +29331,8 @@
      92.99,
      93.56,
      93.31,
-     93.3
+     93.3,
+     95.7
     ]
    }
   },
@@ -29309,7 +29343,7 @@
    "currency": null,
    "security_type": "STK",
    "status": "ok",
-   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 1998-09-04T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 607 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked)",
+   "note": "IBKR get_price_history step_count=1000 ONE_WEEK, outside_rth=false, exchange=SEHKNTL; chart_start 1998-09-04T00:00:00Z, chart_end 2026-10-10T00:00:00Z; source=Last; 607 bars copied verbatim from the tool result; extended with 10 weekly bars to 2026-12-14 from snapshot 2026-12-20 (41 overlapping bars checked); extended with 1 weekly bars to 2026-12-21 from snapshot 2026-12-26 (50 overlapping bars checked)",
    "weekly": {
     "time": [
      "2014-11-14T00:00:00Z",
@@ -29928,7 +29962,8 @@
      "2026-11-23T00:00:00Z",
      "2026-11-30T00:00:00Z",
      "2026-12-07T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-21T00:00:00Z"
     ],
     "close": [
      8.89,
@@ -30547,7 +30582,8 @@
      31.22,
      31.15,
      30.64,
-     30.44
+     30.44,
+     30.91
     ]
    }
   }

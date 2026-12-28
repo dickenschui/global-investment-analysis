@@ -26,7 +26,8 @@ RANK = {"INFO": 0, "WARN": 1, "URGENT": 2}
 HEARTBEAT_SYMBOL = "MONITOR"   # the monitor always observes itself, so its own conditions can clear
 FORGET_AFTER_DAYS = 7          # delivered conditions for symbols no longer quoted are dropped after this
 DAY_SCOPED_RULES = {"Large daily move", "Extreme daily move", "Volatility spike", "FX shock",
-                    "Monitor heartbeat gap", "Weekly levels stale"}
+                    "Monitor heartbeat gap", "Weekly levels stale", "Desk daily update missing"}
+DESK_GRACE_HOURS = 5           # the post-market update lands about an hour after the close; allow it this long
 
 
 def _aware(value) -> datetime:
@@ -210,3 +211,26 @@ def levels_stale(levels_as_of: str | None, now_iso: str, max_days: int = 9) -> d
             "evidence": f"Levels as of {levels_as_of[:10]} are {age} days old (limit {max_days})",
             "action": "The weekly refresh did not land: alerts still use last week's exits and revisit levels. Check the "
                       "weekly routine and merge its pull request."}
+
+
+def desk_update_missing(newest_session: str | None, us_last_trade, now_iso: str,
+                        grace_hours: float = DESK_GRACE_HOURS) -> dict | None:
+    """WARN alert when the Desk has no daily file for the last US session, else None.
+
+    `us_last_trade` is the time of SPY's last regular-session trade (epoch seconds or ISO), `newest_session` the
+    newest data/daily/<date>.json on any branch. Once the market has shut, the last trade is that session's close;
+    the regular session falls inside one UTC day, so its UTC date is the session date. On a holiday nothing trades,
+    the last trade stays on the session before it, and no calendar is needed. While the market is open the last
+    trade is minutes old, so nothing is said until `grace_hours` after the close. Missing evidence says nothing."""
+    if not newest_session or us_last_trade is None:
+        return None
+    traded = _aware(us_last_trade)
+    hours = (_aware(now_iso) - traded).total_seconds() / 3600
+    session = traded.date().isoformat()
+    if hours < grace_hours or newest_session[:10] >= session:
+        return None
+    return {"severity": "WARN", "symbol": HEARTBEAT_SYMBOL, "rule": "Desk daily update missing",
+            "evidence": f"The US session of {session} closed {hours:.0f} hours ago; the newest Desk daily file is "
+                        f"{newest_session[:10]}",
+            "action": "The post-market update did not land: the Desk still shows older closes. Check that the "
+                      "scheduled task's session is running and run the update."}

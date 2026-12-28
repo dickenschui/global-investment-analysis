@@ -43,6 +43,8 @@ def test_review_scores_dedupes_and_ranks_gaps():
          "news_fetched": True, "news_failures": [{"source": "bls_releases", "reason": "HTTPError 403: unavailable or not a valid feed"}],
          "no_quote": ["BARC"]},
         {"at": "2026-10-16T10:09:00Z", "sent": [{**lseg, "first_seen": "2026-10-16T10:09:00Z"}], "news_failures": []},
+        # Saturday morning's check runs before the weekly refresh can have landed: not scored, and not a gap
+        {"at": "2026-10-17T02:27:00Z", "sent": [], "news_failures": []},
         # next Monday, still on these levels: not scored against this Friday's close, but a stale-levels gap
         {"at": "2026-10-19T07:07:00Z", "sent": [alert("UNG", "Revisit trigger crossed", "INFO")], "news_failures": []},
     ]
