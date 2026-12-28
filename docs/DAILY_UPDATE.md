@@ -61,6 +61,12 @@ alerts or watchlists, or touch account tools. Copy numbers exactly; never estima
    non-zero when more than a tenth of the closes are missing: do not publish then; say what failed. If no US line
    has a bar for the session, it was a US market holiday: publish nothing and say so in one line.
 
+   **One market shut, the US open** (a London bank holiday, a Hong Kong or Singapore holiday): every name on that
+   market has no bar for the session, which alone passes the one-tenth gate. That is not a failed collection.
+   Check that all of that market's replies end on its last session, then build with `--groups` naming every other
+   group (`credit us_equity us_sector_macro uk sg hk_cn` less the one that was shut). The file then lists only the
+   markets that traded, the Desk shows no daily close for the rest, and the digest says which market was shut.
+
 4. **Build the data file:**
 
    ```bash
