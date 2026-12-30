@@ -1,0 +1,106 @@
+{
+ "retrieved_at_utc": "2026-12-30T15:58:56Z",
+ "levels_as_of": "2026-12-25",
+ "all": [
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 397.23 above revisit level 369.91",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 397.23,
+   "reference": 369.91025,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "BA.",
+   "rule": "Revisit trigger crossed",
+   "evidence": "BA. 21.65 above revisit level 20.02",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 21.65,
+   "reference": 20.023374999999998,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "GSK",
+   "rule": "Revisit trigger crossed",
+   "evidence": "GSK 19.24 above revisit level 19.22",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 19.24,
+   "reference": 19.21705,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "RR.",
+   "rule": "Revisit trigger crossed",
+   "evidence": "RR. 14.90 above revisit level 13.56",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 14.902000000000001,
+   "reference": 13.564249999999998,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLC",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLC 115.06 above revisit level 110.98",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 115.06,
+   "reference": 110.976,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-30T07:50:02Z; this check 2026-12-30T15:58:56Z; gap 8.1 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  }
+ ],
+ "sent": [],
+ "repeats": [],
+ "cleared": [],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "941",
+  "C2PU",
+  "ES3",
+  "O39",
+  "S63",
+  "Z74"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "941",
+  "C2PU",
+  "ES3",
+  "O39",
+  "S63",
+  "Z74"
+ ],
+ "no_quote": [],
+ "no_quote_reasons": {},
+ "news_fetched": false,
+ "news_failures": [],
+ "pulse_source": "Yahoo Finance",
+ "pushed": []
+}

@@ -4,16 +4,16 @@
   "AVGO|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-28T18:54:32Z",
-   "last_seen": "2026-12-29T17:53:47Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "AVGO",
     "rule": "Revisit trigger crossed",
-    "evidence": "AVGO 401.52 above revisit level 369.91",
+    "evidence": "AVGO 397.23 above revisit level 369.91",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 401.5201,
+    "observed": 397.23,
     "reference": 369.91025,
     "kind": "above"
    },
@@ -22,16 +22,16 @@
   "RR.|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-29T09:48:29Z",
-   "last_seen": "2026-12-29T09:48:29Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "RR.",
     "rule": "Revisit trigger crossed",
-    "evidence": "RR. 14.99 above revisit level 13.56",
+    "evidence": "RR. 14.90 above revisit level 13.56",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 14.985999999999999,
+    "observed": 14.902000000000001,
     "reference": 13.564249999999998,
     "kind": "above"
    },
@@ -40,16 +40,16 @@
   "XLC|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-28T18:54:32Z",
-   "last_seen": "2026-12-29T17:53:47Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "XLC",
     "rule": "Revisit trigger crossed",
-    "evidence": "XLC 116.19 above revisit level 110.98",
+    "evidence": "XLC 115.06 above revisit level 110.98",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 116.185,
+    "observed": 115.06,
     "reference": 110.976,
     "kind": "above"
    },
@@ -58,16 +58,16 @@
   "BA.|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-29T09:48:29Z",
-   "last_seen": "2026-12-29T09:48:29Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "BA.",
     "rule": "Revisit trigger crossed",
-    "evidence": "BA. 21.82 above revisit level 20.02",
+    "evidence": "BA. 21.65 above revisit level 20.02",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 21.82,
+    "observed": 21.65,
     "reference": 20.023374999999998,
     "kind": "above"
    },
@@ -112,14 +112,14 @@
   "MONITOR|Monitor heartbeat gap": {
    "severity": "WARN",
    "first_seen": "2026-12-30T07:50:02Z",
-   "last_seen": "2026-12-30T07:50:02Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "WARN",
    "delivered": true,
    "alert": {
     "severity": "WARN",
     "symbol": "MONITOR",
     "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2026-12-29T23:27:22Z; this check 2026-12-30T07:50:02Z; gap 8.4 hours (limit 2.5)",
+    "evidence": "Previous check 2026-12-30T07:50:02Z; this check 2026-12-30T15:58:56Z; gap 8.1 hours (limit 2.5)",
     "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
    },
    "levels_as_of": "2026-12-25"
@@ -127,23 +127,23 @@
   "GSK|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-29T09:48:29Z",
-   "last_seen": "2026-12-29T09:48:29Z",
+   "last_seen": "2026-12-30T15:58:56Z",
    "notified_severity": "INFO",
    "delivered": true,
    "alert": {
     "severity": "INFO",
     "symbol": "GSK",
     "rule": "Revisit trigger crossed",
-    "evidence": "GSK 19.27 above revisit level 19.22",
+    "evidence": "GSK 19.24 above revisit level 19.22",
     "action": "Opportunity: confirm on the weekly close before upgrading.",
-    "observed": 19.275,
+    "observed": 19.24,
     "reference": 19.21705,
     "kind": "above"
    },
    "levels_as_of": "2026-12-25"
   }
  },
- "last_run_utc": "2026-12-30T07:50:02Z",
+ "last_run_utc": "2026-12-30T15:58:56Z",
  "recent": {
   "USD.CNH|Large daily move": {
    "cleared_at": "2026-12-25T00:53:15Z",
