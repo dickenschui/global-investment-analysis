@@ -1,0 +1,132 @@
+{
+ "retrieved_at_utc": "2026-12-31T16:18:17Z",
+ "levels_as_of": "2026-12-25",
+ "all": [
+  {
+   "severity": "URGENT",
+   "symbol": "CPER",
+   "rule": "Extreme daily move",
+   "evidence": "CPER +10.6% vs prior close (+8.3 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 35.99,
+   "reference": 32.55,
+   "kind": "move"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "AVGO",
+   "rule": "Revisit trigger crossed",
+   "evidence": "AVGO 386.31 above revisit level 369.91",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 386.3115,
+   "reference": 369.91025,
+   "kind": "above"
+  },
+  {
+   "severity": "INFO",
+   "symbol": "XLC",
+   "rule": "Revisit trigger crossed",
+   "evidence": "XLC 113.25 above revisit level 110.98",
+   "action": "Opportunity: confirm on the weekly close before upgrading.",
+   "observed": 113.245,
+   "reference": 110.976,
+   "kind": "above"
+  },
+  {
+   "severity": "WARN",
+   "symbol": "MONITOR",
+   "rule": "Monitor heartbeat gap",
+   "evidence": "Previous check 2026-12-31T07:53:43Z; this check 2026-12-31T16:18:17Z; gap 8.4 hours (limit 2.5)",
+   "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
+  }
+ ],
+ "sent": [
+  {
+   "severity": "URGENT",
+   "symbol": "CPER",
+   "rule": "Extreme daily move",
+   "evidence": "CPER +10.6% vs prior close (+8.3 standard deviations)",
+   "action": "Check news before acting; re-run the Decision Desk for this name.",
+   "observed": 35.99,
+   "reference": 32.55,
+   "kind": "move",
+   "key": "CPER|Extreme daily move",
+   "first_seen": "2026-12-31T16:18:17Z",
+   "last_seen": "2026-12-31T16:18:17Z"
+  }
+ ],
+ "repeats": [],
+ "cleared": [],
+ "missing_quotes": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "941",
+  "AZN",
+  "BA.",
+  "C2PU",
+  "ES3",
+  "GSK",
+  "ISF",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "not_live": [
+  "000333",
+  "2800",
+  "3188",
+  "3690",
+  "600036",
+  "600519",
+  "600900",
+  "601318",
+  "823",
+  "941",
+  "AZN",
+  "BA.",
+  "C2PU",
+  "ES3",
+  "GSK",
+  "ISF",
+  "LSEG",
+  "NG.",
+  "O39",
+  "REL",
+  "RIO",
+  "RR.",
+  "S63",
+  "SHEL",
+  "SSE",
+  "ULVR",
+  "Z74"
+ ],
+ "no_quote": [],
+ "no_quote_reasons": {},
+ "news_fetched": true,
+ "news_failures": [
+  {
+   "source": "bls_releases",
+   "url": "https://www.bls.gov/feed/bls_latest.rss",
+   "reason": "HTTPError 403: unavailable or not a valid feed"
+  }
+ ],
+ "pulse_source": "Yahoo Finance",
+ "pushed": [
+  "CPER|Extreme daily move"
+ ]
+}
