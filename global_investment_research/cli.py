@@ -229,6 +229,9 @@ def main(argv=None) -> int:
                     help='a "to check" name whose move was verified as real, with the evidence; repeat per name')
     df.add_argument("--previous", help="the prior session's data/daily/<date>.json: its closes are the prior closes "
                                        "on record, used where this reply's prior bar disagrees")
+    df.add_argument("--accept-prior", action="append", default=[], metavar="SYMBOL=EVIDENCE",
+                    help="keep this reply's prior bar for a name where it differs from --previous, with the evidence "
+                         "that the reply is right; repeat per name")
     df.add_argument("--out", help="the daily file to write")
     mf = sub.add_parser("manifest", help="write (or --verify) SHA-256 manifests for snapshot/history directories")
     mf.add_argument("dirs", nargs="+")
@@ -341,6 +344,7 @@ def main(argv=None) -> int:
         symbols = [i["symbol"] for i in todo]
         doc = daily_file.build(bars, symbols, args.session_date, listed=bool(args.groups), verified=verified,
                                previous=json.loads(Path(args.previous).read_text()) if args.previous else None,
+                               accept_prior=dict(v.split("=", 1) for v in args.accept_prior),
                                retrieved_at_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         Path(args.out).write_text(json.dumps(doc, indent=1))
         gaps = [f"{s} ({why})" for s, why in list(doc["missing"].items())[:8]]
@@ -351,6 +355,8 @@ def main(argv=None) -> int:
                            key=lambda kv: -abs((kv[1]["reply"] or kv[1]["record"]) / kv[1]["record"] - 1)):
             gap = f" ({r['reply'] / r['record'] - 1:+.2%})" if r["reply"] else ""
             print(f"Prior close {s} {r['record']} on record, {r['reply']} in this reply{gap}: the record is used.")
+        for s, r in sorted(doc.get("prior_accepted", {}).items()):
+            print(f"Prior close {s} {r['reply']} in this reply is kept, {r['record']} on record set aside: {r['evidence']}")
         if daily_file.too_many_missing(doc, symbols):
             print("More than a tenth of the closes are missing: do not publish.")
             return 1
