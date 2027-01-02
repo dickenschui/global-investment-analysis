@@ -1,0 +1,40 @@
+<b>Weekly investment brief · week to 2027-01-01</b>
+Deploy 75% of the normal risk budget (Volatility elevated).
+
+⚠️ Rule confidence: LOW. On 83 instruments from 2008-01-04 to 2027-01-01, Accumulate calls returned +0.2% versus the average instrument over the next 13 weeks and Avoid calls -0.4%. Following the calls returned 8.3% a year against 9.6% for holding everything equally (worst fall -40% vs -44%). Treat Accumulate and Avoid as risk-control levels, not as return forecasts; keep a diversified core and size new positions at half the Max size until a rule passes the test.
+
+<b>Changed since last week</b>
+• Risk appetite: Volatility calm → Volatility elevated
+• Copper vs gold: Gold outpacing copper (caution) → Copper outpacing gold (growth-positive)
+• US credit spread: US high-yield spread moderate (3.55 pp), widened 0.82 pp over 3 months → US high-yield spread moderate (3.56 pp), widened 0.44 pp over 3 months
+• US jobless claims: US initial jobless claims falling (-8.9% over 13 weeks) → US initial jobless claims falling (-7.1% over 13 weeks)
+
+<b>Markets (1w / 3m)</b>
+• US: -2.3% / -6.0% (down)
+• UK: +0.2% / +4.6% (up)
+• SG: +0.3% / -13.8% (down)
+• HK: +0.3% / -6.8% (down)
+• China: +1.0% / -7.8% (down)
+
+<b>Accumulate (5)</b>
+• SHEL: exit &lt; 33.43, max 1.9%
+• XLE: exit &lt; 58.64, max 4.2%
+• SSE: exit &lt; 24.37, max 3.0%
+• XOM: exit &lt; 152.47, max 4.0%
+• ISF: exit &lt; 10.07, max 4.9%
+
+<b>SG income (6–8%)</b>
+• ME8U 7.6%; add at 1.763 (7%)
+• M44U 7.2%; add at 1.038 (7%)
+• A17U 7.0%; add at 2.144 (7%)
+• N2IU 7.0%; add at 1.121 (7%)
+
+<b>Options sleeve (max 1% each, 5% total)</b>
+• SPY Bear put spread: Buy 725P / Sell 650P 2027-03-19, $1,410/contract, PoP 37%
+• GLD Bear put spread: Buy 325P / Sell 295P 2027-03-19, $905/contract, PoP 38%
+• XOM Bull call spread: Buy 165C / Sell 180C 2027-03-19, $495/contract, PoP 39%
+• NVDA Bear put spread: Buy 135P / Sell 120P 2027-03-19, $598/contract, PoP 46%
+• XLE Long call: Buy 66C 2027-03-19, $180/contract, PoP 25%
+
+<a href="https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn">Investment Desk app</a> · <a href="https://claude.ai/artifact/4VjjnbhJUG3a7Bh78RWvLf">Pack (start here)</a> · <a href="https://claude.ai/artifact/Fz1Pc2fafD3y3yA6HKm5jp">Weekly Brief</a> · <a href="https://claude.ai/artifact/SSQ1VK33aGvevMkNsappyW">Decision Desk</a> · <a href="https://claude.ai/artifact/556rrpW6C2Zb8Sjya6Z789">Options Sleeve</a> · <a href="https://claude.ai/artifact/2FxetPUFQZ5hfF7LyyiehH">Rule Evidence</a> · <a href="https://claude.ai/artifact/BdVG4ieQAZrjassRaoXWTi">Handbook</a>
+<i>Rule-based research, not personalised advice. Re-price before trading.</i>

@@ -1,0 +1,149 @@
+{
+ "as_of": "2027-01-02",
+ "current": "data/snapshots/2027-01-02",
+ "previous": "data/snapshots/2026-12-26",
+ "configured": 98,
+ "with_prices": 98,
+ "coverage": 1.0,
+ "status_counts": {
+  "ok": 98
+ },
+ "missing": [],
+ "stale": [],
+ "moves": [],
+ "mismatches": [],
+ "not_compared": [],
+ "week_close": {
+  "daily": "data/daily/2026-12-31.json",
+  "session_date": "2026-12-31",
+  "compared": 98,
+  "identical": 96,
+  "rounding": [
+   {
+    "symbol": "LSEG",
+    "weekly_close": 110.86,
+    "daily_close": 110.84,
+    "daily_bar": "2026-12-31",
+    "gap": 0.00018044027426911136
+   },
+   {
+    "symbol": "NG.",
+    "weekly_close": 12.606,
+    "daily_close": 12.604,
+    "daily_bar": "2026-12-31",
+    "gap": 0.00015867978419548123
+   }
+  ],
+  "unconfirmed": [],
+  "not_compared": [],
+  "rounding_limit": 0.0005
+ },
+ "contract_changes": [],
+ "dividend_changes": [],
+ "options": {
+  "underlyings": [
+   {
+    "symbol": "NVDA",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "GOOGL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "AAPL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "XOM",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "XLE",
+    "contracts": 7,
+    "expiries": [
+     "2027-03-19"
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "QQQ",
+    "contracts": 28,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "ORCL",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "GLD",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "FXI",
+    "contracts": 14,
+    "expiries": [
+     "2027-03-19",
+     "2027-04-16"
+    ]
+   },
+   {
+    "symbol": "KWEB",
+    "contracts": 14,
+    "expiries": [
+     "2027-02-19",
+     "2027-05-21"
+    ]
+   }
+  ],
+  "contracts": 161,
+  "issues": [],
+  "retrieved_at_utc": "2027-01-02T08:23:29Z"
+ },
+ "identity": [],
+ "manifest": {
+  "directory": "data/snapshots/2027-01-02",
+  "status": "verified",
+  "problems": [],
+  "files": 7
+ },
+ "thresholds": {
+  "stale_days": 10,
+  "move": 0.25,
+  "mismatch": 0.1
+ }
+}
