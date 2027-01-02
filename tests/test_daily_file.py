@@ -141,3 +141,34 @@ def test_newest_session_looks_at_every_fetched_branch(tmp_path):
     git("checkout", "-q", "-")
     assert not (d / "2026-12-24.json").exists() and daily_file.newest_session(tmp_path) == "2026-12-24"
     assert daily_file.newest_session(tmp_path / "nowhere") is None
+
+
+def test_a_reply_that_is_right_can_be_accepted_over_the_record_with_evidence(tmp_path, capsys):
+    # Monday 28 December 2026: Stock Connect was shut on Friday 25 December while Shanghai traded, and IBKR puts
+    # Friday's close on Thursday's bar. The record holds Thursday's close (1526.75); the quote snapshot's prior close
+    # (1531.49) says the reply is right, so the day's move is measured from the reply, and the file says why.
+    t = ["2026-12-23T01:30:00Z", "2026-12-24T01:30:00Z", "2026-12-28T01:30:00Z"]
+    previous = {"session_date": "2026-12-24", "closes": {
+        "600519": {"close": 1526.75, "prior_close": 1535.84, "bar_time": t[1]},
+        "700": {"close": 359, "prior_close": 360.6, "bar_time": t[1]}}}
+    bars = {"600519": {"s": "600519", "t": t, "c": [1535.84, 1531.49, 1528]},
+            "700": {"s": "700", "t": t, "c": [359, 355, 361.2]}}
+    why = "quote snapshot 28 Dec: prior close 1531.49"
+    doc = daily_file.build(bars, ["600519", "700"], "2026-12-28", retrieved_at_utc=NOW, previous=previous,
+                           accept_prior={"600519": why})
+    assert doc["closes"]["600519"]["prior_close"] == 1531.49 and doc["closes"]["700"]["prior_close"] == 359
+    assert doc["prior_accepted"] == {"600519": {"bar_time": t[1], "reply": 1531.49, "record": 1526.75, "evidence": why}}
+    assert doc["prior_restated"] == {"700": {"bar_time": t[1], "reply": 355, "record": 359}}
+    # evidence for a name whose reply and record agree is a mistake, not a note to keep
+    with pytest.raises(ValueError, match="700"):
+        daily_file.build(bars, ["600519"], "2026-12-28", retrieved_at_utc=NOW, previous=previous,
+                         accept_prior={"600519": why, "700": "no such disagreement in this file"})
+    (tmp_path / "bars.jsonl").write_text("\n".join(json.dumps(b) for b in bars.values()) + "\n")
+    (tmp_path / "prev.json").write_text(json.dumps(previous))
+    out = tmp_path / "asia.json"
+    main(["daily-file", "--snapshot", str(SNAP), "--bars", str(tmp_path / "bars.jsonl"), "--groups", "hk_cn",
+          "--session-date", "2026-12-28", "--previous", str(tmp_path / "prev.json"), "--out", str(out),
+          "--accept-prior", "600519=" + why])
+    said = capsys.readouterr().out
+    assert "600519 1531.49 in this reply is kept" in said and "700 359 on record" in said
+    assert json.loads(out.read_text())["prior_accepted"]["600519"]["evidence"] == why

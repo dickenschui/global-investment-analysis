@@ -467,7 +467,7 @@ function dailyPanel(d, title = "Close", note = "") {   // official closes agains
   const n = Object.keys(d.rows).length;
   const one = d.exceptions.filter(x => x.rule === "exit" || x.rule === "move");   // each needs its own look
   const GROUP = {above_zone: ["warn", "Closed above the buy zone: wait rather than chase"],
-                 trigger: ["info", "Closed above the revisit trigger: confirm on Friday's close"],
+                 trigger: ["info", "Closed above the revisit trigger: confirm on the week's last close"],
                  below_zone: ["info", "Closed below the buy zone but above the exit: re-check the trend before adding"],
                  in_zone: ["good", "Closed inside the buy zone"]};
   const grouped = Object.entries(GROUP).map(([rule, [kind, text]]) => [kind, text, d.exceptions.filter(x => x.rule === rule)])
@@ -479,7 +479,7 @@ function dailyPanel(d, title = "Close", note = "") {   // official closes agains
     ${one.length || grouped.length ? `<div style="display:grid;gap:8px">${one.map(x => `<div class="flag ${x.kind}"><b class="mono">${esc(x.symbol)}</b><span>${esc(x.text)}</span></div>`).join("")}
       ${grouped.map(([kind, text, l]) => `<div class="flag ${kind}"><span>${esc(text)}: <b class="mono">${l.map(x => `<span title="${esc(x.text)}">${esc(x.symbol)}</span>`).join(" · ")}</b></span></div>`).join("")}</div>`
       : `<div class="flag good">${gaps.length ? `No exceptions among the ${n - d.stale.length - d.check.length} names checked; see below for those not checked.` : "No exceptions: every name closed inside its plan."}</div>`}
-    <p class="note">${note}Interactive Brokers daily closes, retrieved ${esc((d.retrieved_at_utc || "").replace("T", " ").slice(0, 16))} UTC. Stances and levels change only at the weekly refresh; an exit acts on Friday's close.${gaps.length ? ` Not checked: ${gaps.join("; ")}.` : ""}</p></div>`;
+    <p class="note">${note}Interactive Brokers daily closes, retrieved ${esc((d.retrieved_at_utc || "").replace("T", " ").slice(0, 16))} UTC. Stances and levels change only at the weekly refresh; an exit acts on the week's last close.${gaps.length ? ` Not checked: ${gaps.join("; ")}.` : ""}</p></div>`;
 }
 function rToday() {
   const ev = D.evidence, acc = D.calls.filter(c => c.stance === "Accumulate");

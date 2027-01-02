@@ -101,3 +101,54 @@ def test_review_of_doctored_copy(tmp_path):
     assert "(vs 2026-10-11)" in md and "manifest FAILED" in md
     assert "D05 15785538 -> 123456" in md and "XLB (no row in any snapshot file)" in md
     assert "NVDA" in md and "ES3" in md and "97/98 instruments with prices" in md
+
+
+def test_week_close_is_checked_against_the_daily_record():
+    # 26 December 2026, real files. Hong Kong was shut on Friday 25 December and the mainland exchanges were open:
+    # IBKR had no Friday bar, and the weekly bar for four Stock Connect names carried a close the Thursday record
+    # does not have. Those four must be listed; four last-digit differences are the feed's price grid.
+    snap, daily = ROOT / "data/snapshots/2026-12-26", ROOT / "data/daily/2026-12-24.json"
+    assert quality.find_daily(ROOT / "data/daily", quality.snapshot_date(snap)) == daily
+    rev = quality.review(snap, ROOT / "data/snapshots/2026-12-20", _universe(), daily)
+    wc = rev["week_close"]
+    assert (wc["session_date"], wc["compared"], wc["identical"], wc["not_compared"]) == ("2026-12-24", 98, 90, [])
+    assert {x["symbol"] for x in wc["unconfirmed"]} == {"600519", "601318", "600036", "000333"}
+    assert {x["symbol"] for x in wc["rounding"]} == {"3690", "1211", "600900", "LSEG"}
+    ping = next(x for x in wc["unconfirmed"] if x["symbol"] == "601318")
+    assert (ping["weekly_close"], ping["daily_close"], ping["daily_bar"]) == (54.93, 54.3, "2026-12-24")
+    assert ping["gap"] == pytest.approx(54.93 / 54.3 - 1)
+    assert all(abs(x["gap"]) <= quality.ROUNDING_LIMIT for x in wc["rounding"])
+    md = quality.to_markdown(rev)
+    assert "week close against the daily record of 2026-12-24: 98 compared, 90 identical, 4 within 0.05%" in md
+    assert "4 UNCONFIRMED" in md and "601318 54.93 vs 54.3 on 2026-12-24 (+1.16%)" in md
+    json.dumps(rev)
+
+
+def test_week_close_check_needs_a_daily_bar_of_the_same_week(tmp_path):
+    rows = {"AAA": {"weekly": {"time": ["2026-12-14T00:00:00Z", "2026-12-21T00:00:00Z"], "close": [10.0, 11.0]}},
+            "BBB": {"weekly": {"time": ["2026-12-21T00:00:00Z"], "close": [20.0]}},
+            "CCC": {"weekly": {"time": ["2026-12-21T00:00:00Z"], "close": [30.0]}},
+            "FX": {"weekly": {"time": ["2026-12-21T00:00:00Z"], "close": [1.25]}},
+            "NOBARS": {"weekly": {"time": [], "close": []}}}
+    daily = tmp_path / "2026-12-24.json"
+    daily.write_text(json.dumps({"session_date": "2026-12-24", "closes": {
+        "AAA": {"close": 11.0, "bar_time": "2026-12-24T14:30:00Z"},            # the same close
+        "BBB": {"close": 19.0, "bar_time": "2026-12-18T14:30:00Z"},            # the record is last week's bar
+        "FX": {"close": 1.25, "bar_time": "2026-12-20T22:15:00Z"}}}))          # Sunday evening opens Monday's session
+    wc = quality.week_close_check(rows, daily)
+    assert (wc["compared"], wc["identical"], wc["rounding"], wc["unconfirmed"]) == (2, 2, [], [])
+    assert {x["symbol"]: x["reason"] for x in wc["not_compared"]} == {
+        "BBB": "daily bar 2026-12-18 is not in the week of 2026-12-21", "CCC": "no close in the daily file"}
+
+
+def test_find_daily_takes_the_newest_full_session_file_of_the_week(tmp_path):
+    import datetime as dt
+    for name in ("2026-12-18.json", "2026-12-23.json", "2026-12-24.json", "2026-12-24-asia.json", "2026-12-28.json",
+                 "notes.json"):
+        (tmp_path / name).write_text("{}")
+    assert quality.find_daily(tmp_path, dt.date(2026, 12, 26)).name == "2026-12-24.json"   # not -asia, not next week
+    assert quality.find_daily(tmp_path, dt.date(2026, 12, 18)).name == "2026-12-18.json"
+    assert quality.find_daily(tmp_path, dt.date(2026, 12, 10)) is None                     # nothing in that week
+    # without a daily file the review says so instead of passing silently
+    rev = quality.review(SNAP, None, _universe())
+    assert rev["week_close"] is None and "no daily file for the week, not checked" in quality.to_markdown(rev)

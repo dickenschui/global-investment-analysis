@@ -490,3 +490,151 @@ December (half days) and were shut on Friday; the mainland exchanges were open o
   its market traded that week, and mark the week close unconfirmed when the daily series stops early: this week it
   passed six mainland names whose Friday session IBKR did not have. Then: `daily-file` should refuse a bar pulled
   before its session is final, and distributions should be marked on their ex-date.
+
+### 2027-01-02 (week to 1 January; the quality review now confirms every week close against the daily record)
+
+The Saturday run started on time. A short week: every market here last traded on Thursday 31 December (half days
+in London and Hong Kong) and was shut on Friday 1 January. Levels are as of Friday 1 January.
+
+- **1. Accuracy.**
+
+  #### Data quality 2027-01-02 (vs 2026-12-26)
+  
+  - **Accuracy:** manifest verified (7 files).
+    - identity: all rows on expected venue, currency and type
+    - snapshot vs weekly close: no gap over 10% (London x100 for pence)
+    - no weekly move over 25%
+    - week close against the daily record of 2026-12-31: 98 compared, 96 identical, 2 within 0.05% (the feed's price grid), none unconfirmed
+    - contract ids unchanged
+    - SG dividend records unchanged
+    - options: 11 underlyings, 161 contracts
+  - **Coverage:** 98/98 instruments with prices (100.0%).
+    - missing: none
+    - stale (last bar over 10 days old): none
+
+  Cross-checks beyond the quality command:
+  - Against the 26 December snapshot, 5,081 weeks are shared and 5,060 are identical. All 21 that differ are ULVR,
+    each by 0.001 (47.446 to 47.445): last-digit restatements.
+  - **Week closes, by the new check** (see Shipped): 98 compared with Thursday's daily closes, 96 identical; LSEG
+    110.86 against 110.84 and NG. 12.606 against 12.604 are the feed's price grid.
+  - Three funds came back with extra years for a one-year request (NOW 106 bars, XLK 106, PANW 159). The requested
+    year is the weekly series; the rest is stored beside it, unused.
+  - **Quotes are weekend prints for 21 US names.** Their last price is time-stamped Saturday 2 January, 03:33 to
+    08:01 UTC, and several are far from Thursday's close: USO 144.32 against 136.25 (+5.9%), XLE 65.49 against
+    62.74 (+4.4%), ORCL 106.58 against 111.04 (−4.0%), NVDA 130.8 against 134.85 (−3.0%), QQQ 649.30 against 662.52
+    (−2.0%), SPY 713.0 against 723.41 (−1.4%). Levels and sizes use Thursday's close. The prints say Monday may
+    open with oil higher and technology lower; nothing in the pack says why (see 3). Quote against last weekly
+    close: 45 of 98 identical; the 15 London quotes are within 0.01%.
+  - `extend-history`: 103 series extended by one week, none refused. 40 restated bars were listed and the stored
+    bar kept (ULVR 21, BA. 14, LLOY 2, 3690 1, HSBA 1, SSE 1). Rates: the eight shared weeks matched.
+  - Options: bid is below ask on all 161 contracts. Open interest came back as 0 on all 161 for the second week,
+    volume was empty on all 161 and greeks on 80. Model value against the quoted mid: XOM +4%, GLD +7%, NVDA +10%,
+    XLE −7%, SPY +23%. SPY's gap is the model and not the quotes: it prices both legs at the long leg's volatility
+    (15.6%), and the 650 put it sells is quoted at 23.2%. One odd greek is copied as returned: theta of −0.896 on
+    the SPY March 725 put against −0.081 on April's.
+  - The option collector no longer retypes replies: it reads each IBKR reply from its session log and pipes it
+    into the save scripts. All 1,129 numbers in `options.json` equal the logged replies, and 505 chain rows carry
+    the same contract ids as last week.
+  - **Daily feed fault on the half day, again.** On Thursday 31 December IBKR's daily bar for 30 December came back
+    carrying the 31 December close: six Hong Kong names at 13:45 UTC, ten by the evening. The same happened on 24
+    December, the last half day. `daily-file --previous` kept the closes on record and listed each one; the quote
+    snapshot's last price minus its change agreed with the record for all six checked.
+  - **000333 read before the evening was not the close on six sessions of six** (this week 95.70 then 95.24, 95.30
+    then 95.16, 95.28 then 95.21, 94.48 then 94.12). The morning bar carries the last continuous trade; the
+    closing-auction price arrives later. The four Shanghai names matched morning and evening on all four days.
+  - 600519 on 31 December: the daily and weekly bars say 1568, the same as the day before; the last trade before
+    the closing auction was 1571.0. Two pulls agree, the second with full-day volume, so 1568 is stored. Monday's
+    quote snapshot will state the prior close. The stance is Hold on either number.
+- **2. Calls vs outcomes.** The decision log and the app's journal are empty. The 25 December calls against the 1
+  January closes (83 names, price only): Accumulate (4) 0.0%, Hold (17) +0.1%, Watch (29) −1.6%, Avoid (33) −0.1%,
+  all −0.6%. No Accumulate or Hold name closed below its exit. XLRE, rated Accumulate, fell 3.3% and is now Watch.
+  Watch was the weakest group (UNG −13.5%, ORCL −7.5%, GOOGL −4.0%); eight Watch names are now Avoid, UNG and ORCL
+  among them. Avoid was
+  wrong on CPER +9.4%, 1211 +5.0% and 300750 +4.0%, and right on NVDA −4.9% and SOXX −4.3%. All three of last
+  week's option ideas moved their way: GLD 332.44 to 326.88, NVDA 141.83 to 134.85, KWEB 22.57 to 21.72. The
+  backtest now runs to 1 January: following the calls 8.3% a year against 9.6% for equal weight (worst fall −40%
+  against −44%). No variant passes the adoption test; the pullback rule wins both halves and two of three thirds
+  with an active t of 0.68. The live rule is unchanged.
+- **3. Blind spots and alert value.**
+  - **GitHub ran 16 of 315 scheduled alert checks (5%).** The job is scheduled every 20 minutes on weekdays; it
+    ran about three times a day, with gaps of six to eight hours, and "Monitor heartbeat gap" went out on four
+    mornings. Both Saturday slots added last week (02:27 and 03:27 UTC on 2 January) did not run, so the "Desk
+    daily update missing" check has not yet run on a Saturday. The alert review ranks this first. It cannot be
+    fixed in the repository: GitHub drops scheduled runs on a quiet repository. **Owner action**, first raised on
+    18 October: an outside scheduler (for example cron-job.org, hourly) sending
+    `POST https://api.github.com/repos/dickenschui/global-investment-analysis/actions/workflows/hourly-alerts.yml/dispatches`
+    with the body `{"ref":"main"}`, the header `Accept: application/vnd.github+json`, and a fine-grained GitHub
+    token with Actions read and write on this repository as the bearer token, stored only in that scheduler.
+  - What did run was accurate (`reports/2027-01-02/alert-review/`): 9 market conditions, 9 notices, no duplicates,
+    6 pushed. At the close 8 were verified and 1 refuted (GSK crossed its trigger of 19.217 on Tuesday and closed
+    the week at 19.176). CPER's +10% day was sent as URGENT at 16:18 UTC on Thursday. Nothing was acted on.
+  - The 25 December levels reached main on Monday 28 December at about 10:30 UTC. One check that morning still
+    used the 18 December levels and said so.
+  - **No headline source explains a move.** Neither of the two WARN or URGENT moves had a matching headline, and
+    nothing in the pack accounts for Saturday's prints in oil and technology. The BLS feed failed on 7 of 7
+    fetches (HTTP 403); Bigdata.com still has no credit.
+  - Every scheduled daily run reached the session: eight Desk updates and two holiday notes.
+  - Macro: 30 of 30 series fetched every day; on 1 January the four Treasury par yields were carried forward
+    (no holiday quote).
+  - Process slip: on 31 December a collector made one read-only call to the Notion connector that it had no reason
+    to make. Collectors are now told to use the market-data tools only.
+- **4. Concentration.** Five names are rated Accumulate, 23.9% of the portfolio at max size with the full budget
+  (18.0% at this week's 75%). **Three of the five are oil and gas** (SHEL, XLE, XOM: 13.5%, 56% of the list), and
+  XLE holds XOM. That is over the 30% line, in one driver, while the desk's own reading is "oil: no clear trend".
+  Three are London listings (SHEL, SSE, ISF: 13.1%, 55%). Accumulate plus Hold at max size is 76.3% of the
+  portfolio (75.6% last week). Five of the 17 Holds are China A-shares, 16.8% of the portfolio, while the desk says
+  to underweight China A-shares. **Stress test:** no completed window breaches the 20% limit, but the Covid window
+  is now −16.6% (−12.4% last week) with more energy in the book; China/oil −9.3%, 2022 +1.7%. The financial-crisis
+  window shows −18.3% and gets no verdict: the five China names have no 2007–09 history and carry 16.8% of the
+  weight, so the limit would be breached if they fell more than 10% in that window. The options sleeve repeats the
+  oil tilt: two of its five ideas are bullish oil (XOM, XLE).
+- **5. Options.** Five ideas, 4.9% of the 5% sleeve: put spreads on SPY, GLD and NVDA, a call spread on XOM and a
+  call on XLE, all for 19 March. Results dates for XOM and NVDA are not verified (the calendar source has no
+  credit): treat both March expiries as spanning a report. Too wide and not shown: both ORCL, FXI and KWEB
+  structures and the XLE spread. Quotes are frozen from Thursday, and Saturday's prints sit well away from
+  Thursday's close for three of the five underlyings (SPY, NVDA, XLE), so the XLE 66 call and the SPY 725 put will
+  price very differently on Monday. With open interest at zero on every contract, check live open interest and
+  re-price before trading any of them.
+- **6. Coverage.** 98 of 98 instruments, none stale, every week close confirmed by the daily record.
+  `prior_close` was empty for 70 quotes. XLE lists one regular expiry near the targets; KWEB lists February and
+  May with nothing between. There is again no earnings or macro calendar. HKMA HIBOR, MAS SORA and SingStat CPI
+  are still not configured.
+- **Shipped this week (the one improvement): the quality review confirms each week close.** Last week six
+  mainland closes had to be found by hand: the weekly bar carried a close that no session on record had. The
+  `quality` command now compares every instrument's last weekly close with the close in the week's last daily file
+  (`quality.week_close_check`; the newest `data/daily/<date>.json` within a week of the snapshot, or `--daily`).
+  Identical is confirmed; a difference up to 0.05% is the feed's price grid; anything larger is listed as
+  UNCONFIRMED with both numbers; a daily bar from another week is not compared and says so; no daily file at all
+  is reported and not passed over. On last week's files it lists exactly the four names whose stance could
+  have depended on it (601318 54.93 against 54.3, 000333, 600036, 600519). Three tests, one on those real files.
+- **Also shipped, on Monday 28 December:** `daily-file --accept-prior SYMBOL=evidence`, for the case where the
+  reply is right and the record is not (Stock Connect after a Hong Kong holiday the mainland traded through), with
+  a test; and `docs/DAILY_UPDATE.md` now covers a session where one market is shut.
+- **Corrected:** the Desk said "confirm on Friday's close" in a week whose last close was Thursday's. It now says
+  "the week's last close" (`app_data.py`, `app/index.html`, `docs/DAILY_UPDATE.md`).
+- **Pages read end to end.** Before each of the eight pages was updated, a separate reader went through the whole
+  page. Nothing they found is new this week and nothing changes a number, but it is listed so it is not lost:
+  - **Singapore staging level above the market: the owner's decision.** For the four in-band names that yield more
+    than 7%, the plan says "a third at the 7% price", and that price is above the market: ME8U 1.763 against 1.620,
+    M44U 1.038 against 1.010, A17U 2.144 against 2.130, N2IU 1.121 against 1.120. It was already so last week for
+    ME8U and M44U. The Handbook stages in thirds at "now, the 7% yield price, after the trend repairs"; the
+    Decision Desk says to use the 7% and 8% prices for the second and third tranche. So either the second third is
+    due now, or the next level is the 8% price (ME8U 1.543, M44U 0.908, A17U 1.876, N2IU 0.981). The rule text is
+    unchanged until the owner chooses; the weekly email says so.
+  - Decision Desk: the "% away" under an exit is last ÷ exit − 1, not the fall from the last price (PANW shows
+    −60.4%; the fall to its exit is 37.7%). Sizes use the same figure, which makes them smaller than a fall-based
+    figure would. Not changed: it is a sizing rule.
+  - Rule Evidence: the header runs to 1 January and the strategy section to 25 December (the last week has no
+    forward return yet), and the t-statistic of −0.43 on non-overlapping samples sits beside a pooled spread of the
+    opposite sign (+0.2% against −0.4%). The page should explain both.
+  - Monitor: "Volatility elevated" is set by the level of the VIX (16 to 25) and shown beside "17.7 against a
+    40-week average of 18.3", which reads as a contradiction. Two of the four "changed" lines are the same reading
+    with a new number.
+  - UK page: the FX note speaks of "a USD-based investor" while the mandate's base currency is sterling. Brief:
+    "Constructive on no market" when no market is in an up-trend. Several pages carry "9 Oct" notes twelve weeks
+    old and a footnote mark with no footnote.
+- **7. Next improvement.** The hourly checks are the weakest part of the system and need the owner action above.
+  In the repository, next: mark a Shenzhen Connect close read before the evening as provisional in the pre-market
+  file and on the Desk, since it has been wrong six times in six. Then: `daily-file` should refuse a bar pulled
+  before its session is final, distributions should be marked on their ex-date, and the page generator should
+  write the wrapper the published pages need.
