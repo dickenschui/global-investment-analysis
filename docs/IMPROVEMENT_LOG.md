@@ -612,6 +612,27 @@ in London and Hong Kong) and was shut on Friday 1 January. Levels are as of Frid
   a test; and `docs/DAILY_UPDATE.md` now covers a session where one market is shut.
 - **Corrected:** the Desk said "confirm on Friday's close" in a week whose last close was Thursday's. It now says
   "the week's last close" (`app_data.py`, `app/index.html`, `docs/DAILY_UPDATE.md`).
+- **Pages read end to end.** Before each of the eight pages was updated, a separate reader went through the whole
+  page. Nothing they found is new this week and nothing changes a number, but it is listed so it is not lost:
+  - **Singapore staging level above the market: the owner's decision.** For the four in-band names that yield more
+    than 7%, the plan says "a third at the 7% price", and that price is above the market: ME8U 1.763 against 1.620,
+    M44U 1.038 against 1.010, A17U 2.144 against 2.130, N2IU 1.121 against 1.120. It was already so last week for
+    ME8U and M44U. The Handbook stages in thirds at "now, the 7% yield price, after the trend repairs"; the
+    Decision Desk says to use the 7% and 8% prices for the second and third tranche. So either the second third is
+    due now, or the next level is the 8% price (ME8U 1.543, M44U 0.908, A17U 1.876, N2IU 0.981). The rule text is
+    unchanged until the owner chooses; the weekly email says so.
+  - Decision Desk: the "% away" under an exit is last ÷ exit − 1, not the fall from the last price (PANW shows
+    −60.4%; the fall to its exit is 37.7%). Sizes use the same figure, which makes them smaller than a fall-based
+    figure would. Not changed: it is a sizing rule.
+  - Rule Evidence: the header runs to 1 January and the strategy section to 25 December (the last week has no
+    forward return yet), and the t-statistic of −0.43 on non-overlapping samples sits beside a pooled spread of the
+    opposite sign (+0.2% against −0.4%). The page should explain both.
+  - Monitor: "Volatility elevated" is set by the level of the VIX (16 to 25) and shown beside "17.7 against a
+    40-week average of 18.3", which reads as a contradiction. Two of the four "changed" lines are the same reading
+    with a new number.
+  - UK page: the FX note speaks of "a USD-based investor" while the mandate's base currency is sterling. Brief:
+    "Constructive on no market" when no market is in an up-trend. Several pages carry "9 Oct" notes twelve weeks
+    old and a footnote mark with no footnote.
 - **7. Next improvement.** The hourly checks are the weakest part of the system and need the owner action above.
   In the repository, next: mark a Shenzhen Connect close read before the evening as provisional in the pre-market
   file and on the Desk, since it has been wrong six times in six. Then: `daily-file` should refuse a bar pulled
