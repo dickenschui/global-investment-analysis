@@ -109,21 +109,6 @@
    },
    "levels_as_of": "2026-12-25"
   },
-  "MONITOR|Monitor heartbeat gap": {
-   "severity": "WARN",
-   "first_seen": "2027-01-01T08:04:56Z",
-   "last_seen": "2027-01-01T22:28:44Z",
-   "notified_severity": "WARN",
-   "delivered": true,
-   "alert": {
-    "severity": "WARN",
-    "symbol": "MONITOR",
-    "rule": "Monitor heartbeat gap",
-    "evidence": "Previous check 2027-01-01T16:36:34Z; this check 2027-01-01T22:28:44Z; gap 5.9 hours (limit 2.5)",
-    "action": "The monitor was not observing during the gap: review exit levels and news for that interval manually. Check the scheduler if this repeats."
-   },
-   "levels_as_of": "2026-12-25"
-  },
   "GSK|Revisit trigger crossed": {
    "severity": "INFO",
    "first_seen": "2026-12-29T09:48:29Z",
@@ -161,7 +146,7 @@
    "levels_as_of": "2026-12-25"
   }
  },
- "last_run_utc": "2027-01-01T22:28:44Z",
+ "last_run_utc": "2027-01-02T09:28:57Z",
  "recent": {
   "MONITOR|Weekly levels stale": {
    "cleared_at": "2026-12-28T10:31:57Z",
@@ -226,6 +211,12 @@
   "UNG|Large daily move": {
    "cleared_at": "2026-12-29T17:53:47Z",
    "first_seen": "2026-12-28T18:54:32Z",
+   "notified_severity": "WARN",
+   "levels_as_of": "2026-12-25"
+  },
+  "MONITOR|Monitor heartbeat gap": {
+   "cleared_at": "2027-01-02T09:28:57Z",
+   "first_seen": "2027-01-01T08:04:56Z",
    "notified_severity": "WARN",
    "levels_as_of": "2026-12-25"
   }
