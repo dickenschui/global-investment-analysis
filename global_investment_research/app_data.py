@@ -51,7 +51,7 @@ def _flags(row: dict, close: float, levels_as_of: str | None = None) -> list[lis
         elif stop is None or close >= stop:
             out.append(["info", "Closed below the buy zone but above the exit: re-check the trend before adding.", "below_zone"])
     if trig is not None and row.get("stance") in ("Watch", "Avoid") and close > trig:
-        out.append(["info", f"Closed above the revisit trigger {trig:,.4g}: confirm on Friday's close.", "trigger"])
+        out.append(["info", f"Closed above the revisit trigger {trig:,.4g}: confirm on the week's last close.", "trigger"])
     vol = row.get("vol")
     if vol and last:
         z = (close / last - 1) / (vol / 52 ** 0.5)

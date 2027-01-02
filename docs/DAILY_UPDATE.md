@@ -7,7 +7,8 @@ The Desk at https://claude.ai/artifact/G7LaSQYJscDLYKNAFNu4Fn is republished twi
 
 **What changes daily and what does not.** Only the closes change. Stances, buy zones, exits and revisit
 triggers stay those of the latest weekly refresh (`reports/<date>/`): the rules were tested on weekly closes and the
-Handbook acts on Friday's close, so a daily close below an exit is a warning for Friday, not a new decision.
+Handbook acts on the week's last close (Friday's, or the last session before it in a holiday week), so a daily
+close below an exit is a warning for that close, not a new decision.
 Read-only against markets: in IBKR use only `get_price_history` and `get_price_snapshot`; never place orders, create
 alerts or watchlists, or touch account tools. Copy numbers exactly; never estimate.
 

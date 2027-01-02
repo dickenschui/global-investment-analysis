@@ -245,6 +245,8 @@ def main(argv=None) -> int:
     qa = sub.add_parser("quality", help="weekly data-quality review: coverage, staleness, cross-checks, identity, manifest")
     qa.add_argument("--snapshot", required=True)
     qa.add_argument("--previous", help="last week's snapshot directory, for contract and dividend changes")
+    qa.add_argument("--daily", help="the week's last daily file, to confirm each week close (default: the newest "
+                                    "data/daily/<date>.json within a week of the snapshot)")
     qa.add_argument("--out", help="directory for quality.json and quality.md")
     ar = sub.add_parser("alert-review", help="weekly scorecard: which alerts were verified at the close and acted "
                                              "on, duplicates, and coverage gaps ranked")
@@ -303,7 +305,8 @@ def main(argv=None) -> int:
         return 1 if any(r["status"] == "refused" for r in res.values()) else 0
     if args.cmd == "quality":
         from . import quality
-        rev = quality.review(args.snapshot, args.previous, universe)
+        daily = args.daily or quality.find_daily("data/daily", quality.snapshot_date(args.snapshot))
+        rev = quality.review(args.snapshot, args.previous, universe, daily)
         md = quality.to_markdown(rev)
         if args.out:
             out = Path(args.out)

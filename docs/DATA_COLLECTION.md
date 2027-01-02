@@ -73,5 +73,11 @@ Copy `time` and `close` verbatim. Use closes only: the high and low fields carry
 3. `global-research quality --snapshot data/snapshots/<date> --previous data/snapshots/<last week> --out reports/<date>/quality`.
    A non-zero exit means a changed file or an identity problem (wrong venue, currency, type or contract id): fix it before
    running the monitor. Paste `quality.md` into the week's Improvement Log entry (questions 1 and 6).
+   The review also compares every week close with the close on record in the week's last daily file (the newest
+   `data/daily/<date>.json` within a week of the snapshot, or `--daily <file>`). A difference up to 0.05% is the
+   feed's price grid. A larger one is listed as UNCONFIRMED: the weekly bar carries a close that the last session on
+   record does not have (on 26 December 2026, four Stock Connect names whose Friday session IBKR did not have).
+   Check each with the hourly bars and `get_price_snapshot`, say in the instrument's note what was found, and run
+   the monitor both ways if a stance depends on it. "No daily file for the week" means the Desk was not updated.
 4. Before the monitor, bring in the latest official macro snapshot from the default branch
    (`git fetch origin main && git checkout origin/main -- data/macro`), where the daily workflow commits it.
